@@ -35,7 +35,7 @@ const Header = () => {
         <Link to="/" className="flex items-center" data-testid="logo-link">
           <img 
             src="https://customer-assets.emergentagent.com/job_1b327e7c-19cf-4c85-bed7-e7541620f8e8/artifacts/j2nk9vze_Renkli%202.png" 
-            alt="Konya İnşaat Mühendislik" 
+            alt="Konyap Mühendislik" 
             className="h-12 md:h-14"
           />
         </Link>
@@ -55,6 +55,21 @@ const Header = () => {
               {link.name}
             </Link>
           ))}
+
+          {/* KONYAP DREAMS Signature */}
+          <Link
+            to="/dreams"
+            data-testid="nav-dreams"
+            className="signature-container relative group"
+          >
+            <span className={`font-signature text-2xl leading-none signature-glow transition-all duration-300 ${
+              location.pathname === '/dreams'
+                ? 'signature-gold'
+                : 'signature-gold opacity-80 group-hover:opacity-100'
+            }`}>
+              Dreams
+            </span>
+          </Link>
         </div>
 
         <Link
@@ -100,6 +115,19 @@ const Header = () => {
                   {link.name}
                 </Link>
               ))}
+
+              {/* Mobile Dreams Link */}
+              <Link
+                to="/dreams"
+                onClick={() => setMobileMenuOpen(false)}
+                data-testid="mobile-nav-dreams"
+                className="py-2"
+              >
+                <span className="font-signature text-2xl signature-gold signature-glow">
+                  Dreams
+                </span>
+              </Link>
+
               <Link
                 to="/iletisim"
                 onClick={() => setMobileMenuOpen(false)}

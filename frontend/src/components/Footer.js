@@ -25,6 +25,7 @@ const Footer = () => {
               <li><Link to="/hizmetler" className="text-[#86868B] hover:text-[#C5A059] text-sm transition-colors" data-testid="footer-link-hizmetler">Hizmetler</Link></li>
               <li><Link to="/projeler" className="text-[#86868B] hover:text-[#C5A059] text-sm transition-colors" data-testid="footer-link-projeler">Projeler</Link></li>
               <li><Link to="/iletisim" className="text-[#86868B] hover:text-[#C5A059] text-sm transition-colors" data-testid="footer-link-iletisim">İletişim</Link></li>
+              <li><Link to="/dreams" className="font-signature text-lg signature-gold" data-testid="footer-link-dreams">Dreams</Link></li>
             </ul>
           </div>
 

@@ -41,3 +41,73 @@
 [data-framer-motion] {
   transform: translateZ(0);
 }
+
+/* Signature font */
+.font-signature {
+  font-family: 'Great Vibes', cursive;
+}
+
+/* Gold dust shimmer */
+@keyframes goldShimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+.signature-gold {
+  background: linear-gradient(
+    90deg,
+    #C5A059 0%,
+    #E8D5A3 20%,
+    #F5E6B8 35%,
+    #D4AF37 50%,
+    #F5E6B8 65%,
+    #E8D5A3 80%,
+    #C5A059 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: goldShimmer 4s ease-in-out infinite;
+}
+
+/* Gold dust particles */
+@keyframes dustFloat {
+  0%, 100% { opacity: 0; transform: translateY(0) scale(0); }
+  20% { opacity: 1; transform: translateY(-4px) scale(1); }
+  80% { opacity: 0.6; transform: translateY(-12px) scale(0.5); }
+}
+
+.signature-container {
+  position: relative;
+}
+
+.signature-container::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 10%;
+  right: 10%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(197, 160, 89, 0.4), transparent);
+}
+
+/* Signature reveal animation */
+@keyframes signatureReveal {
+  0% { clip-path: inset(0 100% 0 0); }
+  100% { clip-path: inset(0 0% 0 0); }
+}
+
+.signature-reveal {
+  animation: signatureReveal 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+/* Gold glow pulse */
+@keyframes goldGlow {
+  0%, 100% { text-shadow: 0 0 8px rgba(197, 160, 89, 0.15); }
+  50% { text-shadow: 0 0 16px rgba(197, 160, 89, 0.3), 0 0 32px rgba(197, 160, 89, 0.1); }
+}
+
+.signature-glow {
+  animation: goldGlow 3s ease-in-out infinite;
+}

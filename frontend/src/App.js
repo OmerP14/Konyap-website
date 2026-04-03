@@ -6,6 +6,7 @@ import AboutPage from '@/pages/AboutPage';
 import ServicesPage from '@/pages/ServicesPage';
 import ProjectsPage from '@/pages/ProjectsPage';
 import ContactPage from '@/pages/ContactPage';
+import DreamsPage from '@/pages/DreamsPage';
 
 function App() {
   return (
@@ -18,6 +19,7 @@ function App() {
           <Route path="/hizmetler" element={<ServicesPage />} />
           <Route path="/projeler" element={<ProjectsPage />} />
           <Route path="/iletisim" element={<ContactPage />} />
+          <Route path="/dreams" element={<DreamsPage />} />
         </Routes>
       </BrowserRouter>
     </div>

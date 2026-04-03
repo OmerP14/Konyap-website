@@ -9,72 +9,59 @@ Build a premium frontend website for "Konyap Mühendislik", a high-end construct
 - Hizmetler (Services): `/hizmetler`
 - Projeler (Projects): `/projeler`
 - İletişim (Contact): `/iletisim`
+- Dreams: `/dreams`
 
 ## Tech Stack
 - React + Tailwind CSS + Framer Motion
 - Leaflet + React-Leaflet (Interactive Map)
 - React Router
+- Google Fonts: Outfit, Inter, Great Vibes (signature)
 
 ## What's Been Implemented
 
+### Header - COMPLETE
+- Fixed glassmorphic on scroll, mobile responsive
+- "Dreams" signature text with Great Vibes handwritten font, gold shimmer animation, subtle glow
+
 ### Homepage (Ana Sayfa) - COMPLETE
-- Cinematic hero with CTA buttons
-- Brand positioning section
-- Trust indicators (4 stats)
+- Cinematic hero, brand positioning, trust indicators (4 stats)
 - Interactive Leaflet map with 8 project markers
-- Featured projects (3 cards)
-- Quality materials section
-- Material quality section (split: structural + interior)
-- Signature statement
-- CTA section
+- Featured projects (3 cards), quality materials section
+- Material quality section (split: structural + interior) with signature statement
 
 ### Hakkımızda (About) - COMPLETE
-- Premium hero with "Mimari, Malzeme, Mühendislik"
-- Brand philosophy with signature statement
-- Core principles (4 cards)
-- Quality materials section with image
-- Experience stats
+- Premium hero, brand philosophy, core principles (4 cards)
+- Quality materials section, experience stats
 
-### Hizmetler (Services) - COMPLETE (Redesigned)
-- Cinematic hero
-- 4 alternating full-width service sections (image + text)
-  - Konut Projeleri
-  - Ticari Yapılar
-  - Mühendislik
-  - Danışmanlık & Yönetim
-- Process timeline (4 steps with center line)
-- CTA section
+### Hizmetler (Services) - COMPLETE (Premium Redesign)
+- Cinematic hero, 4 alternating full-width service sections with images
+- Process timeline (4 steps), CTA section
 
-### Projeler (Projects) - COMPLETE (Redesigned)
-- Featured project hero (full-bleed)
-- Filter tabs (Tümü, Tamamlandı, Devam Ediyor, Planlama)
-- Staggered project grid (6 projects)
-- Stats bar (300+ units, 40+ projects, 95,000 m², 3 districts)
-- CTA section
+### Projeler (Projects) - COMPLETE (Premium Redesign)
+- Featured project hero, filter tabs, staggered project grid (6 projects)
+- Stats bar, CTA section
 
 ### İletişim (Contact) - COMPLETE
-- Hero section
-- Contact info (address, phone, email, hours)
-- Contact form with validation
-- Success message on submit
+- Contact info, form with validation, success message
 
-### Components
-- Header: Fixed, glassmorphic on scroll, mobile responsive
-- Footer: Company branding, quick links, services list, contact info
-- KonyaMap: Interactive Leaflet map with real Konya coordinates
-- FeaturedProjects: 3 project cards with hover effects
-- QualityMaterials: Image + checklist layout
-- TrustIndicators: 4 animated stats
-- OptimizedImage: Lazy loading component
+### Dreams - COMPLETE (NEW)
+- Hero with "Konyap Dreams" signature reveal animation
+- 3 dream category cards (Ev, Ticari, Yaşam Alanı)
+- 4 material quality showcase items
+- Dream project request form (name, phone, email, type, budget, location, description)
+- Client-side form handling with success message
+
+### Footer - COMPLETE
+- Company name: "Konyap Mühendislik", quick links (including Dreams), services, contact
 
 ## Design System
 - Background: #050505 / #000000 / #111111
 - Gold accent: #C5A059 / #D4AF37
-- Text primary: #F5F5F7
-- Text secondary: #86868B
-- Fonts: Outfit (headings), Inter (body)
+- Text primary: #F5F5F7 | Secondary: #86868B
+- Fonts: Outfit (headings), Inter (body), Great Vibes (signature)
+- CSS Animations: goldShimmer, goldGlow, signatureReveal, dustFloat
 - Glassmorphic effects, gold gradients, hover zoom on images
 
 ## Backlog
-- P2: Prepare frontend data structure for headless CMS integration
-- P3: Add page transition animations between routes
+- P2: Prepare data structure for headless CMS
+- P3: Page transition animations between routes

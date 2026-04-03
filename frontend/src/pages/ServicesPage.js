@@ -112,16 +112,16 @@ const ServicesPage = () => {
               whileInView={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.8, delay: 0.1 }}
               viewport={{ once: true }}
-              className={`flex flex-col justify-center px-8 md:px-16 lg:px-20 py-16 lg:py-0 ${service.reverse ? 'lg:order-1' : 'lg:order-2'}`}
+              className={`flex flex-col justify-center px-6 md:px-16 lg:px-20 py-16 lg:py-0 ${service.reverse ? 'lg:order-1' : 'lg:order-2'}`}
             >
               <p className="text-[#C5A059] text-xs tracking-[0.3em] uppercase mb-6 font-light">{service.tag}</p>
-              <h2 className="font-light text-3xl md:text-4xl lg:text-5xl tracking-tight text-[#F5F5F7] mb-8 leading-tight whitespace-pre-line">
+              <h2 className="font-light text-3xl md:text-4xl lg:text-5xl tracking-tight text-[#F5F5F7] mb-6 md:mb-8 leading-tight whitespace-pre-line">
                 {service.title}
               </h2>
-              <p className="text-[#86868B] text-base md:text-lg leading-relaxed mb-10 font-light">
+              <p className="text-[#86868B] text-sm md:text-lg leading-relaxed mb-8 md:mb-10 font-light">
                 {service.description}
               </p>
-              <div className="space-y-3 mb-10">
+              <div className="space-y-3 mb-8 md:mb-10">
                 {service.features.map((feature, idx) => (
                   <div key={idx} className="flex items-center gap-3">
                     <div className="w-1.5 h-1.5 rounded-full bg-[#C5A059]" />

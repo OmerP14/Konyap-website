@@ -106,9 +106,9 @@ const AboutPage = () => {
             whileInView={{ opacity: 1 }}
             transition={{ duration: 1, delay: 0.3 }}
             viewport={{ once: true }}
-            className="border-l-2 border-[#C5A059] pl-8 py-4"
+            className="border-l-2 border-[#C5A059] pl-6 md:pl-8 py-4"
           >
-            <p className="text-[#F5F5F7] text-xl md:text-2xl font-light italic leading-relaxed">
+            <p className="text-[#F5F5F7] text-lg md:text-2xl font-light italic leading-relaxed">
               "Mimari detaylara dikkat eden, üstün malzeme kullanan ve mühendislik hassasiyetiyle inşa eden bir firma olmak, 
               bizim için tercih değil, zorunluluktur."
             </p>

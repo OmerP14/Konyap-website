@@ -3,14 +3,14 @@ import { MapPin, Phone, Mail } from 'lucide-react';
 
 const Footer = () => {
   return (
-    <footer className="bg-[#111111] py-32" data-testid="footer">
+    <footer className="bg-[#111111] py-16 md:py-32" data-testid="footer">
       <div className="max-w-[1400px] mx-auto px-6 md:px-12">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
-          <div>
+        <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-8 md:gap-12 mb-16">
+          <div className="col-span-2 md:col-span-1">
             <img 
               src="https://customer-assets.emergentagent.com/job_1b327e7c-19cf-4c85-bed7-e7541620f8e8/artifacts/j2nk9vze_Renkli%202.png" 
-              alt="Konya İnşaat Mühendislik" 
-              className="h-12 mb-6"
+              alt="Konyap Mühendislik" 
+              className="h-10 md:h-12 mb-4 md:mb-6"
             />
             <p className="text-[#86868B] text-sm leading-relaxed">
               Güçlü temeller, güçlü yaşamlar. Konya'nın prestij adresi.
@@ -18,7 +18,7 @@ const Footer = () => {
           </div>
 
           <div>
-            <h3 className="text-[#F5F5F7] font-medium text-lg mb-6">Hızlı Bağlantılar</h3>
+            <h3 className="text-[#F5F5F7] font-medium text-base md:text-lg mb-4 md:mb-6">Hızlı Bağlantılar</h3>
             <ul className="space-y-3">
               <li><Link to="/" className="text-[#86868B] hover:text-[#C5A059] text-sm transition-colors" data-testid="footer-link-ana-sayfa">Ana Sayfa</Link></li>
               <li><Link to="/hakkimizda" className="text-[#86868B] hover:text-[#C5A059] text-sm transition-colors" data-testid="footer-link-hakkimizda">Hakkımızda</Link></li>
@@ -30,7 +30,7 @@ const Footer = () => {
           </div>
 
           <div>
-            <h3 className="text-[#F5F5F7] font-medium text-lg mb-6">Hizmetlerimiz</h3>
+            <h3 className="text-[#F5F5F7] font-medium text-base md:text-lg mb-4 md:mb-6">Hizmetlerimiz</h3>
             <ul className="space-y-3">
               <li className="text-[#86868B] text-sm">Konut Projeleri</li>
               <li className="text-[#86868B] text-sm">Ticari Yapılar</li>
@@ -40,8 +40,8 @@ const Footer = () => {
             </ul>
           </div>
 
-          <div>
-            <h3 className="text-[#F5F5F7] font-medium text-lg mb-6">İletişim</h3>
+          <div className="col-span-2 md:col-span-1">
+            <h3 className="text-[#F5F5F7] font-medium text-base md:text-lg mb-4 md:mb-6">İletişim</h3>
             <ul className="space-y-4">
               <li className="flex items-start gap-3 text-[#86868B] text-sm">
                 <MapPin size={18} className="text-[#C5A059] mt-1 flex-shrink-0" />

@@ -248,9 +248,9 @@ const DreamsPage = () => {
       </section>
 
       {/* Dream Form */}
-      <section className="py-32 bg-[#050505]" data-testid="dreams-form-section">
+      <section className="py-20 md:py-32 bg-[#050505]" data-testid="dreams-form-section">
         <div className="max-w-[1400px] mx-auto px-6 md:px-12">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16">
             {/* Left - Intro */}
             <motion.div
               initial={{ opacity: 0, x: -30 }}
@@ -276,7 +276,7 @@ const DreamsPage = () => {
                 </span>
               </motion.div>
 
-              <h2 className="font-light text-3xl md:text-4xl tracking-tight text-[#F5F5F7] mb-6 leading-tight">
+              <h2 className="font-light text-2xl md:text-4xl tracking-tight text-[#F5F5F7] mb-6 leading-tight">
                 Hayalinizi Bize Anlatın,<br/>Biz Gerçeğe Dönüştürelim
               </h2>
               <p className="text-[#86868B] text-base md:text-lg font-light leading-relaxed mb-8">

@@ -110,8 +110,8 @@ const HomePage = () => {
               Güçlü yapı sistemlerinden zarif iç mekan detaylarına kadar her malzemeyi özenle seçiyoruz.
             </p>
             {/* Signature Statement */}
-            <div className="inline-block bg-gradient-to-r from-[#C5A059]/10 via-[#C5A059]/5 to-transparent backdrop-blur-sm border-l-2 border-[#C5A059] px-8 py-4">
-              <p className="text-[#F5F5F7] text-xl md:text-2xl font-light italic">
+            <div className="inline-block bg-gradient-to-r from-[#C5A059]/10 via-[#C5A059]/5 to-transparent backdrop-blur-sm border-l-2 border-[#C5A059] px-4 md:px-8 py-4 max-w-full">
+              <p className="text-[#F5F5F7] text-lg md:text-2xl font-light italic">
                 "Yapının gücü temelden, yaşam kalitesi detaylardan gelir."
               </p>
             </div>
@@ -407,8 +407,8 @@ const HomePage = () => {
             viewport={{ once: true }}
             className="max-w-4xl mx-auto"
           >
-            <div className="bg-gradient-to-br from-[#C5A059]/5 to-transparent backdrop-blur-xl border border-[#C5A059]/20 p-10 md:p-12">
-              <p className="text-[#F5F5F7] text-xl md:text-2xl font-light leading-relaxed mb-8 text-center">
+            <div className="bg-gradient-to-br from-[#C5A059]/5 to-transparent backdrop-blur-xl border border-[#C5A059]/20 p-6 md:p-12">
+              <p className="text-[#F5F5F7] text-base md:text-2xl font-light leading-relaxed mb-8 text-center">
                 Yapılarımızda kullandığımız her malzeme, hem yapısal güvenlik hem de günlük yaşam konforu için özenle seçilir. 
                 Sağlam temelden zarif iç mekanlara kadar her detay, uzun vadeli değer ve kaliteli yaşam için tasarlanır.
               </p>
@@ -428,7 +428,7 @@ const HomePage = () => {
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
             viewport={{ once: true }}
-            className="glassmorphic p-12 md:p-16 text-center"
+            className="glassmorphic p-8 md:p-16 text-center"
           >
             <h2 className="font-light text-4xl md:text-5xl tracking-tight text-[#F5F5F7] mb-6">
               Hayalinizdeki Evi

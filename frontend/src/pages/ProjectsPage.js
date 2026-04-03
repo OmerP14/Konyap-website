@@ -149,13 +149,13 @@ const ProjectsPage = () => {
               </h2>
               
               {/* Filter Tabs */}
-              <div className="flex gap-1" data-testid="project-filters">
+              <div className="flex gap-1 overflow-x-auto pb-1 -mx-1 px-1 scrollbar-hide" data-testid="project-filters">
                 {filters.map((filter) => (
                   <button
                     key={filter}
                     onClick={() => setActiveFilter(filter)}
                     data-testid={`filter-${filter.toLowerCase().replace(' ', '-')}`}
-                    className={`px-5 py-2 text-sm font-light transition-all duration-300 ${
+                    className={`px-4 md:px-5 py-2 text-sm font-light transition-all duration-300 whitespace-nowrap ${
                       activeFilter === filter
                         ? 'bg-[#C5A059] text-black'
                         : 'bg-transparent text-[#86868B] hover:text-[#F5F5F7]'

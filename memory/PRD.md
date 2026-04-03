@@ -21,15 +21,15 @@ Build a premium frontend website for "Konyap Mühendislik", a high-end construct
 
 ### Core Components
 - **Header:** Fixed glassmorphic, "Dreams" signature (Great Vibes + gold shimmer), mobile responsive
-- **Footer:** "Konyap Mühendislik", quick links (incl. Dreams), services, contact info
-- **ScrollToTop:** Fixes scroll position on route change
+- **Footer:** "Konyap Mühendislik", 2-col mobile grid, quick links (incl. Dreams), services, contact
+- **ScrollToTop:** Scrolls to top on route change
 - **PageTransition:** Framer Motion fade in/out between pages
 
 ### Pages (All Complete)
 - **Homepage:** Hero, brand positioning, trust indicators, Leaflet map, featured projects, quality materials, material standards (structural + interior)
 - **Hakkımızda:** Hero, brand philosophy, core principles, quality materials, stats
 - **Hizmetler:** 4 alternating full-width service sections, process timeline, CTA
-- **Projeler:** Featured hero, filter tabs, staggered grid, stats bar, CTA
+- **Projeler:** Featured hero, filter tabs (mobile scrollable), staggered grid, stats bar, CTA
 - **İletişim:** Contact info, form with validation
 - **Dreams:** Signature hero with reveal animation, 3 dream categories, 4 quality showcase items, dream project form
 
@@ -39,7 +39,17 @@ Build a premium frontend website for "Konyap Mühendislik", a high-end construct
 - Text: #F5F5F7 (primary), #86868B (secondary)
 - Fonts: Outfit (headings), Inter (body), Great Vibes (signature)
 - Animations: goldShimmer, goldGlow, signatureReveal, page transitions
-- Glassmorphic effects, gold gradients, hover zoom
+- Mobile: Responsive breakpoints at sm/md/lg, 2-col footer grid, scrollable filter tabs
+
+## Completed Features
+- All 6 pages fully responsive (mobile/tablet/desktop)
+- Scroll-to-top on route change
+- Page transition animations (AnimatePresence)
+- Gold dust shimmer on signature elements
+- Interactive Leaflet map with project markers
+- Filter tabs on Projects page
+- Contact form with validation
+- Dream project request form
 
 ## Backlog
 - P2: Prepare data structure for headless CMS

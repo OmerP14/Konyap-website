@@ -113,7 +113,7 @@ const AboutPage = () => {
               bizim için tercih değil, zorunluluktur."
             </p>
             <p className="text-[#C5A059] text-sm tracking-wider uppercase mt-6 font-light">
-              — Konya İnşaat Mühendislik
+              — Konyap Mühendislik
             </p>
           </motion.div>
         </div>

@@ -60,9 +60,9 @@ const Header = () => {
           <Link
             to="/dreams"
             data-testid="nav-dreams"
-            className="signature-container relative group"
+            className="signature-container relative group overflow-visible py-1"
           >
-            <span className={`font-signature text-2xl leading-none signature-glow transition-all duration-300 ${
+            <span className={`font-signature text-2xl signature-glow transition-all duration-300 inline-block ${
               location.pathname === '/dreams'
                 ? 'signature-gold'
                 : 'signature-gold opacity-80 group-hover:opacity-100'

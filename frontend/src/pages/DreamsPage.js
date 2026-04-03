@@ -94,12 +94,12 @@ const DreamsPage = () => {
             transition={{ duration: 1 }}
           >
             <motion.div
-              initial={{ clipPath: 'inset(0 100% 0 0)' }}
-              animate={{ clipPath: 'inset(0 0% 0 0)' }}
+              initial={{ clipPath: 'inset(-15% 100% -15% 0)' }}
+              animate={{ clipPath: 'inset(-15% 0% -15% 0)' }}
               transition={{ duration: 1.5, delay: 0.3, ease: [0.25, 0.46, 0.45, 0.94] }}
-              className="mb-8"
+              className="mb-8 overflow-visible"
             >
-              <span className="font-signature text-7xl md:text-8xl lg:text-9xl signature-gold signature-glow leading-none" data-testid="dreams-title">
+              <span className="font-signature text-7xl md:text-8xl lg:text-9xl signature-gold signature-glow inline-block" data-testid="dreams-title">
                 Konyap Dreams
               </span>
             </motion.div>
@@ -265,13 +265,13 @@ const DreamsPage = () => {
               </div>
 
               <motion.div
-                initial={{ clipPath: 'inset(0 100% 0 0)' }}
-                whileInView={{ clipPath: 'inset(0 0% 0 0)' }}
+                initial={{ clipPath: 'inset(-15% 100% -15% 0)' }}
+                whileInView={{ clipPath: 'inset(-15% 0% -15% 0)' }}
                 transition={{ duration: 1.2, ease: [0.25, 0.46, 0.45, 0.94] }}
                 viewport={{ once: true }}
-                className="mb-8"
+                className="mb-8 overflow-visible"
               >
-                <span className="font-signature text-5xl md:text-6xl signature-gold signature-glow leading-tight">
+                <span className="font-signature text-5xl md:text-6xl signature-gold signature-glow inline-block">
                   Konyap Dreams
                 </span>
               </motion.div>

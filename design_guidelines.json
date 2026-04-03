@@ -1,0 +1,129 @@
+{
+  "theme_and_archetype": {
+    "theme": "dark",
+    "archetype": "Archetype 5 (Jewel & Luxury) mixed with Apple-inspired minimalism",
+    "rationale": "High-end construction requires a cinematic, moody, and expensive feel. We use a strict Black-White-Gold palette to communicate premium quality, avoiding cluttered or generic construction templates. Deep blacks and generous whitespace highlight architectural photography."
+  },
+  "typography": {
+    "fonts": {
+      "headings": {
+        "family": "Outfit",
+        "weight": "font-light to font-medium",
+        "tracking": "tracking-tight",
+        "fallback": "sans-serif",
+        "import_url": "https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700&display=swap"
+      },
+      "body": {
+        "family": "Inter",
+        "weight": "font-light",
+        "tracking": "tracking-normal",
+        "fallback": "sans-serif",
+        "import_url": "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap"
+      }
+    },
+    "scale": {
+      "h1": "text-5xl md:text-6xl lg:text-7xl tracking-tighter leading-none",
+      "h2": "text-4xl md:text-5xl tracking-tight",
+      "h3": "text-2xl md:text-3xl",
+      "body": "text-base md:text-lg leading-relaxed text-[#86868B]",
+      "overline": "text-xs tracking-[0.2em] uppercase text-[#C5A059]"
+    }
+  },
+  "color_palette": {
+    "background": {
+      "main": "#050505",
+      "surface": "#111111",
+      "surface_light": "#1A1A1A"
+    },
+    "brand": {
+      "gold": "#C5A059",
+      "gold_hover": "#D4AF37",
+      "white": "#FFFFFF"
+    },
+    "text": {
+      "primary": "#F5F5F7",
+      "secondary": "#86868B",
+      "muted": "#555555"
+    },
+    "borders": {
+      "subtle": "rgba(255, 255, 255, 0.1)",
+      "gold_subtle": "rgba(197, 160, 89, 0.3)"
+    }
+  },
+  "layout_and_spacing": {
+    "strategy": "Generous Spacing Philosophy. Cinematic Apple-style landing page. Use massive padding (py-24 to py-32) between sections. No tight Bootstrap grids.",
+    "container": "max-w-[1400px] mx-auto px-6 md:px-12",
+    "grid": "Use asymmetrical bento grids for projects and materials. Avoid perfectly symmetrical 3-column layouts where possible.",
+    "glassmorphism": "backdrop-blur-xl bg-black/50 border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.12)]"
+  },
+  "components_instructions": {
+    "Header": {
+      "style": "Fixed, top-0, w-full, z-50. Crystal Glassmorphism (bg-black/40 backdrop-blur-2xl border-b border-white/10).",
+      "nav_links": "Ana Sayfa, Hakkımızda, Hizmetler, Projeler, İletişim",
+      "cta": "Solid gold button, text-black, simple 'İletişime Geç'."
+    },
+    "HeroSection": {
+      "style": "100vh full-bleed image background. Gradient overlay (bg-gradient-to-t from-[#050505] via-black/40 to-black/20).",
+      "content": "Fade-up animation on H1 and subtitle. Text must be perfectly legible over the background."
+    },
+    "TrustIndicators": {
+      "style": "Minimalist stat counters (e.g., '15+ Yıllık Tecrübe', '40+ Tamamlanan Proje'). Large typography for numbers in gold, small uppercase overlines for labels."
+    },
+    "InteractiveMap": {
+      "style": "Custom SVG or interactive absolute-positioned points over the abstract map background. Hovering over Meram, Selçuklu, or Karatay reveals a glassmorphic tooltip with project counts or 'Keşfet' CTA."
+    },
+    "FeaturedProjects": {
+      "style": "Bento-style or wide horizontal scroll grid. Images must zoom slightly on hover. Dark gradients over the bottom of images to hold project titles."
+    },
+    "QualityMaterials": {
+      "style": "Split section: Half cinematic texture (concrete/gold macro shot), half elegant typography explaining the engineering precision and durability."
+    },
+    "Footer": {
+      "style": "Massive py-32 padding. Dark surface background. Huge brand typography at the bottom."
+    }
+  },
+  "media": {
+    "logos": {
+      "main_gold": "https://static.prod-images.emergentagent.com/jobs/1b327e7c-19cf-4c85-bed7-e7541620f8e8/images/95ed89af96ff4e556a5584d3fed021db5a25475d824bbd378808602693202d37.png"
+    },
+    "hero": {
+      "cinematic_building": "https://static.prod-images.emergentagent.com/jobs/1b327e7c-19cf-4c85-bed7-e7541620f8e8/images/337002ad1bbfa3da65d4a836bd68083817a5d8d79666e2c3d8889879f640a6ee.png"
+    },
+    "textures": {
+      "premium_materials": "https://static.prod-images.emergentagent.com/jobs/1b327e7c-19cf-4c85-bed7-e7541620f8e8/images/fd93ae235961099f5af0567c6dc59891c13912b79e50d65da4ab9a1559a44a84.png",
+      "concrete_wall": "https://images.unsplash.com/photo-1737033764140-fcd66828325e?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzNDR8MHwxfHNlYXJjaHwyfHxwcmVtaXVtJTIwY29uY3JldGUlMjBzdGVlbCUyMHRleHR1cmV8ZW58MHx8fHwxNzc1MjM3Njg1fDA&ixlib=rb-4.1.0&q=85"
+    },
+    "backgrounds": {
+      "konya_map": "https://static.prod-images.emergentagent.com/jobs/1b327e7c-19cf-4c85-bed7-e7541620f8e8/images/debd6f84aaaaa91cdea6c020d3f8ae2d7a091966a6026a28781ec278b4eb2966.png"
+    },
+    "projects": [
+      {
+        "title": "Meram Vadi Konakları",
+        "url": "https://images.unsplash.com/photo-1768223933860-6d62bc5b2ff3?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzNzl8MHwxfHNlYXJjaHwxfHxsdXh1cnklMjBtb2Rlcm4lMjBhcmNoaXRlY3R1cmUlMjBleHRlcmlvcnxlbnwwfHx8fDE3NzUyMzc2ODV8MA&ixlib=rb-4.1.0&q=85"
+      },
+      {
+        "title": "Selçuklu Kule",
+        "url": "https://images.unsplash.com/photo-1622015663319-e97e697503ee?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzNzl8MHwxfHNlYXJjaHwyfHxsdXh1cnklMjBtb2Rlcm4lMjBhcmNoaXRlY3R1cmUlMjBleHRlcmlvcnxlbnwwfHx8fDE3NzUyMzc2ODV8MA&ixlib=rb-4.1.0&q=85"
+      },
+      {
+        "title": "Karatay Modern",
+        "url": "https://images.unsplash.com/photo-1766603636700-e9d80473f40f?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzNzl8MHwxfHNlYXJjaHw0fHxsdXh1cnklMjBtb2Rlcm4lMjBhcmNoaXRlY3R1cmUlMjBleHRlcmlvcnxlbnwwfHx8fDE3NzUyMzc2ODV8MA&ixlib=rb-4.1.0&q=85"
+      }
+    ]
+  },
+  "motion_and_interactions": {
+    "libraries_required": ["framer-motion", "lucide-react"],
+    "rules": [
+      "Use framer-motion for smooth entrance animations (y: 20 to 0, opacity: 0 to 1).",
+      "Stagger children for lists and grids.",
+      "Hovering buttons should scale slightly (1.02) and change background to a brighter gold.",
+      "Projects should have a slow image scale-up on hover (group-hover:scale-105 transition-transform duration-700)."
+    ]
+  },
+  "testing": {
+    "rules": "All interactive elements (buttons, nav links, map points, form inputs) MUST include a 'data-testid' attribute (e.g., data-testid='nav-hizmetler', data-testid='hero-cta-button')."
+  },
+  "language": {
+    "rules": "All content MUST be strictly in Turkish. Tone must be professional, luxurious, and highly authoritative. Example: 'Geleceği İnşa Ediyoruz' instead of 'We build the future'."
+  }
+}

@@ -1,171 +1,228 @@
 import { motion } from 'framer-motion';
-import { Building2, HardHat, Ruler, ClipboardCheck, Lightbulb, Shield } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
 import Footer from '@/components/Footer';
 
 const ServicesPage = () => {
+  const navigate = useNavigate();
+
   const services = [
     {
-      icon: Building2,
-      title: 'Konut Projeleri',
-      description: 'Modern mimari tasarımlarla yaşam alanları inşa ediyoruz. Villa, rezidans ve site projelerinde deneyimliyiz.',
-      features: ['Villa projeleri', 'Rezidans yapıları', 'Toplu konut siteleri'],
+      tag: 'KONUT PROJELERİ',
+      title: 'Yaşam Alanları\nTasarlıyoruz',
+      description: 'Modern mimari anlayış ve mühendislik hassasiyetiyle, Konya\'nın en prestijli lokasyonlarında villa, rezidans ve site projeleri gerçekleştiriyoruz. Her konut, ailelerin güvenle ve konforla yaşayacağı, uzun vadeli değer sunan bir yatırım olarak tasarlanır.',
+      features: ['Lüks villa projeleri', 'Yüksek standartlı rezidanslar', 'Geniş kapsamlı site projeleri', 'Yeşil alan ve peyzaj entegrasyonu'],
+      image: 'https://images.unsplash.com/photo-1774685110718-c5b4fe026144?crop=entropy&cs=srgb&fm=jpg&q=85',
+      reverse: false,
       testId: 'service-residential'
     },
     {
-      icon: HardHat,
-      title: 'Ticari Yapılar',
-      description: 'İş merkezleri, ofis binaları ve alışveriş kompleksleri gibi ticari projeleri gerçekleştiriyoruz.',
-      features: ['Ofis binaları', 'Plaza projeleri', 'Ticaret merkezleri'],
+      tag: 'TİCARİ YAPILAR',
+      title: 'İş Dünyasına\nGüçlü Yapılar',
+      description: 'İş merkezleri, ofis binaları ve alışveriş kompleksleri gibi büyük ölçekli ticari projelerde, işlevsellik ve estetik dengesini mükemmel şekilde kuruyoruz. Modern iş dünyasının ihtiyaçlarına uygun, enerji verimli ve sürdürülebilir yapılar inşa ediyoruz.',
+      features: ['A sınıfı ofis binaları', 'Çok katlı plaza projeleri', 'Alışveriş ve ticaret merkezleri', 'Akıllı bina sistemleri'],
+      image: 'https://images.unsplash.com/photo-1760246964044-1384f71665b9?crop=entropy&cs=srgb&fm=jpg&q=85',
+      reverse: true,
       testId: 'service-commercial'
     },
     {
-      icon: Ruler,
-      title: 'İnşaat Mühendisliği',
-      description: 'Statik hesaplama, zemin etüdü ve yapısal analiz hizmetleriyle güvenli projeler üretiyoruz.',
-      features: ['Statik hesaplama', 'Zemin analizi', 'Yapısal denetim'],
+      tag: 'MÜHENDİSLİK',
+      title: 'Hesaplanmış\nGüvenlik',
+      description: 'Statik hesaplama, zemin etüdü ve yapısal analiz hizmetleriyle her projenin güvenliğini baştan sona garanti altına alıyoruz. Depreme dayanıklı yapı tasarımı, bizim için bir tercih değil, temel zorunluluktur.',
+      features: ['Kapsamlı statik hesaplama', 'Profesyonel zemin analizi', 'Deprem güvenlik denetimi', 'Yapısal performans simülasyonu'],
+      image: 'https://images.unsplash.com/photo-1762146828422-50a8bd416d3c?crop=entropy&cs=srgb&fm=jpg&q=85',
+      reverse: false,
       testId: 'service-engineering'
     },
     {
-      icon: ClipboardCheck,
-      title: 'Proje Yönetimi',
-      description: 'Başlangıçtan teslimata kadar tüm inşaat sürecini profesyonelce yönetiyoruz.',
-      features: ['Planlama', 'Koordinasyon', 'Kalite kontrol'],
-      testId: 'service-management'
-    },
-    {
-      icon: Lightbulb,
-      title: 'Danışmanlık',
-      description: 'İnşaat süreçlerinde teknik ve hukuki danışmanlık hizmetleri sunuyoruz.',
-      features: ['Teknik danışmanlık', 'Hukuki destek', 'Yatırım analizi'],
+      tag: 'DANIŞMANLIK & YÖNETİM',
+      title: 'Baştan Sona\nProfesyonel Süreç',
+      description: 'Projelerinizi fikir aşamasından anahtar teslimine kadar profesyonelce yönetiyoruz. Teknik danışmanlık, hukuki destek ve yatırım analizi ile her adımda yanınızdayız.',
+      features: ['Anahtar teslim proje yönetimi', 'Teknik ve hukuki danışmanlık', 'Yatırım fizibilite analizi', 'TSE & ISO kalite denetimi'],
+      image: 'https://images.unsplash.com/photo-1774600166818-e554a4d4c376?crop=entropy&cs=srgb&fm=jpg&q=85',
+      reverse: true,
       testId: 'service-consulting'
-    },
-    {
-      icon: Shield,
-      title: 'Kalite Güvence',
-      description: 'Tüm projelerimizde TSE ve uluslararası standartlara uygun kalite kontrol uyguluyoruz.',
-      features: ['TSE standartları', 'ISO sertifikaları', 'Kalite denetimi'],
-      testId: 'service-quality'
     }
+  ];
+
+  const processSteps = [
+    { num: '01', title: 'Keşif & Analiz', desc: 'İhtiyaçlarınızı dinler, arazi analizi yapar ve projenizin temellerini belirleriz.' },
+    { num: '02', title: 'Tasarım & Planlama', desc: 'Mimarlar ve mühendislerle birlikte projenizi detaylı şekilde tasarlarız.' },
+    { num: '03', title: 'İnşaat & Uygulama', desc: 'En yüksek kalite standartlarıyla inşaat sürecini titizlikle yönetiriz.' },
+    { num: '04', title: 'Teslim & Destek', desc: 'Projenizi teslim eder, sonrasında da teknik destek sağlamaya devam ederiz.' }
   ];
 
   return (
     <div data-testid="services-page">
       {/* Hero */}
-      <section className="relative h-[60vh] flex items-center justify-center overflow-hidden" data-testid="services-hero">
+      <section className="relative h-[70vh] flex items-center justify-center overflow-hidden" data-testid="services-hero">
         <div 
           className="absolute inset-0 bg-cover bg-center"
           style={{
-            backgroundImage: 'url(https://images.unsplash.com/photo-1766603636700-e9d80473f40f?crop=entropy&cs=srgb&fm=jpg&q=85)'
+            backgroundImage: 'url(https://images.unsplash.com/photo-1758448511648-d7d8e1993c3f?crop=entropy&cs=srgb&fm=jpg&q=85)'
           }}
         />
         <div className="absolute inset-0 hero-overlay" />
         
-        <div className="relative z-10 max-w-[1400px] mx-auto px-6 md:px-12 text-center">
+        <div className="relative z-10 max-w-[1000px] mx-auto px-6 md:px-12 text-center">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
           >
-            <h1 className="font-light text-5xl md:text-6xl tracking-tighter text-[#F5F5F7] mb-4">
-              Hizmetlerimiz
+            <p className="text-[#C5A059] text-xs tracking-[0.3em] uppercase mb-6 font-light">HİZMETLERİMİZ</p>
+            <h1 className="font-light text-5xl md:text-6xl lg:text-7xl tracking-tighter text-[#F5F5F7] mb-8 leading-tight">
+              Kapsamlı İnşaat<br/>Çözümleri
             </h1>
-            <p className="text-[#86868B] text-base md:text-lg">
-              Kapsamlı inşaat ve mühendislik çözümleri
+            <p className="text-[#86868B] text-lg md:text-xl font-light leading-relaxed max-w-2xl mx-auto">
+              Konut projelerinden ticari yapılara, mühendislik hizmetlerinden danışmanlığa kadar geniş bir yelpazede profesyonel çözümler sunuyoruz.
             </p>
           </motion.div>
         </div>
       </section>
 
-      {/* Services */}
-      <section className="py-32 bg-[#050505]" data-testid="services-list-section">
-        <div className="max-w-[1400px] mx-auto px-6 md:px-12">
+      {/* Services - Alternating Full-Width Sections */}
+      {services.map((service, index) => (
+        <section 
+          key={index}
+          className={`py-0 ${index % 2 === 0 ? 'bg-[#050505]' : 'bg-[#000000]'}`}
+          data-testid={service.testId}
+        >
+          <div className={`max-w-[1400px] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-0 ${service.reverse ? 'lg:direction-rtl' : ''}`}>
+            {/* Image */}
+            <motion.div
+              initial={{ opacity: 0, x: service.reverse ? 40 : -40 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.8 }}
+              viewport={{ once: true }}
+              className={`relative h-[500px] lg:h-[700px] overflow-hidden ${service.reverse ? 'lg:order-2' : 'lg:order-1'}`}
+            >
+              <img
+                src={service.image}
+                alt={service.title}
+                className="w-full h-full object-cover image-hover-zoom"
+                loading="lazy"
+              />
+              <div className={`absolute inset-0 ${service.reverse ? 'bg-gradient-to-l' : 'bg-gradient-to-r'} from-transparent via-transparent to-black/30`} />
+            </motion.div>
+
+            {/* Content */}
+            <motion.div
+              initial={{ opacity: 0, x: service.reverse ? -40 : 40 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.8, delay: 0.1 }}
+              viewport={{ once: true }}
+              className={`flex flex-col justify-center px-8 md:px-16 lg:px-20 py-16 lg:py-0 ${service.reverse ? 'lg:order-1' : 'lg:order-2'}`}
+            >
+              <p className="text-[#C5A059] text-xs tracking-[0.3em] uppercase mb-6 font-light">{service.tag}</p>
+              <h2 className="font-light text-3xl md:text-4xl lg:text-5xl tracking-tight text-[#F5F5F7] mb-8 leading-tight whitespace-pre-line">
+                {service.title}
+              </h2>
+              <p className="text-[#86868B] text-base md:text-lg leading-relaxed mb-10 font-light">
+                {service.description}
+              </p>
+              <div className="space-y-3 mb-10">
+                {service.features.map((feature, idx) => (
+                  <div key={idx} className="flex items-center gap-3">
+                    <div className="w-1.5 h-1.5 rounded-full bg-[#C5A059]" />
+                    <span className="text-[#F5F5F7] text-sm font-light">{feature}</span>
+                  </div>
+                ))}
+              </div>
+              <div>
+                <button
+                  onClick={() => navigate('/iletisim')}
+                  className="group inline-flex items-center gap-3 text-[#C5A059] text-sm font-light tracking-wide hover:gap-4 transition-all duration-300"
+                  data-testid={`${service.testId}-cta`}
+                >
+                  Bilgi Alın
+                  <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform duration-300" />
+                </button>
+              </div>
+            </motion.div>
+          </div>
+        </section>
+      ))}
+
+      {/* Process Timeline */}
+      <section className="py-32 bg-[#000000] relative overflow-hidden" data-testid="services-process-section">
+        <div className="absolute inset-0 bg-gradient-to-br from-[#0A0A0A] via-[#1A1410] to-[#000000]" />
+        
+        <div className="max-w-[1400px] mx-auto px-6 md:px-12 relative z-10">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
             viewport={{ once: true }}
-            className="text-center mb-16"
+            className="text-center mb-20"
           >
-            <p className="text-[#C5A059] text-xs tracking-[0.2em] uppercase mb-4">ÇÖZÜMLER</p>
-            <h2 className="font-light text-4xl md:text-5xl tracking-tight text-[#F5F5F7] mb-6">
-              Sunduğumuz Hizmetler
+            <p className="text-[#C5A059] text-xs tracking-[0.3em] uppercase mb-6 font-light">SÜREÇ</p>
+            <h2 className="font-light text-4xl md:text-5xl lg:text-6xl tracking-tighter text-[#F5F5F7] mb-6">
+              Nasıl Çalışıyoruz
             </h2>
-            <p className="text-[#86868B] text-base md:text-lg leading-relaxed max-w-2xl mx-auto">
-              Kapsamlı inşaat ve mühendislik hizmetlerimizle, projelerinizi baştan sona profesyonelce yönetiyoruz.
+            <p className="text-[#86868B] text-base md:text-lg font-light max-w-2xl mx-auto">
+              Her projemiz, titiz bir planlama ve uygulama sürecinden geçer.
             </p>
           </motion.div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {services.map((service, index) => {
-              const Icon = service.icon;
-              return (
+          <div className="relative">
+            {/* Vertical line */}
+            <div className="hidden lg:block absolute left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-transparent via-[#C5A059]/30 to-transparent" />
+
+            <div className="space-y-16 lg:space-y-24">
+              {processSteps.map((step, index) => (
                 <motion.div
                   key={index}
-                  initial={{ opacity: 0, y: 30 }}
+                  initial={{ opacity: 0, y: 40 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.6, delay: index * 0.1 }}
                   viewport={{ once: true }}
-                  className="glassmorphic p-8 hover:border-[#C5A059]/50 transition-all duration-300"
-                  data-testid={service.testId}
+                  className={`flex flex-col lg:flex-row items-center gap-8 lg:gap-16 ${index % 2 === 0 ? '' : 'lg:flex-row-reverse'}`}
+                  data-testid={`process-step-${index + 1}`}
                 >
-                  <div className="inline-flex items-center justify-center w-14 h-14 rounded-full bg-[#C5A059]/10 mb-6">
-                    <Icon size={24} className="text-[#C5A059]" />
+                  <div className={`flex-1 ${index % 2 === 0 ? 'lg:text-right' : 'lg:text-left'} text-center lg:text-inherit`}>
+                    <div className="text-gradient-gold text-6xl md:text-7xl font-light mb-4">{step.num}</div>
+                    <h3 className="text-[#F5F5F7] text-2xl md:text-3xl font-light tracking-tight mb-4">{step.title}</h3>
+                    <p className="text-[#86868B] text-base font-light leading-relaxed max-w-md mx-auto lg:mx-0 lg:ml-auto">
+                      {step.desc}
+                    </p>
                   </div>
-                  <h3 className="text-[#F5F5F7] text-2xl font-light mb-4">{service.title}</h3>
-                  <p className="text-[#86868B] text-sm leading-relaxed mb-6">{service.description}</p>
-                  <ul className="space-y-2">
-                    {service.features.map((feature, idx) => (
-                      <li key={idx} className="text-[#86868B] text-sm flex items-center gap-2">
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#C5A059]" />
-                        {feature}
-                      </li>
-                    ))}
-                  </ul>
+                  
+                  {/* Center dot */}
+                  <div className="hidden lg:flex flex-shrink-0 w-4 h-4 rounded-full bg-[#C5A059] border-4 border-[#000000] relative z-10" />
+                  
+                  <div className="flex-1" />
                 </motion.div>
-              );
-            })}
+              ))}
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Process */}
-      <section className="py-32 bg-[#111111]" data-testid="services-process-section">
+      {/* CTA */}
+      <section className="py-32 bg-[#050505]" data-testid="services-cta-section">
         <div className="max-w-[1400px] mx-auto px-6 md:px-12">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
+            transition={{ duration: 0.8 }}
             viewport={{ once: true }}
-            className="text-center mb-16"
+            className="text-center"
           >
-            <p className="text-[#C5A059] text-xs tracking-[0.2em] uppercase mb-4">SÜREÇ</p>
-            <h2 className="font-light text-4xl md:text-5xl tracking-tight text-[#F5F5F7]">
-              Nasıl Çalışıyoruz
+            <h2 className="font-light text-4xl md:text-5xl tracking-tight text-[#F5F5F7] mb-6">
+              Projenizi Birlikte<br/>Hayata Geçirelim
             </h2>
+            <p className="text-[#86868B] text-base md:text-lg leading-relaxed max-w-2xl mx-auto mb-10 font-light">
+              İhtiyaçlarınıza özel çözümler üretmek için bizimle iletişime geçin.
+            </p>
+            <button
+              onClick={() => navigate('/iletisim')}
+              className="bg-[#C5A059] hover:bg-[#D4AF37] text-black px-10 py-4 text-sm font-medium transition-all duration-200 hover:scale-105"
+              data-testid="services-final-cta"
+            >
+              Hemen İletişime Geçin
+            </button>
           </motion.div>
-
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-            {[
-              { step: '01', title: 'Keşif & Analiz', desc: 'İhtiyaçlarınızı dinler ve arazi analizi yaparız' },
-              { step: '02', title: 'Tasarım & Planlama', desc: 'Projelerinizi mimarlar ve mühendislerle tasarlarız' },
-              { step: '03', title: 'İnşaat & Uygulama', desc: 'Kalite standartlarıyla inşaat sürecini yönetiriz' },
-              { step: '04', title: 'Teslim & Destek', desc: 'Projenizi teslim eder ve sonrası destek sağlarız' }
-            ].map((item, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: index * 0.1 }}
-                viewport={{ once: true }}
-                className="text-center"
-                data-testid={`process-step-${index + 1}`}
-              >
-                <div className="text-gradient-gold text-5xl font-light mb-4">{item.step}</div>
-                <h3 className="text-[#F5F5F7] text-xl font-light mb-3">{item.title}</h3>
-                <p className="text-[#86868B] text-sm leading-relaxed">{item.desc}</p>
-              </motion.div>
-            ))}
-          </div>
         </div>
       </section>
 

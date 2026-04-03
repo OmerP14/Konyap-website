@@ -66,7 +66,7 @@ const Footer = () => {
         <div className="border-t border-white/10 pt-8">
           <div className="flex flex-col md:flex-row justify-between items-center gap-4">
             <p className="text-[#555555] text-sm">
-              © {new Date().getFullYear()} Konya İnşaat Mühendislik. Tüm hakları saklıdır.
+              © {new Date().getFullYear()} Konyap Mühendislik. Tüm hakları saklıdır.
             </p>
             <div className="flex gap-6">
               <a href="#" className="text-[#86868B] hover:text-[#C5A059] text-sm transition-colors">Gizlilik Politikası</a>

@@ -29,19 +29,28 @@ const ContactPage = () => {
     {
       icon: MapPin,
       title: 'Adres',
-      content: 'Meram, Konya, Türkiye',
+      content: 'Uluırmak Mah. Dr. Ahmet Özcan Cad. 179A Meram/KONYA',
       testId: 'contact-address'
     },
     {
       icon: Phone,
       title: 'Telefon',
-      content: '+90 332 XXX XX XX',
+      content: (
+        <div className="flex flex-col gap-1">
+          <a href="tel:+905320658519" className="hover:text-[#C5A059] transition-colors">0 532 065 8519</a>
+          <a href="tel:+905308900502" className="hover:text-[#C5A059] transition-colors">+90 530 890 0502</a>
+        </div>
+      ),
       testId: 'contact-phone'
     },
     {
       icon: Mail,
       title: 'E-posta',
-      content: 'info@konyainsaat.com',
+      content: (
+        <a href="mailto:konyapmuhendislik@gmail.com" className="hover:text-[#C5A059] transition-colors break-all">
+          konyapmuhendislik@gmail.com
+        </a>
+      ),
       testId: 'contact-email'
     },
     {
@@ -117,7 +126,7 @@ const ContactPage = () => {
                       </div>
                       <div>
                         <h3 className="text-[#F5F5F7] font-medium mb-1">{info.title}</h3>
-                        <p className="text-[#86868B] text-sm">{info.content}</p>
+                        <div className="text-[#86868B] text-sm">{info.content}</div>
                       </div>
                     </motion.div>
                   );

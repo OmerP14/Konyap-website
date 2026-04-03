@@ -48,15 +48,20 @@ const Footer = () => {
             <ul className="space-y-4">
               <li className="flex items-start gap-3 text-[#86868B] text-sm">
                 <MapPin size={18} className="text-[#C5A059] mt-1 flex-shrink-0" />
-                <span>Meram, Konya, Türkiye</span>
+                <span>Uluırmak Mah. Dr. Ahmet Özcan Cad. 179A Meram/KONYA</span>
               </li>
               <li className="flex items-center gap-3 text-[#86868B] text-sm">
                 <Phone size={18} className="text-[#C5A059] flex-shrink-0" />
-                <span>+90 332 XXX XX XX</span>
+                <div className="flex flex-col gap-1">
+                  <a href="tel:+905320658519" className="hover:text-[#C5A059] transition-colors">0 532 065 8519</a>
+                  <a href="tel:+905308900502" className="hover:text-[#C5A059] transition-colors">+90 530 890 0502</a>
+                </div>
               </li>
               <li className="flex items-center gap-3 text-[#86868B] text-sm">
                 <Mail size={18} className="text-[#C5A059] flex-shrink-0" />
-                <span>info@konyainsaat.com</span>
+                <a href="mailto:konyapmuhendislik@gmail.com" className="hover:text-[#C5A059] transition-colors break-all">
+                  konyapmuhendislik@gmail.com
+                </a>
               </li>
             </ul>
           </div>

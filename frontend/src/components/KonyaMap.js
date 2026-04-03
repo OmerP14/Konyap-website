@@ -187,7 +187,8 @@ const KonyaMap = () => {
           justify-content: center;
           position: relative;
           opacity: ${opacity};
-          transform: ${isSelected ? 'scale(1.1)' : 'scale(1)'};
+          transform: ${isSelected ? 'scale(1.1)' : 'scale(1)'} translateZ(0);
+          will-change: transform, opacity;
         ">
           <div style="
             width: 10px;
@@ -353,6 +354,10 @@ const KonyaMap = () => {
                 scrollWheelZoom={true}
                 style={{ height: '100%', width: '100%', background: '#000000', borderRadius: '2px' }}
                 data-testid="leaflet-map-container"
+                preferCanvas={true}
+                zoomAnimation={true}
+                fadeAnimation={true}
+                markerZoomAnimation={true}
               >
                 <TileLayer
                   attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
@@ -495,6 +500,7 @@ const KonyaMap = () => {
       <style jsx global>{`
         .leaflet-container {
           font-family: 'Inter', sans-serif;
+          transform: translateZ(0);
         }
         .leaflet-popup-content-wrapper {
           background: rgba(0, 0, 0, 0.95);
@@ -523,9 +529,15 @@ const KonyaMap = () => {
         .custom-marker {
           background: transparent !important;
           border: none !important;
+          transform: translateZ(0);
+          will-change: transform;
         }
         .leaflet-tile {
           filter: grayscale(100%) brightness(0.28) contrast(1.5) saturate(0);
+          transform: translateZ(0);
+        }
+        .leaflet-tile-container {
+          transform: translateZ(0);
         }
       `}</style>
     </section>

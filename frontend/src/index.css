@@ -13,6 +13,7 @@
 
   html {
     scroll-behavior: smooth;
+    overflow-x: hidden;
   }
 
   body {
@@ -22,10 +23,23 @@
     -moz-osx-font-smoothing: grayscale;
     background-color: #050505;
     color: #F5F5F7;
+    overflow-x: hidden;
   }
 
   h1, h2, h3, h4, h5, h6 {
     font-family: 'Outfit', sans-serif;
+  }
+
+  /* Performance optimizations */
+  img {
+    content-visibility: auto;
+  }
+
+  /* GPU acceleration for animations */
+  .glassmorphic,
+  [class*="backdrop-blur"] {
+    transform: translateZ(0);
+    will-change: transform;
   }
 }
 

@@ -1,11 +1,12 @@
 import { useState } from 'react';
 import { MapContainer, TileLayer, Marker, Popup, useMap } from 'react-leaflet';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, MapPin, CheckCircle, Clock, Building2, ZoomIn, ZoomOut, Maximize2 } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
+import { X, MapPin, Clock, Building2, ZoomIn, ZoomOut, Maximize2, ArrowRight } from 'lucide-react';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 
-// Fix Leaflet default icon issue with Webpack
+// Fix Leaflet default icon issue
 delete L.Icon.Default.prototype._getIconUrl;
 L.Icon.Default.mergeOptions({
   iconRetinaUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/images/marker-icon-2x.png',
@@ -13,7 +14,7 @@ L.Icon.Default.mergeOptions({
   shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/images/marker-shadow.png',
 });
 
-// Real Konya project data with actual coordinates
+// Real Konya project data with cover images
 const projectsData = [
   {
     id: 1,
@@ -25,7 +26,8 @@ const projectsData = [
     units: 48,
     year: '2023',
     completionRate: 100,
-    coordinates: [37.8452, 32.4623] // Real Meram coordinates
+    coordinates: [37.8452, 32.4623],
+    coverImage: 'https://images.unsplash.com/photo-1768223933860-6d62bc5b2ff3?crop=entropy&cs=srgb&fm=jpg&q=85&w=600'
   },
   {
     id: 2,
@@ -37,7 +39,8 @@ const projectsData = [
     units: 36,
     year: '2022',
     completionRate: 100,
-    coordinates: [37.8523, 32.4712]
+    coordinates: [37.8523, 32.4712],
+    coverImage: 'https://images.unsplash.com/photo-1737033764140-fcd66828325e?crop=entropy&cs=srgb&fm=jpg&q=85&w=600'
   },
   {
     id: 3,
@@ -49,7 +52,8 @@ const projectsData = [
     units: 120,
     year: '2025',
     completionRate: 65,
-    coordinates: [37.8756, 32.5123] // Real Selçuklu coordinates
+    coordinates: [37.8756, 32.5123],
+    coverImage: 'https://images.unsplash.com/photo-1622015663319-e97e697503ee?crop=entropy&cs=srgb&fm=jpg&q=85&w=600'
   },
   {
     id: 4,
@@ -61,7 +65,8 @@ const projectsData = [
     units: 90,
     year: '2023',
     completionRate: 100,
-    coordinates: [37.8823, 32.5234]
+    coordinates: [37.8823, 32.5234],
+    coverImage: 'https://images.unsplash.com/photo-1768223933860-6d62bc5b2ff3?crop=entropy&cs=srgb&fm=jpg&q=85&w=600'
   },
   {
     id: 5,
@@ -73,7 +78,8 @@ const projectsData = [
     units: 80,
     year: '2025',
     completionRate: 45,
-    coordinates: [37.8689, 32.5045]
+    coordinates: [37.8689, 32.5045],
+    coverImage: 'https://images.unsplash.com/photo-1622015663319-e97e697503ee?crop=entropy&cs=srgb&fm=jpg&q=85&w=600'
   },
   {
     id: 6,
@@ -85,7 +91,8 @@ const projectsData = [
     units: 72,
     year: '2024',
     completionRate: 100,
-    coordinates: [37.8712, 32.4856] // Real Karatay coordinates
+    coordinates: [37.8712, 32.4856],
+    coverImage: 'https://images.unsplash.com/photo-1766603636700-e9d80473f40f?crop=entropy&cs=srgb&fm=jpg&q=85&w=600'
   },
   {
     id: 7,
@@ -97,7 +104,8 @@ const projectsData = [
     units: 'Ticari',
     year: '2026',
     completionRate: 30,
-    coordinates: [37.8634, 32.4923]
+    coordinates: [37.8634, 32.4923],
+    coverImage: 'https://images.unsplash.com/photo-1622015663319-e97e697503ee?crop=entropy&cs=srgb&fm=jpg&q=85&w=600'
   },
   {
     id: 8,
@@ -109,39 +117,35 @@ const projectsData = [
     units: 24,
     year: '2023',
     completionRate: 100,
-    coordinates: [37.8578, 32.4789]
+    coordinates: [37.8578, 32.4789],
+    coverImage: 'https://images.unsplash.com/photo-1766603636700-e9d80473f40f?crop=entropy&cs=srgb&fm=jpg&q=85&w=600'
   }
 ];
 
-// Custom map controls component
 const MapControls = () => {
   const map = useMap();
-
-  const handleZoomIn = () => map.zoomIn();
-  const handleZoomOut = () => map.zoomOut();
-  const handleReset = () => map.setView([37.8667, 32.4833], 12);
 
   return (
     <div className="absolute top-4 right-4 z-[1000] flex flex-col gap-2">
       <button
-        onClick={handleZoomIn}
-        className="glassmorphic w-10 h-10 flex items-center justify-center hover:bg-[#C5A059]/10 transition-all"
+        onClick={() => map.zoomIn()}
+        className="w-11 h-11 flex items-center justify-center bg-black/60 backdrop-blur-xl border border-[#C5A059]/20 hover:border-[#C5A059]/40 hover:bg-black/80 transition-all shadow-lg hover:shadow-[0_0_20px_rgba(197,160,89,0.3)]"
         data-testid="map-zoom-in"
         title="Yakınlaştır"
       >
         <ZoomIn size={18} className="text-[#C5A059]" />
       </button>
       <button
-        onClick={handleZoomOut}
-        className="glassmorphic w-10 h-10 flex items-center justify-center hover:bg-[#C5A059]/10 transition-all"
+        onClick={() => map.zoomOut()}
+        className="w-11 h-11 flex items-center justify-center bg-black/60 backdrop-blur-xl border border-[#C5A059]/20 hover:border-[#C5A059]/40 hover:bg-black/80 transition-all shadow-lg hover:shadow-[0_0_20px_rgba(197,160,89,0.3)]"
         data-testid="map-zoom-out"
         title="Uzaklaştır"
       >
         <ZoomOut size={18} className="text-[#C5A059]" />
       </button>
       <button
-        onClick={handleReset}
-        className="glassmorphic w-10 h-10 flex items-center justify-center hover:bg-[#C5A059]/10 transition-all"
+        onClick={() => map.setView([37.8667, 32.4833], 12)}
+        className="w-11 h-11 flex items-center justify-center bg-black/60 backdrop-blur-xl border border-[#C5A059]/20 hover:border-[#C5A059]/40 hover:bg-black/80 transition-all shadow-lg hover:shadow-[0_0_20px_rgba(197,160,89,0.3)]"
         data-testid="map-reset"
         title="Sıfırla"
       >
@@ -154,15 +158,18 @@ const MapControls = () => {
 const KonyaMap = () => {
   const [selectedProject, setSelectedProject] = useState(null);
   const [hoveredMarker, setHoveredMarker] = useState(null);
-  const [mapReady, setMapReady] = useState(false);
+  const navigate = useNavigate();
 
-  // Center of Konya
   const konyaCenter = [37.8667, 32.4833];
 
-  // Custom marker icons
-  const createCustomIcon = (isCompleted, isHovered) => {
+  const createCustomIcon = (project, isSelected, isHovered) => {
+    const isCompleted = project.status === 'completed';
+    const isDimmed = selectedProject && selectedProject.id !== project.id;
     const color = isCompleted ? '#C5A059' : '#F5F5F7';
-    const size = isHovered ? 32 : 28;
+    const size = isSelected ? 36 : (isHovered ? 32 : 28);
+    const opacity = isDimmed ? 0.3 : 1;
+    const glowIntensity = isSelected ? '0 0 25px rgba(197,160,89,0.6), 0 0 40px rgba(197,160,89,0.3)' : 
+                          isHovered ? '0 0 15px rgba(197,160,89,0.4)' : '0 4px 12px rgba(0,0,0,0.6)';
     
     return L.divIcon({
       className: 'custom-marker',
@@ -173,28 +180,31 @@ const KonyaMap = () => {
           background: ${color};
           border: 3px solid ${isCompleted ? '#D4AF37' : '#86868B'};
           border-radius: 50%;
-          box-shadow: 0 4px 12px rgba(0,0,0,0.4);
-          transition: all 0.3s ease;
+          box-shadow: ${glowIntensity};
+          transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
           display: flex;
           align-items: center;
           justify-content: center;
           position: relative;
+          opacity: ${opacity};
+          transform: ${isSelected ? 'scale(1.1)' : 'scale(1)'};
         ">
           <div style="
-            width: 8px;
-            height: 8px;
-            background: #050505;
+            width: 10px;
+            height: 10px;
+            background: #000000;
             border-radius: 50%;
           "></div>
           <div style="
             position: absolute;
-            top: -2px;
-            right: -2px;
-            width: 10px;
-            height: 10px;
+            top: -3px;
+            right: -3px;
+            width: 12px;
+            height: 12px;
             background: ${isCompleted ? '#00FF00' : '#FFA500'};
             border-radius: 50%;
-            border: 2px solid #050505;
+            border: 2px solid #000000;
+            box-shadow: 0 0 8px ${isCompleted ? 'rgba(0,255,0,0.6)' : 'rgba(255,165,0,0.6)'};
             ${!isCompleted ? 'animation: blink 2s infinite;' : ''}
           "></div>
         </div>
@@ -214,12 +224,15 @@ const KonyaMap = () => {
     setSelectedProject(project);
   };
 
-  const closeProjectCard = () => {
-    setSelectedProject(null);
+  const handleProjectNavigate = (projectId) => {
+    navigate(`/projeler#project-${projectId}`);
   };
 
   return (
-    <section className="py-32 bg-[#050505] relative overflow-hidden" data-testid="konya-map-section">
+    <section className="py-32 bg-[#000000] relative overflow-hidden" data-testid="konya-map-section">
+      {/* Elegant background gradient */}
+      <div className="absolute inset-0 bg-gradient-to-b from-[#000000] via-[#0A0A0A] to-[#000000]" />
+      
       <div className="max-w-[1400px] mx-auto px-6 md:px-12 relative z-10">
         {/* Header */}
         <div className="text-center mb-12">
@@ -229,18 +242,18 @@ const KonyaMap = () => {
             transition={{ duration: 0.6 }}
             viewport={{ once: true }}
           >
-            <p className="text-[#C5A059] text-xs tracking-[0.2em] uppercase mb-4">İNTERAKTIF HARITA</p>
+            <p className="text-[#C5A059] text-xs tracking-[0.2em] uppercase mb-4 font-light">İNTERAKTIF HARITA</p>
             <h2 className="font-light text-4xl md:text-5xl tracking-tight text-[#F5F5F7] mb-6">
               Konya Proje Lokasyonları
             </h2>
-            <p className="text-[#86868B] text-base md:text-lg leading-relaxed max-w-2xl mx-auto">
+            <p className="text-[#6B6B6B] text-base md:text-lg leading-relaxed max-w-2xl mx-auto font-light">
               Gerçek harita üzerinde projelerimizi keşfedin. Zoom yapın, hareket ettirin ve projeleri inceleyin.
             </p>
           </motion.div>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
-          {/* District Stats Sidebar */}
+          {/* Premium Sidebar */}
           <motion.div
             initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -248,7 +261,7 @@ const KonyaMap = () => {
             viewport={{ once: true }}
             className="space-y-4"
           >
-            <h3 className="text-[#F5F5F7] font-medium text-lg mb-6 flex items-center gap-2">
+            <h3 className="text-[#F5F5F7] font-light text-lg mb-6 flex items-center gap-3">
               <Building2 size={20} className="text-[#C5A059]" />
               İlçe İstatistikleri
             </h3>
@@ -265,47 +278,50 @@ const KonyaMap = () => {
                   whileInView={{ opacity: 1, x: 0 }}
                   transition={{ duration: 0.5, delay: index * 0.1 }}
                   viewport={{ once: true }}
-                  className="glassmorphic p-4"
+                  className="bg-black/40 backdrop-blur-xl border border-[#C5A059]/10 p-5 hover:border-[#C5A059]/30 transition-all shadow-xl"
                   data-testid={`district-stat-${district.toLowerCase()}`}
                 >
-                  <div className="flex items-center justify-between mb-3">
-                    <span className="text-[#F5F5F7] font-medium">{district}</span>
-                    <span className="text-[#C5A059] text-sm">{totalCount} Proje</span>
+                  <div className="flex items-center justify-between mb-4">
+                    <span className="text-[#F5F5F7] font-light text-lg">{district}</span>
+                    <span className="text-[#C5A059] text-sm font-light">{totalCount} Proje</span>
                   </div>
-                  <div className="text-xs text-[#86868B] mb-2">
+                  <div className="text-xs text-[#6B6B6B] mb-3 font-light">
                     {completedCount} Tamamlandı • {totalCount - completedCount} Devam Ediyor
                   </div>
-                  <div className="w-full bg-[#1A1A1A] h-1.5 rounded-full overflow-hidden">
-                    <div 
-                      className="bg-[#C5A059] h-full transition-all duration-500"
-                      style={{ width: `${(completedCount / totalCount) * 100}%` }}
+                  <div className="w-full bg-[#0F0F0F] h-1 rounded-full overflow-hidden">
+                    <motion.div 
+                      initial={{ width: 0 }}
+                      whileInView={{ width: `${(completedCount / totalCount) * 100}%` }}
+                      transition={{ duration: 1, delay: 0.3 }}
+                      viewport={{ once: true }}
+                      className="bg-gradient-to-r from-[#C5A059] to-[#D4AF37] h-full shadow-[0_0_10px_rgba(197,160,89,0.5)]"
                     />
                   </div>
                 </motion.div>
               );
             })}
 
-            {/* Legend */}
-            <div className="glassmorphic p-4 mt-6">
-              <h4 className="text-[#F5F5F7] text-sm font-medium mb-3">Göstergeler</h4>
-              <div className="space-y-2">
-                <div className="flex items-center gap-2">
-                  <div className="w-4 h-4 rounded-full bg-[#C5A059] border-2 border-[#D4AF37] relative">
-                    <div className="absolute -top-1 -right-1 w-2 h-2 rounded-full bg-[#00FF00]" />
+            {/* Premium Legend */}
+            <div className="bg-black/40 backdrop-blur-xl border border-[#C5A059]/10 p-5 shadow-xl">
+              <h4 className="text-[#F5F5F7] text-sm font-light mb-4">Göstergeler</h4>
+              <div className="space-y-3">
+                <div className="flex items-center gap-3">
+                  <div className="w-5 h-5 rounded-full bg-[#C5A059] border-2 border-[#D4AF37] relative shadow-[0_0_10px_rgba(197,160,89,0.4)]">
+                    <div className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-[#00FF00] border border-[#000000]" />
                   </div>
-                  <span className="text-[#86868B] text-xs">Tamamlanan ({projectsData.filter(p => p.status === 'completed').length})</span>
+                  <span className="text-[#6B6B6B] text-xs font-light">Tamamlanan ({projectsData.filter(p => p.status === 'completed').length})</span>
                 </div>
-                <div className="flex items-center gap-2">
-                  <div className="w-4 h-4 rounded-full bg-[#F5F5F7] border-2 border-[#86868B] relative">
-                    <div className="absolute -top-1 -right-1 w-2 h-2 rounded-full bg-[#FFA500]" />
+                <div className="flex items-center gap-3">
+                  <div className="w-5 h-5 rounded-full bg-[#F5F5F7] border-2 border-[#86868B] relative">
+                    <div className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-[#FFA500] border border-[#000000]" />
                   </div>
-                  <span className="text-[#86868B] text-xs">Devam Eden ({projectsData.filter(p => p.status === 'ongoing').length})</span>
+                  <span className="text-[#6B6B6B] text-xs font-light">Devam Eden ({projectsData.filter(p => p.status === 'ongoing').length})</span>
                 </div>
               </div>
             </div>
           </motion.div>
 
-          {/* Map Container */}
+          {/* Premium Map Container */}
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
             whileInView={{ opacity: 1, scale: 1 }}
@@ -313,13 +329,12 @@ const KonyaMap = () => {
             viewport={{ once: true }}
             className="lg:col-span-3 relative"
           >
-            <div className="glassmorphic p-2 rounded-sm overflow-hidden" style={{ height: '600px' }}>
+            <div className="bg-black/40 backdrop-blur-xl border border-[#C5A059]/10 p-3 shadow-2xl" style={{ height: '600px' }}>
               <MapContainer
                 center={konyaCenter}
                 zoom={12}
                 scrollWheelZoom={true}
-                style={{ height: '100%', width: '100%', background: '#0A0A0A', borderRadius: '4px' }}
-                whenReady={() => setMapReady(true)}
+                style={{ height: '100%', width: '100%', background: '#000000', borderRadius: '2px' }}
                 data-testid="leaflet-map-container"
               >
                 <TileLayer
@@ -330,12 +345,15 @@ const KonyaMap = () => {
                 
                 <MapControls />
 
-                {/* Project Markers */}
                 {projectsData.map((project) => (
                   <Marker
                     key={project.id}
                     position={project.coordinates}
-                    icon={createCustomIcon(project.status === 'completed', hoveredMarker === project.id)}
+                    icon={createCustomIcon(
+                      project,
+                      selectedProject?.id === project.id,
+                      hoveredMarker === project.id
+                    )}
                     eventHandlers={{
                       click: () => handleMarkerClick(project),
                       mouseover: () => setHoveredMarker(project.id),
@@ -344,10 +362,10 @@ const KonyaMap = () => {
                     data-testid={`map-marker-${project.id}`}
                   >
                     <Popup>
-                      <div className="text-sm">
-                        <strong>{project.title}</strong>
+                      <div className="text-sm font-light">
+                        <strong className="text-[#C5A059]">{project.title}</strong>
                         <br />
-                        {project.neighborhood}, {project.district}
+                        <span className="text-[#6B6B6B]">{project.neighborhood}, {project.district}</span>
                       </div>
                     </Popup>
                   </Marker>
@@ -355,50 +373,60 @@ const KonyaMap = () => {
               </MapContainer>
             </div>
 
-            {/* Project Details Card */}
+            {/* Premium Project Details Card */}
             <AnimatePresence>
               {selectedProject && (
                 <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: 20 }}
-                  className="absolute bottom-6 left-6 right-6 glassmorphic p-6 border border-[#C5A059]/30 z-[1000]"
+                  initial={{ opacity: 0, y: 30, scale: 0.95 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: 30, scale: 0.95 }}
+                  transition={{ type: "spring", damping: 25, stiffness: 300 }}
+                  className="absolute bottom-6 left-6 right-6 bg-black/80 backdrop-blur-2xl border border-[#C5A059]/20 p-6 shadow-[0_20px_60px_rgba(0,0,0,0.8)] z-[1000]"
                   data-testid="project-detail-card"
                 >
                   <button
-                    onClick={closeProjectCard}
-                    className="absolute top-4 right-4 text-[#86868B] hover:text-[#F5F5F7] transition-colors"
+                    onClick={() => setSelectedProject(null)}
+                    className="absolute top-4 right-4 text-[#6B6B6B] hover:text-[#C5A059] transition-colors"
                     data-testid="close-project-card"
                   >
                     <X size={20} />
                   </button>
 
-                  <div className="flex items-start gap-4">
-                    <div className="flex-shrink-0 w-12 h-12 rounded-full bg-[#C5A059]/10 flex items-center justify-center">
-                      {selectedProject.status === 'completed' ? (
-                        <CheckCircle size={24} className="text-[#C5A059]" />
-                      ) : (
-                        <Clock size={24} className="text-[#F5F5F7]" />
-                      )}
+                  <div className="flex items-start gap-6">
+                    {/* Project Cover Image */}
+                    <div className="flex-shrink-0 w-32 h-32 rounded-sm overflow-hidden border border-[#C5A059]/20 shadow-lg">
+                      <img
+                        src={selectedProject.coverImage}
+                        alt={selectedProject.title}
+                        className="w-full h-full object-cover"
+                      />
                     </div>
 
+                    {/* Project Details */}
                     <div className="flex-1">
-                      <h3 className="text-[#F5F5F7] text-xl font-medium mb-2">{selectedProject.title}</h3>
-                      <div className="flex items-center gap-2 text-[#C5A059] text-xs tracking-wider uppercase mb-3">
+                      <div className="flex items-start justify-between mb-3">
+                        <h3 className="text-[#F5F5F7] text-2xl font-light tracking-tight">{selectedProject.title}</h3>
+                        {selectedProject.status === 'ongoing' && (
+                          <Clock size={20} className="text-[#C5A059] flex-shrink-0" />
+                        )}
+                      </div>
+                      
+                      <div className="flex items-center gap-2 text-[#C5A059] text-xs tracking-wider uppercase mb-4 font-light">
                         <MapPin size={12} />
                         <span>{selectedProject.neighborhood}, {selectedProject.district}</span>
                       </div>
-                      <p className="text-[#86868B] text-sm leading-relaxed mb-4">{selectedProject.description}</p>
+                      
+                      <p className="text-[#6B6B6B] text-sm leading-relaxed mb-5 font-light">{selectedProject.description}</p>
 
-                      <div className="flex items-center justify-between">
-                        <div className="text-xs">
-                          <span className="text-[#86868B]">{selectedProject.units} Konut</span>
-                          <span className="text-[#555555] mx-2">•</span>
-                          <span className="text-[#86868B]">{selectedProject.year}</span>
+                      <div className="flex items-center justify-between mb-4">
+                        <div className="text-xs font-light">
+                          <span className="text-[#6B6B6B]">{selectedProject.units} Konut</span>
+                          <span className="text-[#333333] mx-3">•</span>
+                          <span className="text-[#6B6B6B]">{selectedProject.year}</span>
                         </div>
-                        <span className={`px-3 py-1 text-xs font-medium rounded-sm ${
+                        <span className={`px-4 py-1.5 text-xs font-light tracking-wide ${
                           selectedProject.status === 'completed' 
-                            ? 'bg-[#C5A059]/20 text-[#C5A059] border border-[#C5A059]/30' 
+                            ? 'bg-[#C5A059]/15 text-[#C5A059] border border-[#C5A059]/30' 
                             : 'bg-[#F5F5F7]/10 text-[#F5F5F7] border border-[#F5F5F7]/20'
                         }`}>
                           {selectedProject.status === 'completed' ? 'Tamamlandı' : `%${selectedProject.completionRate} Tamamlandı`}
@@ -406,15 +434,24 @@ const KonyaMap = () => {
                       </div>
 
                       {selectedProject.status === 'ongoing' && (
-                        <div className="w-full bg-[#1A1A1A] h-1.5 rounded-full overflow-hidden mt-3">
+                        <div className="w-full bg-[#0F0F0F] h-1.5 rounded-full overflow-hidden mb-4">
                           <motion.div 
                             initial={{ width: 0 }}
                             animate={{ width: `${selectedProject.completionRate}%` }}
-                            transition={{ duration: 1, ease: 'easeOut' }}
-                            className="bg-[#F5F5F7] h-full"
+                            transition={{ duration: 1.2, ease: 'easeOut' }}
+                            className="bg-gradient-to-r from-[#F5F5F7] to-[#86868B] h-full shadow-[0_0_8px_rgba(245,245,247,0.3)]"
                           />
                         </div>
                       )}
+
+                      <button
+                        onClick={() => handleProjectNavigate(selectedProject.id)}
+                        className="w-full bg-[#C5A059] hover:bg-[#D4AF37] text-black px-6 py-3 text-sm font-medium tracking-wide transition-all duration-300 hover:shadow-[0_0_25px_rgba(197,160,89,0.5)] flex items-center justify-center gap-2"
+                        data-testid="project-detail-button"
+                      >
+                        Proje Detaylarını Gör
+                        <ArrowRight size={16} />
+                      </button>
                     </div>
                   </div>
                 </motion.div>
@@ -425,50 +462,53 @@ const KonyaMap = () => {
 
         {/* Map Info */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.3 }}
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          transition={{ duration: 0.6, delay: 0.4 }}
           viewport={{ once: true }}
           className="mt-8 text-center"
         >
-          <p className="text-[#555555] text-xs">
-            Haritayı zoom ve pan yaparak keşfedin. Proje marker'larına tıklayarak detayları görüntüleyin.
+          <p className="text-[#333333] text-xs font-light tracking-wide">
+            Haritayı zoom ve pan yaparak keşfedin • Proje marker'larına tıklayarak detayları görüntüleyin
           </p>
         </motion.div>
       </div>
 
-      {/* Custom Map Styles */}
+      {/* Premium Map Styles */}
       <style jsx global>{`
         .leaflet-container {
           font-family: 'Inter', sans-serif;
         }
         .leaflet-popup-content-wrapper {
-          background: rgba(17, 17, 17, 0.95);
-          backdrop-filter: blur(12px);
+          background: rgba(0, 0, 0, 0.95);
+          backdrop-filter: blur(20px);
           color: #F5F5F7;
           border: 1px solid rgba(197, 160, 89, 0.2);
-          border-radius: 4px;
+          border-radius: 2px;
+          box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);
         }
         .leaflet-popup-tip {
-          background: rgba(17, 17, 17, 0.95);
+          background: rgba(0, 0, 0, 0.95);
         }
         .leaflet-control-zoom {
           display: none;
         }
         .leaflet-control-attribution {
-          background: rgba(17, 17, 17, 0.8) !important;
-          color: #86868B !important;
-          font-size: 10px;
+          background: rgba(0, 0, 0, 0.6) !important;
+          backdrop-filter: blur(10px);
+          color: #333333 !important;
+          font-size: 9px;
+          border: 1px solid rgba(197, 160, 89, 0.1);
         }
         .leaflet-control-attribution a {
-          color: #C5A059 !important;
+          color: #6B6B6B !important;
         }
         .custom-marker {
           background: transparent !important;
           border: none !important;
         }
         .leaflet-tile {
-          filter: grayscale(100%) brightness(0.4) contrast(1.2);
+          filter: grayscale(100%) brightness(0.25) contrast(1.4) saturate(0);
         }
       `}</style>
     </section>

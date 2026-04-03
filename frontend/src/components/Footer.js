@@ -6,10 +6,9 @@ const Footer = () => {
     <footer className="bg-[#111111] py-32" data-testid="footer">
       <div className="max-w-[1400px] mx-auto px-6 md:px-12">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
-          {/* Brand */}
           <div>
             <img 
-              src="https://static.prod-images.emergentagent.com/jobs/1b327e7c-19cf-4c85-bed7-e7541620f8e8/images/95ed89af96ff4e556a5584d3fed021db5a25475d824bbd378808602693202d37.png" 
+              src="https://customer-assets.emergentagent.com/job_1b327e7c-19cf-4c85-bed7-e7541620f8e8/artifacts/j2nk9vze_Renkli%202.png" 
               alt="Konya İnşaat Mühendislik" 
               className="h-12 mb-6"
             />
@@ -18,7 +17,6 @@ const Footer = () => {
             </p>
           </div>
 
-          {/* Quick Links */}
           <div>
             <h3 className="text-[#F5F5F7] font-medium text-lg mb-6">Hızlı Bağlantılar</h3>
             <ul className="space-y-3">
@@ -30,7 +28,6 @@ const Footer = () => {
             </ul>
           </div>
 
-          {/* Services */}
           <div>
             <h3 className="text-[#F5F5F7] font-medium text-lg mb-6">Hizmetlerimiz</h3>
             <ul className="space-y-3">
@@ -42,7 +39,6 @@ const Footer = () => {
             </ul>
           </div>
 
-          {/* Contact */}
           <div>
             <h3 className="text-[#F5F5F7] font-medium text-lg mb-6">İletişim</h3>
             <ul className="space-y-4">
@@ -67,7 +63,6 @@ const Footer = () => {
           </div>
         </div>
 
-        {/* Bottom Bar */}
         <div className="border-t border-white/10 pt-8">
           <div className="flex flex-col md:flex-row justify-between items-center gap-4">
             <p className="text-[#555555] text-sm">

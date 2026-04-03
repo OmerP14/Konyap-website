@@ -32,16 +32,14 @@ const Header = () => {
       data-testid="main-header"
     >
       <nav className="max-w-[1400px] mx-auto px-6 md:px-12 py-4 flex items-center justify-between">
-        {/* Logo */}
         <Link to="/" className="flex items-center" data-testid="logo-link">
           <img 
-            src="https://static.prod-images.emergentagent.com/jobs/1b327e7c-19cf-4c85-bed7-e7541620f8e8/images/95ed89af96ff4e556a5584d3fed021db5a25475d824bbd378808602693202d37.png" 
+            src="https://customer-assets.emergentagent.com/job_1b327e7c-19cf-4c85-bed7-e7541620f8e8/artifacts/j2nk9vze_Renkli%202.png" 
             alt="Konya İnşaat Mühendislik" 
             className="h-12 md:h-14"
           />
         </Link>
 
-        {/* Desktop Navigation */}
         <div className="hidden lg:flex items-center gap-8">
           {navLinks.map((link) => (
             <Link
@@ -59,7 +57,6 @@ const Header = () => {
           ))}
         </div>
 
-        {/* CTA Button */}
         <Link
           to="/iletisim"
           data-testid="header-cta-button"
@@ -68,7 +65,6 @@ const Header = () => {
           İletişime Geç
         </Link>
 
-        {/* Mobile Menu Button */}
         <button
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
           className="lg:hidden text-[#F5F5F7] p-2"
@@ -79,7 +75,6 @@ const Header = () => {
         </button>
       </nav>
 
-      {/* Mobile Menu */}
       <AnimatePresence>
         {mobileMenuOpen && (
           <motion.div

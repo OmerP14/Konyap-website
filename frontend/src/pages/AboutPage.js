@@ -1,39 +1,48 @@
 import { motion } from 'framer-motion';
-import { Target, Award, Users, TrendingUp } from 'lucide-react';
+import { CheckCircle, Ruler, Shield, Award } from 'lucide-react';
 import Footer from '@/components/Footer';
 
 const AboutPage = () => {
-  const values = [
+  const principles = [
     {
-      icon: Target,
-      title: 'Vizyon',
-      description: 'Türkiye\'nin önde gelen inşaat firmalarından biri olmak ve yaşam kalitesini yükseltmek.',
-      testId: 'value-vision'
+      icon: Ruler,
+      title: 'Mimari Mükemmellik',
+      description: 'Her projemizde estetik ve işlevselliği birleştiren mimari çözümler üretiriz.',
+      testId: 'principle-architecture'
+    },
+    {
+      icon: Shield,
+      title: 'Üstün Malzeme Kalitesi',
+      description: 'Yalnızca test edilmiş, onaylanmış ve uzun ömürlü inşaat malzemeleri kullanırız.',
+      testId: 'principle-materials'
     },
     {
       icon: Award,
-      title: 'Kalite',
-      description: 'Her projede en yüksek kalite standartlarını koruyarak mükemmellik sağlamak.',
-      testId: 'value-quality'
+      title: 'Mühendislik Hassasiyeti',
+      description: 'Statik hesaplamalardan zemin etüdüne, her adımı titizlikle planlıyoruz.',
+      testId: 'principle-engineering'
     },
     {
-      icon: Users,
-      title: 'Müşteri Odaklı',
-      description: 'Müşteri memnuniyetini her zaman ön planda tutarak güven inşa etmek.',
-      testId: 'value-customer'
-    },
-    {
-      icon: TrendingUp,
-      title: 'İnovasyon',
-      description: 'Modern teknolojileri ve yenilikçi çözümleri projelerimize entegre etmek.',
-      testId: 'value-innovation'
+      icon: CheckCircle,
+      title: 'Uzun Vadeli Değer',
+      description: 'Bugün inşa ettiğimiz yapılar, yarının güvenli ve değerli mirası olacak.',
+      testId: 'principle-value'
     }
+  ];
+
+  const qualityStandards = [
+    'A+ kalite beton ve çelik yapı',
+    'Depreme dayanıklı altyapı',
+    'Yüksek yalıtım standartları',
+    'TSE ve uluslararası sertifikalar',
+    'Uzun ömürlü yapı tasarımı',
+    'Çevre dostu inşaat teknolojileri'
   ];
 
   return (
     <div data-testid="about-page">
       {/* Hero */}
-      <section className="relative h-[60vh] flex items-center justify-center overflow-hidden" data-testid="about-hero">
+      <section className="relative h-[70vh] flex items-center justify-center overflow-hidden" data-testid="about-hero">
         <div 
           className="absolute inset-0 bg-cover bg-center"
           style={{
@@ -42,70 +51,76 @@ const AboutPage = () => {
         />
         <div className="absolute inset-0 hero-overlay" />
         
-        <div className="relative z-10 max-w-[1400px] mx-auto px-6 md:px-12 text-center">
+        <div className="relative z-10 max-w-[1000px] mx-auto px-6 md:px-12 text-center">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
           >
-            <h1 className="font-light text-5xl md:text-6xl tracking-tighter text-[#F5F5F7] mb-4">
-              Hakkımızda
+            <p className="text-[#C5A059] text-xs tracking-[0.3em] uppercase mb-6 font-light">HAKKIMIZDA</p>
+            <h1 className="font-light text-5xl md:text-6xl lg:text-7xl tracking-tighter text-[#F5F5F7] mb-8 leading-tight">
+              Mimari,<br/>Malzeme,<br/>Mühendislik
             </h1>
-            <p className="text-[#86868B] text-base md:text-lg">
-              Konya'nın güvenilir inşaat ortağı
+            <p className="text-[#86868B] text-lg md:text-xl font-light leading-relaxed">
+              Kalite bir seçenek değil, kimliğimizin temelidir.
             </p>
           </motion.div>
         </div>
       </section>
 
-      {/* Story */}
-      <section className="py-32 bg-[#050505]" data-testid="about-story-section">
-        <div className="max-w-[1400px] mx-auto px-6 md:px-12">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-            <motion.div
-              initial={{ opacity: 0, x: -30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.8 }}
-              viewport={{ once: true }}
-            >
-              <p className="text-[#C5A059] text-xs tracking-[0.2em] uppercase mb-4">HİKAYEMİZ</p>
-              <h2 className="font-light text-4xl md:text-5xl tracking-tight text-[#F5F5F7] mb-6">
-                15 Yıllık
-                <br />
-                Güven ve Deneyim
-              </h2>
-              <div className="space-y-4 text-[#86868B] text-base leading-relaxed">
-                <p>
-                  Konya İnşaat Mühendislik, 2010 yılında kuruluşundan bu yana Konya'nın en prestijli lokasyonlarında kaliteli ve güvenilir yapılar inşa etmektedir.
-                </p>
-                <p>
-                  Sektördeki deneyimimiz ve uzman kadromuzla, her projede müşteri memnuniyetini en üst seviyede tutmayı hedefliyoruz. Mimari estetik, mühendislik hassasiyeti ve kaliteli malzeme kullanımı ilkelerimizin temelini oluşturur.
-                </p>
-                <p>
-                  Bugüne kadar 40'tan fazla projeyi başarıyla tamamladık ve 100'den fazla aileye güvenli, konforlu yaşam alanları sunduk.
-                </p>
-              </div>
-            </motion.div>
+      {/* Brand Philosophy */}
+      <section className="py-32 bg-[#000000] relative overflow-hidden" data-testid="brand-philosophy-section">
+        <div className="absolute inset-0 bg-gradient-to-br from-[#0A0A0A] via-[#1A1410] to-[#000000]" />
+        
+        <div className="max-w-[900px] mx-auto px-6 md:px-12 relative z-10">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+            viewport={{ once: true }}
+            className="text-center mb-20"
+          >
+            <h2 className="font-light text-3xl md:text-4xl tracking-tight text-[#F5F5F7] mb-8 leading-relaxed">
+              İnşaat, bize göre bir sanat ve bilim dalıdır.
+            </h2>
+            <div className="space-y-6 text-[#86868B] text-base md:text-lg leading-relaxed font-light">
+              <p>
+                Her projemizde mimari estetik, malzeme kalitesi ve mühendislik hassasiyeti bir arada bulunur. 
+                Bu üç unsur bizim için pazarlık konusu değildir; yapılarımızın temel yapı taşlarıdır.
+              </p>
+              <p>
+                Konya'da inşa ettiğimiz her yapı, yalnızca bugünün değil, gelecek nesillerin de güvenle yaşayacağı 
+                dayanıklı ve estetik mekanlar olarak tasarlanır. Malzeme seçiminden statik hesaplamalara, 
+                her adımda titizlik ve özen gösteririz.
+              </p>
+              <p>
+                Çünkü biliyoruz ki, kaliteli bir yapı sadece dört duvar değildir. Uzun vadeli değer, güvenlik ve 
+                konfor sunan bir yatırımdır.
+              </p>
+            </div>
+          </motion.div>
 
-            <motion.div
-              initial={{ opacity: 0, x: 30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.8 }}
-              viewport={{ once: true }}
-              className="relative h-[500px]"
-            >
-              <img
-                src="https://images.unsplash.com/photo-1768223933860-6d62bc5b2ff3?crop=entropy&cs=srgb&fm=jpg&q=85"
-                alt="About Us"
-                className="w-full h-full object-cover"
-              />
-            </motion.div>
-          </div>
+          {/* Signature Statement */}
+          <motion.div
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            transition={{ duration: 1, delay: 0.3 }}
+            viewport={{ once: true }}
+            className="border-l-2 border-[#C5A059] pl-8 py-4"
+          >
+            <p className="text-[#F5F5F7] text-xl md:text-2xl font-light italic leading-relaxed">
+              "Mimari detaylara dikkat eden, üstün malzeme kullanan ve mühendislik hassasiyetiyle inşa eden bir firma olmak, 
+              bizim için tercih değil, zorunluluktur."
+            </p>
+            <p className="text-[#C5A059] text-sm tracking-wider uppercase mt-6 font-light">
+              — Konya İnşaat Mühendislik
+            </p>
+          </motion.div>
         </div>
       </section>
 
-      {/* Values */}
-      <section className="py-32 bg-[#111111]" data-testid="about-values-section">
+      {/* Core Principles */}
+      <section className="py-32 bg-[#050505]" data-testid="core-principles-section">
         <div className="max-w-[1400px] mx-auto px-6 md:px-12">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -114,15 +129,15 @@ const AboutPage = () => {
             viewport={{ once: true }}
             className="text-center mb-16"
           >
-            <p className="text-[#C5A059] text-xs tracking-[0.2em] uppercase mb-4">DEĞERLERİMİZ</p>
-            <h2 className="font-light text-4xl md:text-5xl tracking-tight text-[#F5F5F7]">
-              Neye İnanıyoruz
+            <p className="text-[#C5A059] text-xs tracking-[0.3em] uppercase mb-4 font-light">TEMEL İLKELER</p>
+            <h2 className="font-light text-4xl md:text-5xl tracking-tight text-[#F5F5F7] mb-6">
+              Kalite Standartlarımız
             </h2>
           </motion.div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {values.map((value, index) => {
-              const Icon = value.icon;
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            {principles.map((principle, index) => {
+              const Icon = principle.icon;
               return (
                 <motion.div
                   key={index}
@@ -130,17 +145,112 @@ const AboutPage = () => {
                   whileInView={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.6, delay: index * 0.1 }}
                   viewport={{ once: true }}
-                  className="text-center"
-                  data-testid={value.testId}
+                  className="bg-black/40 backdrop-blur-xl border border-[#C5A059]/10 p-8 hover:border-[#C5A059]/30 transition-all duration-300"
+                  data-testid={principle.testId}
                 >
-                  <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-[#C5A059]/10 mb-6">
-                    <Icon size={28} className="text-[#C5A059]" />
+                  <div className="flex items-start gap-6">
+                    <div className="flex-shrink-0 w-14 h-14 rounded-full bg-[#C5A059]/10 flex items-center justify-center">
+                      <Icon size={28} className="text-[#C5A059]" />
+                    </div>
+                    <div>
+                      <h3 className="text-[#F5F5F7] text-xl font-light mb-3 tracking-tight">{principle.title}</h3>
+                      <p className="text-[#86868B] text-sm leading-relaxed font-light">{principle.description}</p>
+                    </div>
                   </div>
-                  <h3 className="text-[#F5F5F7] text-xl font-light mb-3">{value.title}</h3>
-                  <p className="text-[#86868B] text-sm leading-relaxed">{value.description}</p>
                 </motion.div>
               );
             })}
+          </div>
+        </div>
+      </section>
+
+      {/* Quality & Materials Focus */}
+      <section className="py-32 bg-[#000000]" data-testid="quality-materials-section">
+        <div className="max-w-[1400px] mx-auto px-6 md:px-12">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+            {/* Image */}
+            <motion.div
+              initial={{ opacity: 0, x: -30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.8 }}
+              viewport={{ once: true }}
+              className="relative h-[600px] overflow-hidden"
+            >
+              <img
+                src="https://static.prod-images.emergentagent.com/jobs/1b327e7c-19cf-4c85-bed7-e7541620f8e8/images/fd93ae235961099f5af0567c6dc59891c13912b79e50d65da4ab9a1559a44a84.png"
+                alt="Premium Materials"
+                className="w-full h-full object-cover"
+              />
+            </motion.div>
+
+            {/* Content */}
+            <motion.div
+              initial={{ opacity: 0, x: 30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.8 }}
+              viewport={{ once: true }}
+            >
+              <p className="text-[#C5A059] text-xs tracking-[0.3em] uppercase mb-4 font-light">MALZEME SEÇİMİ</p>
+              <h2 className="font-light text-4xl md:text-5xl tracking-tight text-[#F5F5F7] mb-8 leading-tight">
+                Yalnızca En İyi<br/>Malzemeleri Kullanırız
+              </h2>
+              <p className="text-[#86868B] text-base md:text-lg leading-relaxed mb-8 font-light">
+                Bir yapının ömrü, kullanılan malzemelerin kalitesiyle doğru orantılıdır. Bu nedenle, 
+                her projemizde yalnızca test edilmiş, sertifikalı ve güvenilir tedarikçilerden 
+                temin edilen malzemeler tercih ederiz.
+              </p>
+
+              <div className="space-y-3 mb-10">
+                {qualityStandards.map((standard, index) => (
+                  <motion.div
+                    key={index}
+                    initial={{ opacity: 0, x: 20 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    transition={{ duration: 0.5, delay: index * 0.08 }}
+                    viewport={{ once: true }}
+                    className="flex items-center gap-3"
+                  >
+                    <div className="w-1.5 h-1.5 rounded-full bg-[#C5A059]" />
+                    <span className="text-[#F5F5F7] text-sm font-light">{standard}</span>
+                  </motion.div>
+                ))}
+              </div>
+
+              <p className="text-[#6B6B6B] text-sm leading-relaxed font-light italic border-l-2 border-[#C5A059]/30 pl-6 py-2">
+                Malzeme kalitesinde ödün vermek, yapının tüm ömrüne mal olur. 
+                Bu yüzden biz baştan doğru tercih yaparız.
+              </p>
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* Experience Stats */}
+      <section className="py-24 bg-[#050505]" data-testid="experience-stats-section">
+        <div className="max-w-[1400px] mx-auto px-6 md:px-12">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-8">
+            {[
+              { number: '15+', label: 'YILLIK DENEYIM' },
+              { number: '40+', label: 'TAMAMLANAN PROJE' },
+              { number: '3', label: 'ANA İLÇE' },
+              { number: '100+', label: 'MUTLU AİLE' }
+            ].map((stat, index) => (
+              <motion.div
+                key={index}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: index * 0.1 }}
+                viewport={{ once: true }}
+                className="text-center"
+              >
+                <div className="text-gradient-gold font-light text-5xl md:text-6xl mb-3">
+                  {stat.number}
+                </div>
+                <div className="text-[#86868B] text-xs tracking-[0.2em] uppercase font-light">
+                  {stat.label}
+                </div>
+              </motion.div>
+            ))}
           </div>
         </div>
       </section>

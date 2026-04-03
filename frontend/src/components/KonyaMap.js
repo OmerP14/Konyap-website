@@ -230,8 +230,21 @@ const KonyaMap = () => {
 
   return (
     <section className="py-32 bg-[#000000] relative overflow-hidden" data-testid="konya-map-section">
-      {/* Elegant background gradient */}
-      <div className="absolute inset-0 bg-gradient-to-b from-[#000000] via-[#0A0A0A] to-[#000000]" />
+      {/* Rich layered background */}
+      <div className="absolute inset-0 bg-gradient-to-br from-[#0A0A0A] via-[#1A1410] to-[#000000]" />
+      <div className="absolute inset-0 bg-gradient-to-t from-[#000000] via-transparent to-transparent opacity-60" />
+      
+      {/* Subtle texture overlay */}
+      <div 
+        className="absolute inset-0 opacity-[0.015]"
+        style={{
+          backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23C5A059' fill-opacity='1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`
+        }}
+      />
+      
+      {/* Ambient glow effect */}
+      <div className="absolute top-0 left-1/4 w-96 h-96 bg-[#C5A059] opacity-[0.03] blur-[120px] rounded-full" />
+      <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-[#D4AF37] opacity-[0.03] blur-[120px] rounded-full" />
       
       <div className="max-w-[1400px] mx-auto px-6 md:px-12 relative z-10">
         {/* Header */}
@@ -259,8 +272,10 @@ const KonyaMap = () => {
             whileInView={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.6 }}
             viewport={{ once: true }}
-            className="space-y-4"
+            className="space-y-4 relative"
           >
+            {/* Sidebar ambient glow */}
+            <div className="absolute -inset-4 bg-gradient-to-br from-[#C5A059]/5 to-transparent blur-2xl opacity-30 -z-10" />
             <h3 className="text-[#F5F5F7] font-light text-lg mb-6 flex items-center gap-3">
               <Building2 size={20} className="text-[#C5A059]" />
               İlçe İstatistikleri
@@ -278,7 +293,7 @@ const KonyaMap = () => {
                   whileInView={{ opacity: 1, x: 0 }}
                   transition={{ duration: 0.5, delay: index * 0.1 }}
                   viewport={{ once: true }}
-                  className="bg-black/40 backdrop-blur-xl border border-[#C5A059]/10 p-5 hover:border-[#C5A059]/30 transition-all shadow-xl"
+                  className="bg-black/50 backdrop-blur-xl border border-[#C5A059]/15 p-5 hover:border-[#C5A059]/40 hover:bg-black/60 transition-all duration-300 shadow-xl hover:shadow-[0_8px_30px_rgba(197,160,89,0.15)]"
                   data-testid={`district-stat-${district.toLowerCase()}`}
                 >
                   <div className="flex items-center justify-between mb-4">
@@ -302,7 +317,7 @@ const KonyaMap = () => {
             })}
 
             {/* Premium Legend */}
-            <div className="bg-black/40 backdrop-blur-xl border border-[#C5A059]/10 p-5 shadow-xl">
+            <div className="bg-black/50 backdrop-blur-xl border border-[#C5A059]/15 p-5 shadow-xl hover:border-[#C5A059]/30 transition-all duration-300">
               <h4 className="text-[#F5F5F7] text-sm font-light mb-4">Göstergeler</h4>
               <div className="space-y-3">
                 <div className="flex items-center gap-3">
@@ -329,7 +344,9 @@ const KonyaMap = () => {
             viewport={{ once: true }}
             className="lg:col-span-3 relative"
           >
-            <div className="bg-black/40 backdrop-blur-xl border border-[#C5A059]/10 p-3 shadow-2xl" style={{ height: '600px' }}>
+            <div className="bg-black/50 backdrop-blur-xl border border-[#C5A059]/15 p-3 shadow-2xl relative overflow-hidden" style={{ height: '600px' }}>
+              {/* Map container glow */}
+              <div className="absolute inset-0 bg-gradient-to-br from-[#C5A059]/5 via-transparent to-[#D4AF37]/5 opacity-50 pointer-events-none" />
               <MapContainer
                 center={konyaCenter}
                 zoom={12}
@@ -508,7 +525,7 @@ const KonyaMap = () => {
           border: none !important;
         }
         .leaflet-tile {
-          filter: grayscale(100%) brightness(0.25) contrast(1.4) saturate(0);
+          filter: grayscale(100%) brightness(0.28) contrast(1.5) saturate(0);
         }
       `}</style>
     </section>

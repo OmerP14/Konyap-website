@@ -1,14 +1,31 @@
-import { useState } from 'react';
-import { motion } from 'framer-motion';
-import { MapPin, Phone, Mail, Clock } from 'lucide-react';
-import Footer from '@/components/Footer';
+import { useState } from "react";
+import { motion } from "framer-motion";
+import { MapPin, Phone, Mail, Clock, ExternalLink } from "lucide-react";
+import { MapContainer, TileLayer, Marker, Popup } from "react-leaflet";
+import L from "leaflet";
+import "leaflet/dist/leaflet.css";
+import Footer from "@/components/Footer";
+import SeoMeta from "@/components/SeoMeta";
+
+delete L.Icon.Default.prototype._getIconUrl;
+L.Icon.Default.mergeOptions({
+  iconRetinaUrl:
+    "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/images/marker-icon-2x.png",
+  iconUrl:
+    "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/images/marker-icon.png",
+  shadowUrl:
+    "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/images/marker-shadow.png",
+});
+
+const COMPANY_COORDS = [37.8399, 32.4602];
+const MAPS_URL = `https://www.google.com/maps?q=Ulu%C4%B1rmak+Mah.+Dr.+Ahmet+%C3%96zcan+Cad.+179A+Meram+Konya`;
 
 const ContactPage = () => {
   const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    phone: '',
-    message: ''
+    name: "",
+    email: "",
+    phone: "",
+    message: "",
   });
   const [submitted, setSubmitted] = useState(false);
 
@@ -17,7 +34,7 @@ const ContactPage = () => {
     setSubmitted(true);
     setTimeout(() => {
       setSubmitted(false);
-      setFormData({ name: '', email: '', phone: '', message: '' });
+      setFormData({ name: "", email: "", phone: "", message: "" });
     }, 3000);
   };
 
@@ -28,51 +45,86 @@ const ContactPage = () => {
   const contactInfo = [
     {
       icon: MapPin,
-      title: 'Adres',
-      content: 'Uluırmak Mah. Dr. Ahmet Özcan Cad. 179A Meram/KONYA',
-      testId: 'contact-address'
+      title: "Adres",
+      content: (
+        <a
+          href={MAPS_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="hover:text-[#C5A059] transition-colors inline-flex items-start gap-1 group"
+        >
+          Uluırmak Mah. Dr. Ahmet Özcan Cad. 179A Meram/KONYA
+          <ExternalLink
+            size={12}
+            className="shrink-0 mt-0.5 opacity-0 group-hover:opacity-60 transition-opacity"
+          />
+        </a>
+      ),
+      testId: "contact-address",
     },
     {
       icon: Phone,
-      title: 'Telefon',
+      title: "Telefon",
       content: (
         <div className="flex flex-col gap-1">
-          <a href="tel:+905320658519" className="hover:text-[#C5A059] transition-colors">0 532 065 8519</a>
-          <a href="tel:+905308900502" className="hover:text-[#C5A059] transition-colors">+90 530 890 0502</a>
+          <a
+            href="tel:+905320658519"
+            className="hover:text-[#C5A059] transition-colors"
+          >
+            +90 532 065 8519
+          </a>
+          <a
+            href="tel:+905308900502"
+            className="hover:text-[#C5A059] transition-colors"
+          >
+            +90 530 890 0502
+          </a>
         </div>
       ),
-      testId: 'contact-phone'
+      testId: "contact-phone",
     },
     {
       icon: Mail,
-      title: 'E-posta',
+      title: "E-posta",
       content: (
-        <a href="mailto:konyapmuhendislik@gmail.com" className="hover:text-[#C5A059] transition-colors break-all">
+        <a
+          href="mailto:konyapmuhendislik@gmail.com"
+          className="hover:text-[#C5A059] transition-colors break-all"
+        >
           konyapmuhendislik@gmail.com
         </a>
       ),
-      testId: 'contact-email'
+      testId: "contact-email",
     },
     {
       icon: Clock,
-      title: 'Çalışma Saatleri',
-      content: 'Pzt - Cmt: 09:00 - 18:00',
-      testId: 'contact-hours'
-    }
+      title: "Çalışma Saatleri",
+      content: "Pzt - Cmt: 09:00 - 18:00",
+      testId: "contact-hours",
+    },
   ];
 
   return (
     <div data-testid="contact-page">
+      <SeoMeta
+        title="Iletisim | Konyap Muhendislik"
+        description="Konyap Muhendislik ile iletisime gecin. Konya proje talepleri, teklif ve detayli bilgi icin bize ulasin."
+        path="/iletisim"
+        image="/images/6-iletisim/iletisim.jfif"
+      />
       {/* Hero */}
-      <section className="relative h-[60vh] flex items-center justify-center overflow-hidden" data-testid="contact-hero">
-        <div 
-          className="absolute inset-0 bg-cover bg-center"
+      <section
+        className="relative h-[60vh] flex items-center justify-center overflow-hidden"
+        data-testid="contact-hero"
+      >
+        <div
+          className="absolute inset-0 bg-cover bg-[center_20%]"
           style={{
-            backgroundImage: 'url(https://images.unsplash.com/photo-1766603636700-e9d80473f40f?crop=entropy&cs=srgb&fm=jpg&q=85)'
+            backgroundImage: "url(/images/6-iletisim/iletisim.jfif)",
           }}
         />
         <div className="absolute inset-0 hero-overlay" />
-        
+
         <div className="relative z-10 max-w-[1400px] mx-auto px-6 md:px-12 text-center">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -90,7 +142,10 @@ const ContactPage = () => {
       </section>
 
       {/* Contact Section */}
-      <section className="py-32 bg-[#050505]" data-testid="contact-form-section">
+      <section
+        className="py-32 bg-[#050505]"
+        data-testid="contact-form-section"
+      >
         <div className="max-w-[1400px] mx-auto px-6 md:px-12">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
             {/* Contact Info */}
@@ -100,12 +155,16 @@ const ContactPage = () => {
               transition={{ duration: 0.8 }}
               viewport={{ once: true }}
             >
-              <p className="text-[#C5A059] text-xs tracking-[0.2em] uppercase mb-4">İLETİŞİM BİLGİLERİ</p>
+              <p className="text-[#C5A059] text-xs tracking-[0.2em] uppercase mb-4">
+                İLETİŞİM BİLGİLERİ
+              </p>
               <h2 className="font-light text-4xl md:text-5xl tracking-tight text-[#F5F5F7] mb-6">
                 Bizimle İletişime Geçin
               </h2>
               <p className="text-[#86868B] text-base leading-relaxed mb-12">
-                Projelerimiz hakkında detaylı bilgi almak, danışmanlık hizmeti talep etmek veya sorularınızı iletmek için bizimle iletişime geçebilirsiniz.
+                Projelerimiz hakkında detaylı bilgi almak, danışmanlık hizmeti
+                talep etmek veya sorularınızı iletmek için bizimle iletişime
+                geçebilirsiniz.
               </p>
 
               <div className="space-y-8">
@@ -125,8 +184,12 @@ const ContactPage = () => {
                         <Icon size={20} className="text-[#C5A059]" />
                       </div>
                       <div>
-                        <h3 className="text-[#F5F5F7] font-medium mb-1">{info.title}</h3>
-                        <div className="text-[#86868B] text-sm">{info.content}</div>
+                        <h3 className="text-[#F5F5F7] font-medium mb-1">
+                          {info.title}
+                        </h3>
+                        <div className="text-[#86868B] text-sm">
+                          {info.content}
+                        </div>
                       </div>
                     </motion.div>
                   );
@@ -141,10 +204,17 @@ const ContactPage = () => {
               transition={{ duration: 0.8 }}
               viewport={{ once: true }}
             >
-              <form onSubmit={handleSubmit} className="glassmorphic p-8 md:p-10" data-testid="contact-form">
+              <form
+                onSubmit={handleSubmit}
+                className="glassmorphic p-8 md:p-10"
+                data-testid="contact-form"
+              >
                 <div className="space-y-6">
                   <div>
-                    <label htmlFor="name" className="block text-[#F5F5F7] text-sm mb-2">
+                    <label
+                      htmlFor="name"
+                      className="block text-[#F5F5F7] text-sm mb-2"
+                    >
                       Ad Soyad *
                     </label>
                     <input
@@ -160,7 +230,10 @@ const ContactPage = () => {
                   </div>
 
                   <div>
-                    <label htmlFor="email" className="block text-[#F5F5F7] text-sm mb-2">
+                    <label
+                      htmlFor="email"
+                      className="block text-[#F5F5F7] text-sm mb-2"
+                    >
                       E-posta *
                     </label>
                     <input
@@ -176,7 +249,10 @@ const ContactPage = () => {
                   </div>
 
                   <div>
-                    <label htmlFor="phone" className="block text-[#F5F5F7] text-sm mb-2">
+                    <label
+                      htmlFor="phone"
+                      className="block text-[#F5F5F7] text-sm mb-2"
+                    >
                       Telefon
                     </label>
                     <input
@@ -191,7 +267,10 @@ const ContactPage = () => {
                   </div>
 
                   <div>
-                    <label htmlFor="message" className="block text-[#F5F5F7] text-sm mb-2">
+                    <label
+                      htmlFor="message"
+                      className="block text-[#F5F5F7] text-sm mb-2"
+                    >
                       Mesajınız *
                     </label>
                     <textarea
@@ -221,12 +300,79 @@ const ContactPage = () => {
                       className="text-[#C5A059] text-sm text-center"
                       data-testid="contact-success-message"
                     >
-                      Mesajınız başarıyla gönderildi. En kısa sürede size dönüş yapacağız.
+                      Mesajınız başarıyla gönderildi. En kısa sürede size dönüş
+                      yapacağız.
                     </motion.div>
                   )}
                 </div>
               </form>
             </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* Map Section */}
+      <section
+        className="relative w-full bg-[#050505]"
+        data-testid="contact-map"
+      >
+        <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#C5A059]/25 to-transparent" />
+        <div className="max-w-[1400px] mx-auto px-6 md:px-12 py-20">
+          <div className="mb-10 flex items-end justify-between">
+            <div>
+              <p className="text-[#C5A059] uppercase tracking-[0.3em] text-xs mb-3">
+                KONUM
+              </p>
+              <h2 className="text-4xl font-light text-[#F5F5F7] tracking-tight">
+                Ofisimiz
+              </h2>
+              <p className="text-[#86868B] text-sm mt-2">
+                Uluırmak Mah. Dr. Ahmet Özcan Cad. 179A, Meram/KONYA
+              </p>
+            </div>
+            <a
+              href={MAPS_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hidden sm:inline-flex items-center gap-2 border border-[#C5A059]/50 text-[#C5A059] px-5 py-2.5 text-xs uppercase tracking-[0.18em] transition hover:bg-[#C5A059] hover:text-black"
+            >
+              <ExternalLink size={13} /> Google Maps'te Aç
+            </a>
+          </div>
+          <div
+            className="overflow-hidden border border-white/10"
+            style={{ isolation: "isolate" }}
+          >
+            <MapContainer
+              center={COMPANY_COORDS}
+              zoom={16}
+              scrollWheelZoom={false}
+              className="h-[420px] w-full"
+            >
+              <TileLayer
+                attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+                url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+              />
+              <Marker position={COMPANY_COORDS}>
+                <Popup>
+                  <strong>Konyap Mühendislik</strong>
+                  <br />
+                  Uluırmak Mah. Dr. Ahmet Özcan Cad. 179A
+                  <br />
+                  Meram/KONYA
+                </Popup>
+              </Marker>
+            </MapContainer>
+          </div>
+          <div className="mt-4 sm:hidden">
+            <a
+              href={MAPS_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 border border-[#C5A059]/50 text-[#C5A059] px-5 py-2.5 text-xs uppercase tracking-[0.18em] transition hover:bg-[#C5A059] hover:text-black"
+            >
+              <ExternalLink size={13} /> Google Maps'te Aç
+            </a>
           </div>
         </div>
       </section>

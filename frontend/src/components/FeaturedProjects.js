@@ -1,96 +1,217 @@
-import { motion } from 'framer-motion';
-import { useNavigate } from 'react-router-dom';
+import { useState, useEffect, useCallback, useRef } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { useNavigate } from "react-router-dom";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+import { projectsData } from "@/data/projects";
 
 const FeaturedProjects = () => {
   const navigate = useNavigate();
+  const [current, setCurrent] = useState(0);
+  const [hovered, setHovered] = useState(false);
+  const [direction, setDirection] = useState(1);
+  const timerRef = useRef(null);
+  const projects = projectsData;
+  const total = projects.length;
 
-  const projects = [
-    {
-      title: 'Meram Vadi Konakları',
-      location: 'Meram',
-      description: 'Modern mimari ve konforlu yaşam alanları',
-      image: 'https://images.unsplash.com/photo-1768223933860-6d62bc5b2ff3?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzNzl8MHwxfHNlYXJjaHwxfHxsdXh1cnklMjBtb2Rlcm4lMjBhcmNoaXRlY3R1cmUlMjBleHRlcmlvcnxlbnwwfHx8fDE3NzUyMzc2ODV8MA&ixlib=rb-4.1.0&q=85',
-      testId: 'project-meram-vadi'
+  const go = useCallback(
+    (dir) => {
+      setDirection(dir);
+      setCurrent((prev) => (prev + dir + total) % total);
     },
-    {
-      title: 'Selçuklu Kule',
-      location: 'Selçuklu',
-      description: 'Şehrin kalbinde prestijli yaşam',
-      image: 'https://images.unsplash.com/photo-1622015663319-e97e697503ee?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzNzl8MHwxfHNlYXJjaHwyfHxsdXh1cnklMjBtb2Rlcm4lMjBhcmNoaXRlY3R1cmUlMjBleHRlcmlvcnxlbnwwfHx8fDE3NzUyMzc2ODV8MA&ixlib=rb-4.1.0&q=85',
-      testId: 'project-selcuklu-kule'
-    },
-    {
-      title: 'Karatay Modern',
-      location: 'Karatay',
-      description: 'Çağdaş tasarım ve üstün kalite',
-      image: 'https://images.unsplash.com/photo-1766603636700-e9d80473f40f?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzNzl8MHwxfHNlYXJjaHw0fHxsdXh1cnklMjBtb2Rlcm4lMjBhcmNoaXRlY3R1cmUlMjBleHRlcmlvcnxlbnwwfHx8fDE3NzUyMzc2ODV8MA&ixlib=rb-4.1.0&q=85',
-      testId: 'project-karatay-modern'
-    }
-  ];
+    [total],
+  );
+
+  const resetTimer = useCallback(() => {
+    clearInterval(timerRef.current);
+    timerRef.current = setInterval(() => go(1), 10000);
+  }, [go]);
+
+  useEffect(() => {
+    resetTimer();
+    return () => clearInterval(timerRef.current);
+  }, [resetTimer]);
+
+  const handlePrev = () => {
+    go(-1);
+    resetTimer();
+  };
+  const handleNext = () => {
+    go(1);
+    resetTimer();
+  };
+
+  const variants = {
+    enter: (dir) => ({ x: dir > 0 ? "100%" : "-100%", opacity: 0 }),
+    center: { x: 0, opacity: 1 },
+    exit: (dir) => ({ x: dir > 0 ? "-100%" : "100%", opacity: 0 }),
+  };
+
+  const project = projects[current];
 
   return (
-    <section className="py-32 bg-[#050505]" data-testid="featured-projects-section">
+    <section
+      className="py-24 bg-[#050505]"
+      data-testid="featured-projects-section"
+    >
       <div className="max-w-[1400px] mx-auto px-6 md:px-12">
+        {/* Başlık */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
           viewport={{ once: true }}
-          className="text-center mb-16"
+          className="text-center mb-12"
         >
-          <p className="text-[#C5A059] text-xs tracking-[0.2em] uppercase mb-4">PROJELERİMİZ</p>
-          <h2 className="font-light text-4xl md:text-5xl tracking-tight text-[#F5F5F7] mb-6">
-            Öne Çıkan Projeler
+          <p className="text-[#C5A059] text-xs tracking-[0.2em] uppercase mb-4">
+            PROJELERİMİZ
+          </p>
+          <h2 className="font-light text-4xl md:text-5xl tracking-tight text-[#F5F5F7] mb-4">
+            Tüm Projeler
           </h2>
-          <p className="text-[#86868B] text-base md:text-lg leading-relaxed max-w-2xl mx-auto">
-            Konya'nın en prestijli lokasyonlarında gerçekleştirdiğimiz projelerle, yaşam kalitesini yeniden tanımlıyoruz.
+          <p className="text-[#86868B] text-base leading-relaxed max-w-xl mx-auto">
+            Konya'nın en prestijli lokasyonlarında gerçekleştirdiğimiz
+            projelerle yaşam kalitesini yeniden tanımlıyoruz.
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {projects.map((project, index) => (
+        {/* Carousel */}
+        <div
+          className="relative overflow-hidden"
+          onMouseEnter={() => setHovered(true)}
+          onMouseLeave={() => setHovered(false)}
+        >
+          <AnimatePresence custom={direction} mode="wait">
             <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: index * 0.1 }}
-              viewport={{ once: true }}
-              className="group cursor-pointer"
-              onClick={() => navigate('/projeler')}
-              data-testid={project.testId}
+              key={current}
+              custom={direction}
+              variants={variants}
+              initial="enter"
+              animate="center"
+              exit="exit"
+              transition={{ duration: 0.45, ease: [0.4, 0, 0.2, 1] }}
+              className="grid grid-cols-1 md:grid-cols-2 gap-0 md:gap-8"
             >
-              <div className="relative overflow-hidden h-96 mb-6">
+              {/* Resim */}
+              <div className="relative w-full aspect-video overflow-hidden">
                 <img
-                  src={project.image}
+                  src={project.coverImage}
                   alt={project.title}
-                  className="w-full h-full object-cover image-hover-zoom"
+                  className="w-full h-full object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
-                <div className="absolute bottom-0 left-0 right-0 p-6">
-                  <p className="text-[#C5A059] text-xs tracking-[0.2em] uppercase mb-2">{project.location}</p>
-                  <h3 className="text-[#F5F5F7] text-2xl font-light tracking-tight">{project.title}</h3>
+                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
+                {/* Durum etiketi */}
+                <div className="absolute top-4 left-4">
+                  <span
+                    className="text-xs font-medium tracking-widest uppercase px-3 py-1"
+                    style={{
+                      backgroundColor:
+                        project.status === "completed"
+                          ? "rgba(197,160,89,0.25)"
+                          : "rgba(255,255,255,0.08)",
+                      color:
+                        project.status === "completed" ? "#C5A059" : "#E8E8E8",
+                      border:
+                        project.status === "completed"
+                          ? "1px solid rgba(197,160,89,0.5)"
+                          : "1px solid rgba(255,255,255,0.15)",
+                    }}
+                  >
+                    {project.statusLabel}
+                  </span>
                 </div>
               </div>
-              <p className="text-[#86868B] text-sm leading-relaxed">{project.description}</p>
+
+              {/* İçerik */}
+              <div className="flex flex-col justify-center py-8 md:py-0">
+                <p className="text-[#C5A059] text-xs tracking-[0.2em] uppercase mb-3">
+                  {project.location} · {project.year}
+                </p>
+                <h3 className="text-[#F5F5F7] font-light text-3xl md:text-4xl tracking-tight mb-4">
+                  {project.title}
+                </h3>
+                <p className="text-[#86868B] text-sm leading-relaxed mb-6 max-w-md">
+                  {project.description}
+                </p>
+                <div className="flex gap-6 mb-8 text-sm text-[#86868B]">
+                  <span>{project.units}</span>
+                  <span className="text-[#C5A059]/40">|</span>
+                  <span>{project.area}</span>
+                  <span className="text-[#C5A059]/40">|</span>
+                  <span>{project.type}</span>
+                </div>
+                <button
+                  onClick={() => navigate(`/projeler/${project.id}`)}
+                  className="self-start bg-[#C5A059] hover:bg-[#D4AF37] text-black px-6 py-3 text-xs font-semibold tracking-widest uppercase transition-colors duration-200"
+                >
+                  Projeyi İncele
+                </button>
+              </div>
             </motion.div>
+          </AnimatePresence>
+
+          {/* Prev / Next — hover'da göster */}
+          <AnimatePresence>
+            {hovered && (
+              <>
+                <motion.button
+                  initial={{ opacity: 0, x: -8 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={{ opacity: 0, x: -8 }}
+                  transition={{ duration: 0.2 }}
+                  onClick={handlePrev}
+                  className="absolute left-0 top-1/2 -translate-y-1/2 w-12 h-12 flex items-center justify-center bg-black/60 hover:bg-[#C5A059] text-white hover:text-black transition-colors duration-200"
+                  aria-label="Önceki proje"
+                >
+                  <ChevronLeft size={20} />
+                </motion.button>
+                <motion.button
+                  initial={{ opacity: 0, x: 8 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={{ opacity: 0, x: 8 }}
+                  transition={{ duration: 0.2 }}
+                  onClick={handleNext}
+                  className="absolute right-0 top-1/2 -translate-y-1/2 w-12 h-12 flex items-center justify-center bg-black/60 hover:bg-[#C5A059] text-white hover:text-black transition-colors duration-200"
+                  aria-label="Sonraki proje"
+                >
+                  <ChevronRight size={20} />
+                </motion.button>
+              </>
+            )}
+          </AnimatePresence>
+        </div>
+
+        {/* Dot indikatörler */}
+        <div className="flex justify-center gap-2 mt-8">
+          {projects.map((_, i) => (
+            <button
+              key={i}
+              onClick={() => {
+                setDirection(i > current ? 1 : -1);
+                setCurrent(i);
+                resetTimer();
+              }}
+              className="transition-all duration-300"
+              style={{
+                width: i === current ? 28 : 8,
+                height: 4,
+                backgroundColor:
+                  i === current ? "#C5A059" : "rgba(255,255,255,0.2)",
+              }}
+              aria-label={`${i + 1}. proje`}
+            />
           ))}
         </div>
 
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          transition={{ duration: 0.6, delay: 0.4 }}
-          viewport={{ once: true }}
-          className="text-center mt-12"
-        >
+        {/* Tüm projelere git */}
+        <div className="text-center mt-10">
           <button
-            onClick={() => navigate('/projeler')}
-            className="bg-[#C5A059] hover:bg-[#D4AF37] text-black px-8 py-3 text-sm font-medium transition-all duration-200 hover:scale-105"
+            onClick={() => navigate("/projeler")}
+            className="border border-white/20 hover:border-[#C5A059] text-[#F5F5F7] hover:text-[#C5A059] px-8 py-3 text-xs font-semibold tracking-widest uppercase transition-all duration-200"
             data-testid="view-all-projects-button"
           >
             Tüm Projeleri Görüntüle
           </button>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

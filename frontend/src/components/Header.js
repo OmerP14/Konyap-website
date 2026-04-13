@@ -1,7 +1,7 @@
-import { useState, useEffect } from 'react';
-import { Link, useLocation } from 'react-router-dom';
-import { Menu, X } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { useState, useEffect } from "react";
+import { Link, useLocation } from "react-router-dom";
+import { Menu, X } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
 
 const Header = () => {
   const [scrolled, setScrolled] = useState(false);
@@ -12,135 +12,198 @@ const Header = () => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 50);
     };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  useEffect(() => {
+    document.body.style.overflow = mobileMenuOpen ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [mobileMenuOpen]);
+
   const navLinks = [
-    { name: 'Ana Sayfa', path: '/' },
-    { name: 'Hakkımızda', path: '/hakkimizda' },
-    { name: 'Hizmetler', path: '/hizmetler' },
-    { name: 'Projeler', path: '/projeler' },
-    { name: 'İletişim', path: '/iletisim' }
+    { name: "Ana Sayfa", path: "/" },
+    { name: "Hakkımızda", path: "/hakkimizda" },
+    { name: "Hizmetler", path: "/hizmetler" },
+    { name: "Projeler", path: "/projeler" },
+    { name: "İletişim", path: "/iletisim" },
   ];
 
   return (
-    <header 
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled ? 'glassmorphic' : 'bg-transparent'
-      }`}
-      data-testid="main-header"
-    >
-      <nav className="max-w-[1400px] mx-auto px-6 md:px-12 py-4 flex items-center justify-between">
-        <Link to="/" className="flex items-center" data-testid="logo-link">
-          <img 
-            src="https://customer-assets.emergentagent.com/job_1b327e7c-19cf-4c85-bed7-e7541620f8e8/artifacts/j2nk9vze_Renkli%202.png" 
-            alt="Konyap Mühendislik" 
-            className="h-12 md:h-14"
-          />
-        </Link>
-
-        <div className="hidden lg:flex items-center gap-8">
-          {navLinks.map((link) => (
-            <Link
-              key={link.path}
-              to={link.path}
-              data-testid={`nav-${link.name.toLowerCase().replace(' ', '-')}`}
-              className={`text-sm font-light tracking-wide transition-colors duration-200 ${
-                location.pathname === link.path
-                  ? 'text-[#C5A059]'
-                  : 'text-[#F5F5F7] hover:text-[#C5A059]'
-              }`}
-            >
-              {link.name}
-            </Link>
-          ))}
-
-          {/* KONYAP DREAMS Signature */}
-          <Link
-            to="/dreams"
-            data-testid="nav-dreams"
-            className="signature-container relative group overflow-visible py-1"
-          >
-            <span className={`font-signature text-2xl signature-glow transition-all duration-300 inline-block ${
-              location.pathname === '/dreams'
-                ? 'signature-gold'
-                : 'signature-gold opacity-80 group-hover:opacity-100'
-            }`}>
-              Dreams
-            </span>
+    <>
+      <header
+        className={`fixed top-0 left-0 right-0 z-[2000] transition-all duration-300 ${
+          scrolled ? "glassmorphic" : "bg-transparent"
+        }`}
+        data-testid="main-header"
+      >
+        <nav className="max-w-[1400px] mx-auto px-6 md:px-12 py-5 flex items-center justify-between">
+          <Link to="/" className="flex items-center" data-testid="logo-link">
+            <img
+              src="/images/1-logo/dikey/Renkli 2.png"
+              alt="Konyap Mühendislik"
+              className="h-12 md:h-16 w-auto object-contain"
+            />
           </Link>
-        </div>
 
-        <Link
-          to="/iletisim"
-          data-testid="header-cta-button"
-          className="hidden lg:block bg-[#C5A059] hover:bg-[#D4AF37] text-black px-6 py-2.5 text-sm font-medium transition-all duration-200 hover:scale-105"
-        >
-          İletişime Geç
-        </Link>
+          <div className="hidden lg:flex items-center gap-8">
+            {navLinks.map((link) => (
+              <Link
+                key={link.path}
+                to={link.path}
+                data-testid={`nav-${link.name.toLowerCase().replace(" ", "-")}`}
+                className={`text-base font-light tracking-wide transition-colors duration-200 ${
+                  location.pathname === link.path
+                    ? "text-[#C5A059]"
+                    : "text-[#F5F5F7] hover:text-[#C5A059]"
+                }`}
+              >
+                {link.name}
+              </Link>
+            ))}
+            <Link
+              to="/dreams"
+              data-testid="nav-dreams"
+              className="signature-container relative group overflow-visible py-1"
+            >
+              <span
+                className={`font-signature text-2xl signature-glow transition-all duration-300 inline-block ${
+                  location.pathname === "/dreams"
+                    ? "signature-gold"
+                    : "signature-gold opacity-80 group-hover:opacity-100"
+                }`}
+              >
+                Dreams
+              </span>
+            </Link>
+          </div>
 
-        <button
-          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          className="lg:hidden text-[#F5F5F7] p-2"
-          data-testid="mobile-menu-toggle"
-          aria-label="Toggle menu"
-        >
-          {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
-        </button>
-      </nav>
+          <Link
+            to="/iletisim"
+            data-testid="header-cta-button"
+            className="hidden lg:block bg-[#C5A059] hover:bg-[#D4AF37] text-black px-7 py-3 text-sm font-medium transition-all duration-200 hover:scale-105"
+          >
+            İletişime Geç
+          </Link>
 
+          <button
+            onClick={() => setMobileMenuOpen(true)}
+            className="lg:hidden text-[#F5F5F7] p-2"
+            data-testid="mobile-menu-toggle"
+            aria-label="Menüyü aç"
+          >
+            <Menu size={24} />
+          </button>
+        </nav>
+      </header>
+
+      {/* Mobile menu — sibling of header, no stacking context issue */}
       <AnimatePresence>
         {mobileMenuOpen && (
           <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            className="lg:hidden glassmorphic border-t border-white/10"
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.22, ease: "easeOut" }}
             data-testid="mobile-menu"
+            style={{
+              position: "fixed",
+              top: 0,
+              left: 0,
+              right: 0,
+              zIndex: 9999,
+              backgroundColor: "#0a0a0a",
+              display: "flex",
+              flexDirection: "column",
+            }}
           >
-            <div className="max-w-[1400px] mx-auto px-6 py-6 flex flex-col gap-4">
+            {/* Altın üst çizgi */}
+            <div
+              style={{
+                height: 2,
+                background: "linear-gradient(90deg, #C5A059, #D4AF37, #C5A059)",
+              }}
+            />
+
+            {/* Logo + Kapat */}
+            <div
+              style={{
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "space-between",
+                padding: "14px 24px",
+                borderBottom: "1px solid rgba(255,255,255,0.08)",
+              }}
+            >
+              <Link to="/" onClick={() => setMobileMenuOpen(false)}>
+                <img
+                  src="/images/1-logo/dikey/Renkli 2.png"
+                  alt="Konyap Mühendislik"
+                  style={{ height: 44, width: "auto", objectFit: "contain" }}
+                />
+              </Link>
+              <button
+                onClick={() => setMobileMenuOpen(false)}
+                aria-label="Menüyü kapat"
+                style={{
+                  color: "#F5F5F7",
+                  background: "none",
+                  border: "none",
+                  cursor: "pointer",
+                  padding: 8,
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                }}
+              >
+                <X size={24} />
+              </button>
+            </div>
+
+            {/* Linkler */}
+            <div style={{ padding: "4px 24px" }}>
               {navLinks.map((link) => (
                 <Link
                   key={link.path}
                   to={link.path}
                   onClick={() => setMobileMenuOpen(false)}
-                  data-testid={`mobile-nav-${link.name.toLowerCase().replace(' ', '-')}`}
-                  className={`text-base font-light py-2 ${
-                    location.pathname === link.path
-                      ? 'text-[#C5A059]'
-                      : 'text-[#F5F5F7]'
-                  }`}
+                  data-testid={`mobile-nav-${link.name.toLowerCase().replace(" ", "-")}`}
+                  style={{
+                    display: "block",
+                    padding: "13px 0",
+                    borderBottom: "1px solid rgba(255,255,255,0.07)",
+                    fontSize: 16,
+                    fontWeight: 300,
+                    letterSpacing: "0.06em",
+                    color:
+                      location.pathname === link.path ? "#C5A059" : "#E8E8E8",
+                    textDecoration: "none",
+                  }}
                 >
                   {link.name}
                 </Link>
               ))}
-
-              {/* Mobile Dreams Link */}
               <Link
                 to="/dreams"
                 onClick={() => setMobileMenuOpen(false)}
                 data-testid="mobile-nav-dreams"
-                className="py-2"
+                style={{
+                  display: "block",
+                  padding: "13px 0",
+                  textDecoration: "none",
+                }}
               >
                 <span className="font-signature text-2xl signature-gold signature-glow">
                   Dreams
                 </span>
               </Link>
-
-              <Link
-                to="/iletisim"
-                onClick={() => setMobileMenuOpen(false)}
-                className="bg-[#C5A059] text-black px-6 py-3 text-center text-sm font-medium mt-2"
-                data-testid="mobile-cta-button"
-              >
-                İletişime Geç
-              </Link>
             </div>
           </motion.div>
         )}
       </AnimatePresence>
-    </header>
+    </>
   );
 };
 

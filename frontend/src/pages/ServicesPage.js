@@ -1,81 +1,137 @@
-import { motion } from 'framer-motion';
-import { ArrowRight } from 'lucide-react';
-import { useNavigate } from 'react-router-dom';
-import Footer from '@/components/Footer';
+import { motion } from "framer-motion";
+import { ArrowRight } from "lucide-react";
+import { useNavigate } from "react-router-dom";
+import Footer from "@/components/Footer";
+import SeoMeta from "@/components/SeoMeta";
 
 const ServicesPage = () => {
   const navigate = useNavigate();
 
   const services = [
     {
-      tag: 'KONUT PROJELERİ',
-      title: 'Yaşam Alanları\nTasarlıyoruz',
-      description: 'Modern mimari anlayış ve mühendislik hassasiyetiyle, Konya\'nın en prestijli lokasyonlarında villa, rezidans ve site projeleri gerçekleştiriyoruz. Her konut, ailelerin güvenle ve konforla yaşayacağı, uzun vadeli değer sunan bir yatırım olarak tasarlanır.',
-      features: ['Lüks villa projeleri', 'Yüksek standartlı rezidanslar', 'Geniş kapsamlı site projeleri', 'Yeşil alan ve peyzaj entegrasyonu'],
-      image: 'https://images.unsplash.com/photo-1774685110718-c5b4fe026144?crop=entropy&cs=srgb&fm=jpg&q=85',
+      tag: "KONUT PROJELERİ",
+      title: "Yaşam Alanları\nTasarlıyoruz",
+      description:
+        "Modern mimari anlayış ve mühendislik hassasiyetiyle, Konya'nın en prestijli lokasyonlarında villa, rezidans ve site projeleri gerçekleştiriyoruz. Her konut, ailelerin güvenle ve konforla yaşayacağı, uzun vadeli değer sunan bir yatırım olarak tasarlanır.",
+      features: [
+        "Lüks villa projeleri",
+        "Yüksek standartlı rezidanslar",
+        "Geniş kapsamlı site projeleri",
+        "Yeşil alan ve peyzaj entegrasyonu",
+      ],
+      image: "/images/4-hizmetler/konut_projeleri.jpg",
       reverse: false,
-      testId: 'service-residential'
+      testId: "service-residential",
     },
     {
-      tag: 'TİCARİ YAPILAR',
-      title: 'İş Dünyasına\nGüçlü Yapılar',
-      description: 'İş merkezleri, ofis binaları ve alışveriş kompleksleri gibi büyük ölçekli ticari projelerde, işlevsellik ve estetik dengesini mükemmel şekilde kuruyoruz. Modern iş dünyasının ihtiyaçlarına uygun, enerji verimli ve sürdürülebilir yapılar inşa ediyoruz.',
-      features: ['A sınıfı ofis binaları', 'Çok katlı plaza projeleri', 'Alışveriş ve ticaret merkezleri', 'Akıllı bina sistemleri'],
-      image: 'https://images.unsplash.com/photo-1760246964044-1384f71665b9?crop=entropy&cs=srgb&fm=jpg&q=85',
+      tag: "TİCARİ YAPILAR",
+      title: "İş Dünyasına\nGüçlü Yapılar",
+      description:
+        "İş merkezleri, ofis binaları ve alışveriş kompleksleri gibi büyük ölçekli ticari projelerde, işlevsellik ve estetik dengesini mükemmel şekilde kuruyoruz. Modern iş dünyasının ihtiyaçlarına uygun, enerji verimli ve sürdürülebilir yapılar inşa ediyoruz.",
+      features: [
+        "A sınıfı ofis binaları",
+        "Çok katlı plaza projeleri",
+        "Alışveriş ve ticaret merkezleri",
+        "Akıllı bina sistemleri",
+      ],
+      image: "/images/4-hizmetler/ticarim.jpg",
       reverse: true,
-      testId: 'service-commercial'
+      testId: "service-commercial",
     },
     {
-      tag: 'MÜHENDİSLİK',
-      title: 'Hesaplanmış\nGüvenlik',
-      description: 'Statik hesaplama, zemin etüdü ve yapısal analiz hizmetleriyle her projenin güvenliğini baştan sona garanti altına alıyoruz. Depreme dayanıklı yapı tasarımı, bizim için bir tercih değil, temel zorunluluktur.',
-      features: ['Kapsamlı statik hesaplama', 'Profesyonel zemin analizi', 'Deprem güvenlik denetimi', 'Yapısal performans simülasyonu'],
-      image: 'https://images.unsplash.com/photo-1762146828422-50a8bd416d3c?crop=entropy&cs=srgb&fm=jpg&q=85',
+      tag: "MÜHENDİSLİK",
+      title: "Hesaplanmış\nGüvenlik",
+      description:
+        "Statik hesaplama, zemin etüdü ve yapısal analiz hizmetleriyle her projenin güvenliğini baştan sona garanti altına alıyoruz. Depreme dayanıklı yapı tasarımı, bizim için bir tercih değil, temel zorunluluktur.",
+      features: [
+        "Kapsamlı statik hesaplama",
+        "Profesyonel zemin analizi",
+        "Deprem güvenlik denetimi",
+        "Yapısal performans simülasyonu",
+      ],
+      image: "/images/4-hizmetler/mühendislik.jpg",
       reverse: false,
-      testId: 'service-engineering'
+      testId: "service-engineering",
     },
     {
-      tag: 'DANIŞMANLIK & YÖNETİM',
-      title: 'Baştan Sona\nProfesyonel Süreç',
-      description: 'Projelerinizi fikir aşamasından anahtar teslimine kadar profesyonelce yönetiyoruz. Teknik danışmanlık, hukuki destek ve yatırım analizi ile her adımda yanınızdayız.',
-      features: ['Anahtar teslim proje yönetimi', 'Teknik ve hukuki danışmanlık', 'Yatırım fizibilite analizi', 'TSE & ISO kalite denetimi'],
-      image: 'https://images.unsplash.com/photo-1774600166818-e554a4d4c376?crop=entropy&cs=srgb&fm=jpg&q=85',
+      tag: "DANIŞMANLIK & YÖNETİM",
+      title: "Baştan Sona\nProfesyonel Süreç",
+      description:
+        "Projelerinizi fikir aşamasından anahtar teslimine kadar profesyonelce yönetiyoruz. Teknik danışmanlık, hukuki destek ve yatırım analizi ile her adımda yanınızdayız.",
+      features: [
+        "Anahtar teslim proje yönetimi",
+        "Teknik ve hukuki danışmanlık",
+        "Yatırım fizibilite analizi",
+        "TSE & ISO kalite denetimi",
+      ],
+      image: "/images/4-hizmetler/profosyonel-L.jpg",
       reverse: true,
-      testId: 'service-consulting'
-    }
+      testId: "service-consulting",
+    },
   ];
 
   const processSteps = [
-    { num: '01', title: 'Keşif & Analiz', desc: 'İhtiyaçlarınızı dinler, arazi analizi yapar ve projenizin temellerini belirleriz.' },
-    { num: '02', title: 'Tasarım & Planlama', desc: 'Mimarlar ve mühendislerle birlikte projenizi detaylı şekilde tasarlarız.' },
-    { num: '03', title: 'İnşaat & Uygulama', desc: 'En yüksek kalite standartlarıyla inşaat sürecini titizlikle yönetiriz.' },
-    { num: '04', title: 'Teslim & Destek', desc: 'Projenizi teslim eder, sonrasında da teknik destek sağlamaya devam ederiz.' }
+    {
+      num: "01",
+      title: "Keşif & Analiz",
+      desc: "İhtiyaçlarınızı dinler, arazi analizi yapar ve projenizin temellerini belirleriz.",
+    },
+    {
+      num: "02",
+      title: "Tasarım & Planlama",
+      desc: "Mimarlar ve mühendislerle birlikte projenizi detaylı şekilde tasarlarız.",
+    },
+    {
+      num: "03",
+      title: "İnşaat & Uygulama",
+      desc: "En yüksek kalite standartlarıyla inşaat sürecini titizlikle yönetiriz.",
+    },
+    {
+      num: "04",
+      title: "Teslim & Destek",
+      desc: "Projenizi teslim eder, sonrasında da teknik destek sağlamaya devam ederiz.",
+    },
   ];
 
   return (
     <div data-testid="services-page">
+      <SeoMeta
+        title="Hizmetler | Konyap Muhendislik"
+        description="Konut projeleri, ticari yapilar ve muhendislik danismanligi dahil Konyap Muhendislik hizmetlerini inceleyin."
+        path="/hizmetler"
+        image="/images/4-hizmetler/hizmetler.jpg"
+      />
       {/* Hero */}
-      <section className="relative h-[70vh] flex items-center justify-center overflow-hidden" data-testid="services-hero">
-        <div 
-          className="absolute inset-0 bg-cover bg-center"
+      <section
+        className="relative h-[70vh] flex items-center justify-center overflow-hidden"
+        data-testid="services-hero"
+      >
+        <div
+          className="absolute inset-0 bg-cover bg-[center_20%]"
           style={{
-            backgroundImage: 'url(https://images.unsplash.com/photo-1758448511648-d7d8e1993c3f?crop=entropy&cs=srgb&fm=jpg&q=85)'
+            backgroundImage: "url(/images/4-hizmetler/hizmetler.jpg)",
           }}
         />
         <div className="absolute inset-0 hero-overlay" />
-        
+
         <div className="relative z-10 max-w-[1000px] mx-auto px-6 md:px-12 text-center">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
           >
-            <p className="text-[#C5A059] text-xs tracking-[0.3em] uppercase mb-6 font-light">HİZMETLERİMİZ</p>
+            <p className="text-[#C5A059] text-xs tracking-[0.3em] uppercase mb-6 font-light">
+              HİZMETLERİMİZ
+            </p>
             <h1 className="font-light text-5xl md:text-6xl lg:text-7xl tracking-tighter text-[#F5F5F7] mb-8 leading-tight">
-              Kapsamlı İnşaat<br/>Çözümleri
+              Kapsamlı İnşaat
+              <br />
+              Çözümleri
             </h1>
             <p className="text-[#86868B] text-lg md:text-xl font-light leading-relaxed max-w-2xl mx-auto">
-              Konut projelerinden ticari yapılara, mühendislik hizmetlerinden danışmanlığa kadar geniş bir yelpazede profesyonel çözümler sunuyoruz.
+              Konut projelerinden ticari yapılara, mühendislik hizmetlerinden
+              danışmanlığa kadar geniş bir yelpazede profesyonel çözümler
+              sunuyoruz.
             </p>
           </motion.div>
         </div>
@@ -83,27 +139,31 @@ const ServicesPage = () => {
 
       {/* Services - Alternating Full-Width Sections */}
       {services.map((service, index) => (
-        <section 
+        <section
           key={index}
-          className={`py-0 ${index % 2 === 0 ? 'bg-[#050505]' : 'bg-[#000000]'}`}
+          className={`py-0 ${index % 2 === 0 ? "bg-[#050505]" : "bg-[#000000]"}`}
           data-testid={service.testId}
         >
-          <div className={`max-w-[1400px] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-0 ${service.reverse ? 'lg:direction-rtl' : ''}`}>
+          <div
+            className={`max-w-[1400px] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-0 ${service.reverse ? "lg:direction-rtl" : ""}`}
+          >
             {/* Image */}
             <motion.div
               initial={{ opacity: 0, x: service.reverse ? 40 : -40 }}
               whileInView={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.8 }}
               viewport={{ once: true }}
-              className={`relative h-[500px] lg:h-[700px] overflow-hidden ${service.reverse ? 'lg:order-2' : 'lg:order-1'}`}
+              className={`relative aspect-video lg:h-[700px] lg:aspect-auto overflow-hidden ${service.reverse ? "lg:order-2" : "lg:order-1"}`}
             >
               <img
                 src={service.image}
                 alt={service.title}
-                className="w-full h-full object-cover image-hover-zoom"
+                className="w-full h-full object-cover object-center image-hover-zoom"
                 loading="lazy"
               />
-              <div className={`absolute inset-0 ${service.reverse ? 'bg-gradient-to-l' : 'bg-gradient-to-r'} from-transparent via-transparent to-black/30`} />
+              <div
+                className={`absolute inset-0 ${service.reverse ? "bg-gradient-to-l" : "bg-gradient-to-r"} from-transparent via-transparent to-black/30`}
+              />
             </motion.div>
 
             {/* Content */}
@@ -112,9 +172,11 @@ const ServicesPage = () => {
               whileInView={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.8, delay: 0.1 }}
               viewport={{ once: true }}
-              className={`flex flex-col justify-center px-6 md:px-16 lg:px-20 py-16 lg:py-0 ${service.reverse ? 'lg:order-1' : 'lg:order-2'}`}
+              className={`flex flex-col justify-center px-6 md:px-16 lg:px-20 py-16 lg:py-0 ${service.reverse ? "lg:order-1" : "lg:order-2"}`}
             >
-              <p className="text-[#C5A059] text-xs tracking-[0.3em] uppercase mb-6 font-light">{service.tag}</p>
+              <p className="text-[#C5A059] text-xs tracking-[0.3em] uppercase mb-6 font-light">
+                {service.tag}
+              </p>
               <h2 className="font-light text-3xl md:text-4xl lg:text-5xl tracking-tight text-[#F5F5F7] mb-6 md:mb-8 leading-tight whitespace-pre-line">
                 {service.title}
               </h2>
@@ -125,18 +187,23 @@ const ServicesPage = () => {
                 {service.features.map((feature, idx) => (
                   <div key={idx} className="flex items-center gap-3">
                     <div className="w-1.5 h-1.5 rounded-full bg-[#C5A059]" />
-                    <span className="text-[#F5F5F7] text-sm font-light">{feature}</span>
+                    <span className="text-[#F5F5F7] text-sm font-light">
+                      {feature}
+                    </span>
                   </div>
                 ))}
               </div>
               <div>
                 <button
-                  onClick={() => navigate('/iletisim')}
+                  onClick={() => navigate("/iletisim")}
                   className="group inline-flex items-center gap-3 text-[#C5A059] text-sm font-light tracking-wide hover:gap-4 transition-all duration-300"
                   data-testid={`${service.testId}-cta`}
                 >
                   Bilgi Alın
-                  <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform duration-300" />
+                  <ArrowRight
+                    size={16}
+                    className="group-hover:translate-x-1 transition-transform duration-300"
+                  />
                 </button>
               </div>
             </motion.div>
@@ -145,9 +212,12 @@ const ServicesPage = () => {
       ))}
 
       {/* Process Timeline */}
-      <section className="py-32 bg-[#000000] relative overflow-hidden" data-testid="services-process-section">
+      <section
+        className="py-32 bg-[#000000] relative overflow-hidden"
+        data-testid="services-process-section"
+      >
         <div className="absolute inset-0 bg-gradient-to-br from-[#0A0A0A] via-[#1A1410] to-[#000000]" />
-        
+
         <div className="max-w-[1400px] mx-auto px-6 md:px-12 relative z-10">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -156,7 +226,9 @@ const ServicesPage = () => {
             viewport={{ once: true }}
             className="text-center mb-20"
           >
-            <p className="text-[#C5A059] text-xs tracking-[0.3em] uppercase mb-6 font-light">SÜREÇ</p>
+            <p className="text-[#C5A059] text-xs tracking-[0.3em] uppercase mb-6 font-light">
+              SÜREÇ
+            </p>
             <h2 className="font-light text-4xl md:text-5xl lg:text-6xl tracking-tighter text-[#F5F5F7] mb-6">
               Nasıl Çalışıyoruz
             </h2>
@@ -177,20 +249,26 @@ const ServicesPage = () => {
                   whileInView={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.6, delay: index * 0.1 }}
                   viewport={{ once: true }}
-                  className={`flex flex-col lg:flex-row items-center gap-8 lg:gap-16 ${index % 2 === 0 ? '' : 'lg:flex-row-reverse'}`}
+                  className={`flex flex-col lg:flex-row items-center gap-8 lg:gap-16 ${index % 2 === 0 ? "" : "lg:flex-row-reverse"}`}
                   data-testid={`process-step-${index + 1}`}
                 >
-                  <div className={`flex-1 ${index % 2 === 0 ? 'lg:text-right' : 'lg:text-left'} text-center lg:text-inherit`}>
-                    <div className="text-gradient-gold text-6xl md:text-7xl font-light mb-4">{step.num}</div>
-                    <h3 className="text-[#F5F5F7] text-2xl md:text-3xl font-light tracking-tight mb-4">{step.title}</h3>
+                  <div
+                    className={`flex-1 ${index % 2 === 0 ? "lg:text-right" : "lg:text-left"} text-center lg:text-inherit`}
+                  >
+                    <div className="text-gradient-gold text-6xl md:text-7xl font-light mb-4">
+                      {step.num}
+                    </div>
+                    <h3 className="text-[#F5F5F7] text-2xl md:text-3xl font-light tracking-tight mb-4">
+                      {step.title}
+                    </h3>
                     <p className="text-[#86868B] text-base font-light leading-relaxed max-w-md mx-auto lg:mx-0 lg:ml-auto">
                       {step.desc}
                     </p>
                   </div>
-                  
+
                   {/* Center dot */}
                   <div className="hidden lg:flex flex-shrink-0 w-4 h-4 rounded-full bg-[#C5A059] border-4 border-[#000000] relative z-10" />
-                  
+
                   <div className="flex-1" />
                 </motion.div>
               ))}
@@ -200,7 +278,10 @@ const ServicesPage = () => {
       </section>
 
       {/* CTA */}
-      <section className="py-32 bg-[#050505]" data-testid="services-cta-section">
+      <section
+        className="py-32 bg-[#050505]"
+        data-testid="services-cta-section"
+      >
         <div className="max-w-[1400px] mx-auto px-6 md:px-12">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -210,13 +291,16 @@ const ServicesPage = () => {
             className="text-center"
           >
             <h2 className="font-light text-4xl md:text-5xl tracking-tight text-[#F5F5F7] mb-6">
-              Projenizi Birlikte<br/>Hayata Geçirelim
+              Projenizi Birlikte
+              <br />
+              Hayata Geçirelim
             </h2>
             <p className="text-[#86868B] text-base md:text-lg leading-relaxed max-w-2xl mx-auto mb-10 font-light">
-              İhtiyaçlarınıza özel çözümler üretmek için bizimle iletişime geçin.
+              İhtiyaçlarınıza özel çözümler üretmek için bizimle iletişime
+              geçin.
             </p>
             <button
-              onClick={() => navigate('/iletisim')}
+              onClick={() => navigate("/iletisim")}
               className="bg-[#C5A059] hover:bg-[#D4AF37] text-black px-10 py-4 text-sm font-medium transition-all duration-200 hover:scale-105"
               data-testid="services-final-cta"
             >

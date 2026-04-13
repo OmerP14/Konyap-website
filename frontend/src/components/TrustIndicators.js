@@ -1,20 +1,24 @@
-import { motion } from 'framer-motion';
-import { useInView } from 'framer-motion';
-import { useRef } from 'react';
+import { motion } from "framer-motion";
+import { useInView } from "framer-motion";
+import { useRef } from "react";
 
 const TrustIndicators = () => {
   const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: '-100px' });
+  const isInView = useInView(ref, { once: true, margin: "-100px" });
 
   const stats = [
-    { number: '15+', label: 'YILLIK TECRüBE', testId: 'stat-experience' },
-    { number: '40+', label: 'TAMAMLANAN PROJE', testId: 'stat-projects' },
-    { number: '3', label: 'HİZMET VERİLEN İLÇE', testId: 'stat-districts' },
-    { number: '100+', label: 'MUTLU AİLE', testId: 'stat-families' }
+    { number: "5+", label: "YILLIK TECRüBE", testId: "stat-experience" },
+    { number: "10+", label: "TAMAMLANAN PROJE", testId: "stat-projects" },
+    { number: "3", label: "HİZMET VERİLEN İLÇE", testId: "stat-districts" },
+    { number: "50+", label: "MUTLU AİLE", testId: "stat-families" },
   ];
 
   return (
-    <section className="py-24 bg-[#111111]" ref={ref} data-testid="trust-indicators-section">
+    <section
+      className="py-24 bg-[#111111]"
+      ref={ref}
+      data-testid="trust-indicators-section"
+    >
       <div className="max-w-[1400px] mx-auto px-6 md:px-12">
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12">
           {stats.map((stat, index) => (

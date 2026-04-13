@@ -1,18 +1,21 @@
-import { motion } from 'framer-motion';
-import { CheckCircle } from 'lucide-react';
+import { motion } from "framer-motion";
+import { CheckCircle } from "lucide-react";
 
 const QualityMaterials = () => {
   const features = [
-    'A+ kalite beton ve çelik yapı',
-    'Depreme dayanıklı altyapı',
-    'Yüksek yalıtım standartları',
-    'Premium yerli ve ithal malzemeler',
-    'Uzun ömürlü yapı tasarımı',
-    'Çevre dostu inşaat teknolojileri'
+    "İthal mermer ve doğal taş kaplamalar",
+    "Özel tasarım mutfak ve ankastre sistemler",
+    "Premium parke ve zemin kaplamaları",
+    "Yüksek kalite iç mimari işçilik",
+    "Akıllı ev sistemleri ile modern yaşam",
+    "Dünya standartlarında banyo ve armatürler",
   ];
 
   return (
-    <section className="py-32 bg-[#111111]" data-testid="quality-materials-section">
+    <section
+      className="py-32 bg-[#111111]"
+      data-testid="quality-materials-section"
+    >
       <div className="max-w-[1400px] mx-auto px-6 md:px-12">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
           {/* Image Side */}
@@ -24,7 +27,7 @@ const QualityMaterials = () => {
             className="relative h-[600px] overflow-hidden"
           >
             <img
-              src="https://static.prod-images.emergentagent.com/jobs/1b327e7c-19cf-4c85-bed7-e7541620f8e8/images/fd93ae235961099f5af0567c6dc59891c13912b79e50d65da4ab9a1559a44a84.png"
+              src="https://images.unsplash.com/photo-1556761175-129418cb2dfe?auto=format&fit=crop&w=1200&q=80"
               alt="Premium Materials"
               className="w-full h-full object-cover"
             />
@@ -38,14 +41,19 @@ const QualityMaterials = () => {
             transition={{ duration: 0.8 }}
             viewport={{ once: true }}
           >
-            <p className="text-[#C5A059] text-xs tracking-[0.2em] uppercase mb-4">KALİTE & MALZEME</p>
+            <p className="text-[#C5A059] text-xs tracking-[0.2em] uppercase mb-4">
+              KALİTE & MALZEME
+            </p>
             <h2 className="font-light text-4xl md:text-5xl tracking-tight text-[#F5F5F7] mb-6">
               Üstün Mühendislik,
               <br />
               Dayanıklı Yapılar
             </h2>
             <p className="text-[#86868B] text-base md:text-lg leading-relaxed mb-8">
-              Her projemizde en yüksek kalite standartlarını uygular, yalnızca test edilmiş ve onaylanmış malzemeler kullanırız. Güvenli, dayanıklı ve uzun ömürlü yapılar inşa ediyoruz.
+              Her projemizde yalnızca yapı değil, yaşam kalitesi inşa ediyoruz.
+              Kullandığımız her malzeme; estetik, dayanıklılık ve prestij
+              açısından en üst seviyede seçilir. İç mekanlarda hissedilen
+              kalite, bizim imzamızdır.
             </p>
 
             <div className="space-y-4 mb-8">
@@ -59,7 +67,10 @@ const QualityMaterials = () => {
                   className="flex items-start gap-3"
                   data-testid={`quality-feature-${index}`}
                 >
-                  <CheckCircle size={20} className="text-[#C5A059] mt-1 flex-shrink-0" />
+                  <CheckCircle
+                    size={20}
+                    className="text-[#C5A059] mt-1 flex-shrink-0"
+                  />
                   <span className="text-[#F5F5F7] text-base">{feature}</span>
                 </motion.div>
               ))}

@@ -1,0 +1,657 @@
+KONYAP SITE - YENI PROJE EKLEME REHBERI
+
+Bu dosya, siteye sifirdan yeni proje eklemek icin hazirlanmis detayli rehberdir.
+Buradaki adimlari takip ederek:
+
+- yeni proje ekleyebilirsin
+- kapak gorselini ayarlayabilirsin
+- galeri gorsellerini ekleyebilirsin
+- projenin haritadaki konumunu ayarlayabilirsin
+- proje ozellik ikonlarini dogru gosterebilirsin
+- projenin vitrin, uzun kart veya normal kart olarak nerede gorunecegini kontrol edebilirsin
+- projeyi gecici olarak gizleyebilirsin
+
+
+=====================================================================
+1. SISTEMDE PROJELER NEREDE TUTULUYOR?
+=====================================================================
+
+Tum proje verileri su dosyada tutulur:
+
+frontend/src/data/projects.js
+
+Site yeni projeleri buradaki projectsData dizisinden okur.
+
+Yani yeni proje eklemek icin ana dosyan bu dosyadir.
+
+
+=====================================================================
+2. PROJE GORSELLERI NEREYE EKLENIR?
+=====================================================================
+
+Proje gorsellerini su klasore eklemelisin:
+
+frontend/public/images/5-projeler/
+
+En duzenli kullanim sekli sudur:
+
+frontend/public/images/5-projeler/proje-adi/
+
+Ornek:
+
+frontend/public/images/5-projeler/meram-vadi/
+frontend/public/images/5-projeler/selcuklu-kule/
+frontend/public/images/5-projeler/karatay-modern/
+
+Her proje icin ayri klasor acman onerilir.
+
+Ornek klasor yapisi:
+
+frontend/public/images/5-projeler/ornek-proje/
+  kapak.jpg
+  foto1.jpg
+  foto2.jpg
+  foto3.jpg
+  foto4.jpg
+
+Oneri:
+- kapak.jpg = projenin ana kapak gorseli
+- foto1.jpg, foto2.jpg... = detay sayfasindaki galeri gorselleri
+
+
+=====================================================================
+3. KAPAK GORSELI NEDIR, NEREDE KULLANILIR?
+=====================================================================
+
+Projedeki kapak gorseli su alanla belirlenir:
+
+coverImage
+
+Ornek:
+
+coverImage: "/images/5-projeler/ornek-proje/kapak.jpg"
+
+Bu kapak gorseli su alanlarda kullanilir:
+
+1. Ana sayfadaki proje on gosteri slider'i
+2. Projeler sayfasindaki ust buyuk vitrin alan
+3. Projeler sayfasindaki kartlar
+4. Proje detay sayfasinin ust buyuk hero bolumu
+5. Haritadaki popup icerikleri ve proje baglantilariyla birlikte gosterilen ana gorsel mantigi
+
+Kisacasi bir projenin ilk gorunen ana resmi coverImage alanidir.
+
+
+=====================================================================
+4. GALERI GORSELLERI NASIL CALISIR?
+=====================================================================
+
+Proje detay sayfasindaki gorsel slider su alanla calisir:
+
+gallery
+
+Ornek:
+
+gallery: [
+  "/images/5-projeler/ornek-proje/kapak.jpg",
+  "/images/5-projeler/ornek-proje/foto1.jpg",
+  "/images/5-projeler/ornek-proje/foto2.jpg",
+  "/images/5-projeler/ornek-proje/foto3.jpg",
+]
+
+Onemli bilgi:
+- detay sayfasinda ilk acilan gorsel gallery listesindeki ilk elemandir
+- bu yuzden en temiz kullanim su sekildedir:
+  gallery[0] = kapak gorseli
+
+Yani en dogru kullanim:
+
+coverImage: "/images/5-projeler/ornek-proje/kapak.jpg",
+gallery: [
+  "/images/5-projeler/ornek-proje/kapak.jpg",
+  "/images/5-projeler/ornek-proje/foto1.jpg",
+  "/images/5-projeler/ornek-proje/foto2.jpg",
+]
+
+Boylece:
+- kapak her yerde ayni gorunur
+- detay sayfasina gecince ilk gorsel de yine kapak olur
+- sonra diger gorseller slider'da devam eder
+
+
+=====================================================================
+5. YENI PROJE EKLEME SIRASI
+=====================================================================
+
+Adim 1:
+Proje icin gorsel klasoru olustur.
+
+Ornek:
+
+frontend/public/images/5-projeler/yeni-proje/
+
+Adim 2:
+Su dosyayi ac:
+
+frontend/src/data/projects.js
+
+Adim 3:
+projectsData dizisinin icine yeni obje ekle.
+
+Adim 4:
+coverImage ve gallery yollarini kendi gorsellerine gore guncelle.
+
+Adim 5:
+features alanina proje ozelliklerini yaz.
+
+Adim 6:
+Google Maps'ten koordinat alip coordinates alanina yaz.
+
+Adim 7:
+Kaydet. Proje otomatik olarak listelerde, haritada ve detay sayfasinda kullanilir.
+
+
+=====================================================================
+6. KOPYALA-YAPISTIR YAPILACAK BOS PROJE SABLONU
+=====================================================================
+
+Asagidaki sablonu projects.js icine ekleyip icini doldurabilirsin:
+
+{
+  id: 9,
+  title: "Proje Adi",
+  status: "completed",
+  statusLabel: "Tamamlandi",
+  location: "Meram",
+  year: "2026",
+  units: "60 Konut",
+  area: "15.000 m²",
+  type: "Rezidans",
+  address: "Mahalle Adi, Ilce, Konya",
+  coordinates: [37.8500, 32.4700],
+  description: "Projenin kisa aciklamasi.",
+  coverImage: "/images/5-projeler/proje-adi/kapak.jpg",
+  gallery: [
+    "/images/5-projeler/proje-adi/kapak.jpg",
+    "/images/5-projeler/proje-adi/foto1.jpg",
+    "/images/5-projeler/proje-adi/foto2.jpg",
+    "/images/5-projeler/proje-adi/foto3.jpg",
+  ],
+  features: [
+    "Kapali otopark",
+    "Yuruyus parkuru",
+    "Yesil peyzaj",
+    "7/24 guvenlik",
+    "Panoramik manzara",
+    "Akilli ev sistemi",
+  ],
+  technicalDetails: {
+    totalArea: "15.000 m²",
+    constructionArea: "10.000 m²",
+    greenArea: "3.000 m²",
+    blocks: "2 Blok",
+    floors: "10 Kat",
+    delivery: "Teslim Edildi",
+  },
+  nearby: [
+    "Alisveris Merkezi - 2 km",
+    "Toplu tasima - 400 m",
+    "Sehir Merkezi - 4 km",
+  ],
+}
+
+
+=====================================================================
+7. HANGI ALAN NE IS YAPIYOR?
+=====================================================================
+
+id
+- her proje icin benzersiz olmalidir
+- detay sayfasinda projeyi bulmak icin kullanilir
+- gorunme sirasini id belirlemez
+
+title
+- proje adi
+
+status
+- teknik durum alanidir
+- su degerler kullanilir:
+  completed
+  ongoing
+  planning
+
+statusLabel
+- ekranda kullaniciya gorunen durum yazisidir
+- ornek:
+  Tamamlandi
+  Devam Ediyor
+  Planlama
+
+location
+- kisa bolge adi
+- ornek: Meram, Selcuklu, Karatay
+
+year
+- proje yili
+
+units
+- bagimsiz bolum ya da proje tipi adedi
+- ornek: 60 Konut, Ticari, 120 Konut
+
+area
+- toplam alan bilgisi
+
+type
+- proje tipi
+- ornek: Rezidans, Ticari, Villa
+
+address
+- detay sayfasinda konum metni olarak kullanilir
+
+coordinates
+- haritada isaretciyi koymak icin kullanilir
+- format:
+  [enlem, boylam]
+
+description
+- projenin ozet aciklamasi
+
+coverImage
+- projenin ana gorseli
+
+gallery
+- proje detay sayfasindaki tum gorseller
+
+features
+- ikonlu ozellik bandinda gorunen ozellik metinleri
+
+technicalDetails
+- alt teknik bilgi kartlari
+
+nearby
+- yakin yerler listesi
+
+
+=====================================================================
+8. VITRINDE HANGI PROJE GORUNUR?
+=====================================================================
+
+Onemli nokta:
+Projelerin gorunme sirasini id degil, projectsData dizisindeki sira belirler.
+
+Kural su:
+
+1. Dizideki 1. proje:
+   Projeler sayfasindaki en ust buyuk kapak proje olur.
+
+2. Dizideki 2. proje:
+   Projeler sayfasinda altta uzun/genis kart olarak gorunur.
+
+3. Dizideki 3. ve sonraki projeler:
+   Grid yapida normal kartlar olarak gorunur.
+
+4. Ana sayfadaki proje on gosteri alani:
+   Tum projeleri dizideki sirasiyla kullanir.
+
+5. Harita:
+   Tum projeleri otomatik olarak projectsData dizisinden okur.
+
+Bu yuzden:
+- bir projeyi vitrin yapmak istiyorsan onu dizinin en basina koy
+- uzun kart yapmak istiyorsan ikinci siraya koy
+- id degistirmek tek basina bunu yapmaz
+
+
+=====================================================================
+9. KONUM NASIL AYARLANIR?
+=====================================================================
+
+Projelerin haritada dogru yerde gorunmesi icin coordinates alanini doldurman gerekir.
+
+Format:
+
+coordinates: [37.8500, 32.4700]
+
+Buradaki sira cok onemlidir:
+- ilk sayi = enlem
+- ikinci sayi = boylam
+
+Google Maps'ten alma yontemi:
+
+1. Google Maps'i ac
+2. Projenin tam yerine git
+3. Haritada o noktaya sag tikla
+4. Ustte cikan koordinat satirina tikla
+5. Kopyalanan degeri projects.js icine yapistir
+
+Ornek kopyalanan deger:
+
+37.8512, 32.4701
+
+Projects.js icinde su sekle getir:
+
+coordinates: [37.8512, 32.4701]
+
+Eger coordinates bos ya da yanlis olursa:
+- haritadaki pin yanlis yerde cikar
+- proje detay sayfasindaki konum alani dogru calismaz
+
+
+=====================================================================
+10. HARITADA OTOMATIK CIKAR MI?
+=====================================================================
+
+Evet.
+
+Yeni proje ekleyip coordinates alanini dogru doldurdugunda:
+- ana sayfadaki haritaya otomatik duser
+- proje detay sayfasinda konumu otomatik gosterilir
+- ek bir ayar yapmana gerek yoktur
+
+
+=====================================================================
+11. PROJE OZELLIK IKONLARI NASIL CALISIR?
+=====================================================================
+
+Ikonlari tek tek sen secmiyorsun.
+Sistem features alanindaki kelimelere bakip uygun ikonu otomatik secer.
+
+Yani su sekilde sadece metin yazarsin:
+
+features: [
+  "Kapali otopark",
+  "Yuruyus parkuru",
+  "Yesil peyzaj",
+  "7/24 guvenlik",
+]
+
+Kod metin icindeki kelimeleri okuyup icon eslestirir.
+
+Ornek eslesmeler:
+
+fitness, spor, gym
+- fitness ikonu
+
+havuz, yuzme, aqua
+- havuz ikonu
+
+otopark, garaj, arac park
+- araba / otopark ikonu
+
+guvenlik, 7/24, security
+- guvenlik ikonu
+
+akilli, smart, otomasyon
+- akilli ev ikonu
+
+sauna, spa, hamam
+- spa ikonu
+
+cocuk, oyun
+- cocuk oyun alani ikonu
+
+isitma, merkezi isi
+- isitma ikonu
+
+yuruyus, parkur
+- yuruyus ikonu
+
+manzara, panoramik
+- manzara ikonu
+
+teras
+- teras ikonu
+
+balkon
+- balkon ikonu
+
+mutfak
+- mutfak ikonu
+
+yesil, bahce, peyzaj
+- yesil alan ikonu
+
+agac, orman
+- doga ikonu
+
+Eger hicbir kelime eslesmezse varsayilan ikon gorunur.
+
+Bu yuzden features alanini yazarken asagidaki anahtar kelimeleri kullanman daha iyidir:
+
+- Kapali otopark
+- Yuruyus parkuru
+- Yesil peyzaj
+- Panoramik manzara
+- Akilli ev sistemi
+- Cocuk oyun alani
+- Fitness merkezi
+- Sauna ve SPA
+- Merkezi isitma
+- Genis balkonlar
+- Acik mutfak
+
+
+=====================================================================
+12. PROJE GECICI OLARAK NASIL GIZLENIR?
+=====================================================================
+
+Projeyi silmeden gecici olarak kapatmak icin obje blogunu yorum satiri yapabilirsin.
+
+Ornek:
+
+/*
+{
+  id: 9,
+  title: "Gizli Proje",
+  ...
+},
+*/
+
+Onemli:
+- virgulu da yorumun icine al
+- yoksa JavaScript hatasi cikabilir
+
+Bu yontemle proje dosyada kalir ama sitede gorunmez.
+
+
+=====================================================================
+13. PROJEYI YENIDEN AKTIF ETME
+=====================================================================
+
+Yorum satirini kaldirman yeterlidir.
+
+Yani sunlari sil:
+- /*
+- */
+
+Sonra kaydet.
+Proje tekrar sitede gorunur.
+
+
+=====================================================================
+14. ID ILE SIRA ARASINDAKI FARK
+=====================================================================
+
+Cok onemli nokta:
+
+id = proje kimligi
+sira = projeler dizisinin listedeki konumu
+
+Ornek:
+
+projectsData = [
+  { id: 8, title: "Vitrin Proje" },
+  { id: 2, title: "Uzun Kart Projesi" },
+  { id: 15, title: "Normal Kart" },
+]
+
+Bu durumda:
+- id 8 olan proje vitrin olur
+- id 2 olan proje uzun kart olur
+- id 15 olan proje normal kart olur
+
+Cunku vitrin olmasini belirleyen sey listedeki sirasidir.
+
+
+=====================================================================
+15. YENI PROJEYI EN USTE ALMA
+=====================================================================
+
+Yeni ekledigin projeyi en basta gostermek istiyorsan:
+- o obje blogunu dizinin en ustune tasi
+
+Uzun kart yapmak istiyorsan:
+- ikinci siraya koy
+
+Normal kart yapmak istiyorsan:
+- ucuncu veya daha asagi siraya koy
+
+
+=====================================================================
+16. ORNEK GORSEL DUZENI
+=====================================================================
+
+En pratik yapi su sekildedir:
+
+frontend/public/images/5-projeler/yeni-proje/
+  kapak.jpg
+  dis-cephe-1.jpg
+  dis-cephe-2.jpg
+  ic-mekan-1.jpg
+  ic-mekan-2.jpg
+  sosyal-alan-1.jpg
+
+Ornek kullanim:
+
+coverImage: "/images/5-projeler/yeni-proje/kapak.jpg",
+gallery: [
+  "/images/5-projeler/yeni-proje/kapak.jpg",
+  "/images/5-projeler/yeni-proje/dis-cephe-1.jpg",
+  "/images/5-projeler/yeni-proje/dis-cephe-2.jpg",
+  "/images/5-projeler/yeni-proje/ic-mekan-1.jpg",
+  "/images/5-projeler/yeni-proje/ic-mekan-2.jpg",
+  "/images/5-projeler/yeni-proje/sosyal-alan-1.jpg",
+]
+
+
+=====================================================================
+17. HATALARI ONLEMEK ICIN KONTROL LISTESI
+=====================================================================
+
+Yeni proje ekledikten sonra su maddeleri kontrol et:
+
+1. id benzersiz mi?
+2. title dolu mu?
+3. coverImage yolu dogru mu?
+4. gallery icinde en az 1 gorsel var mi?
+5. gallery[0] kapak gorseli mi?
+6. coordinates dogru formatta mi?
+7. status ile statusLabel uyumlu mu?
+8. features alaninda anlamli kelimeler var mi?
+9. technicalDetails bos degil mi?
+10. nearby listesi yazildi mi?
+
+
+=====================================================================
+18. EN GUZEL CALISAN ORNEK KULLANIM
+=====================================================================
+
+Eger hizli ve sorunsuz bir yapi istiyorsan her proje icin su standart formati kullan:
+
+- 1 kapak gorseli
+- 3 ile 6 arasi galeri gorseli
+- 5 ile 8 arasi features maddesi
+- 3 adet nearby maddesi
+- technicalDetails alanini tam doldur
+- coordinates alanini mutlaka gir
+
+
+=====================================================================
+19. KISA OZET
+=====================================================================
+
+Bir proje eklemek icin yapacagin seyler:
+
+1. Gorselleri frontend/public/images/5-projeler/proje-adi/ icine koy
+2. frontend/src/data/projects.js dosyasini ac
+3. Yeni proje objesini ekle
+4. coverImage'i kapak.jpg yap
+5. gallery'nin ilk elemanini da kapak.jpg yap
+6. features alanina uygun ozellikleri yaz
+7. Google Maps'ten coordinates alip ekle
+8. Vitrin olmasini istiyorsan projeyi listenin en ustune koy
+9. Uzun kart olmasini istiyorsan ikinci siraya koy
+10. Gecici gizlemek istiyorsan yorum satirina al
+
+
+Bu rehbere gore ilerlersen siteye yeni proje eklerken baska bir seye bakmadan tum islemleri yapabilirsin.
+
+
+=====================================================================
+20. PROJE DETAYINDA YENI KART YAPISI (TEKNIK + MARKA/MALZEME)
+=====================================================================
+
+Proje detay sayfasinda sag tarafta artik iki ayri kart vardir:
+
+1) Teknik Bilgiler Karti
+- technicalDetails alanindan otomatik beslenir.
+- Alttaki anahtarlar kullanilir:
+  totalArea
+  constructionArea
+  greenArea
+  blocks
+  floors
+  delivery
+
+2) Marka & Malzeme Ozellikleri Karti
+- materialHighlights alanindan beslenir.
+- 10 saniyede bir otomatik degisir.
+- Sol/sag ok butonlari ile elle degistirilebilir.
+- Altinda nokta/bars gostergeleriyle dogrudan secim yapilabilir.
+
+
+=====================================================================
+21. materialHighlights ALANI NASIL DOLDURULUR?
+=====================================================================
+
+Her proje objesine istege bagli olarak su alan eklenebilir:
+
+materialHighlights: [
+  {
+    title: "Bosch Ev Aletleri",
+    description: "Mutfaklarda uzun omurlu ve enerji verimli ankastre cozumler.",
+  },
+  {
+    title: "Vitra",
+    description: "Banyo ve islak hacimlerde premium seramik ve armatur secimi.",
+  },
+  {
+    title: "Dogal Mermer",
+    description: "Ortak alan ve ic mekanda estetik, dayanikli dogal tas detaylari.",
+  },
+]
+
+Kullanim notlari:
+- title: Kartta buyuk baslik olarak gorunur.
+- description: Basligin altindaki aciklama metnidir.
+- En az 1 eleman yazilabilir, ideal 3-6 arasi eleman onerilir.
+
+Eger materialHighlights eklemezsen:
+- sistem varsayilan icerik gosterir
+- sayfa bos kalmaz
+
+
+=====================================================================
+22. NAVBAR VE HARITA CAKISMA SORUNU NOTU
+=====================================================================
+
+Problem:
+- Proje detayinda konum haritasi bazen navbarin ustune cikabiliyordu.
+
+Cozum:
+- Header z-index degeri yukseltildi.
+- Header her zaman harita katmanlarinin ustunde gorunecek sekilde ayarlandi.
+
+Kod degisikligi:
+- frontend/src/components/Header.js
+- z-50 yerine z-[2000] kullanildi.

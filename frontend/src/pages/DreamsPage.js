@@ -1,17 +1,26 @@
-import { useState } from 'react';
-import { motion } from 'framer-motion';
-import { ArrowRight, Sparkles, Gem, Palette, Home, Building2, TreePine } from 'lucide-react';
-import Footer from '@/components/Footer';
+import { useState } from "react";
+import { motion } from "framer-motion";
+import {
+  ArrowRight,
+  Sparkles,
+  Gem,
+  Palette,
+  Home,
+  Building2,
+  TreePine,
+} from "lucide-react";
+import Footer from "@/components/Footer";
+import SeoMeta from "@/components/SeoMeta";
 
 const DreamsPage = () => {
   const [formData, setFormData] = useState({
-    name: '',
-    phone: '',
-    email: '',
-    projectType: '',
-    budget: '',
-    location: '',
-    description: ''
+    name: "",
+    phone: "",
+    email: "",
+    projectType: "",
+    budget: "",
+    location: "",
+    description: "",
   });
   const [submitted, setSubmitted] = useState(false);
 
@@ -24,69 +33,105 @@ const DreamsPage = () => {
     setSubmitted(true);
     setTimeout(() => {
       setSubmitted(false);
-      setFormData({ name: '', phone: '', email: '', projectType: '', budget: '', location: '', description: '' });
+      setFormData({
+        name: "",
+        phone: "",
+        email: "",
+        projectType: "",
+        budget: "",
+        location: "",
+        description: "",
+      });
     }, 4000);
   };
 
   const dreamCategories = [
     {
       icon: Home,
-      title: 'Hayalinizdeki Ev',
-      description: 'Modern villa, bahçeli konut veya şehir rezidansı — hayalinizi bize anlatın, biz tasarlayalım.',
-      features: ['Kişiye özel mimari tasarım', 'Arazi analizi ve konum değerlendirmesi', 'Malzeme ve iç mekan seçimi'],
-      testId: 'dream-home'
+      title: "Hayalinizdeki Ev",
+      description:
+        "Modern villa, bahçeli konut veya şehir rezidansı — hayalinizi bize anlatın, biz tasarlayalım.",
+      features: [
+        "Kişiye özel mimari tasarım",
+        "Arazi analizi ve konum değerlendirmesi",
+        "Malzeme ve iç mekan seçimi",
+      ],
+      testId: "dream-home",
     },
     {
       icon: Building2,
-      title: 'Ticari Mekan',
-      description: 'Ofisiniz, mağazanız veya iş merkeziniz için özel proje çözümleri sunuyoruz.',
-      features: ['Fonksiyonel alan planlaması', 'Marka kimliğine uygun tasarım', 'Akıllı bina sistemleri'],
-      testId: 'dream-commercial'
+      title: "Ticari Mekan",
+      description:
+        "Ofisiniz, mağazanız veya iş merkeziniz için özel proje çözümleri sunuyoruz.",
+      features: [
+        "Fonksiyonel alan planlaması",
+        "Marka kimliğine uygun tasarım",
+        "Akıllı bina sistemleri",
+      ],
+      testId: "dream-commercial",
     },
     {
       icon: TreePine,
-      title: 'Yaşam Alanı',
-      description: 'Bahçe düzenlemesinden sosyal alanlara, yaşam kalitesini artıran mekanlar tasarlıyoruz.',
-      features: ['Peyzaj ve çevre tasarımı', 'Sosyal alan planlaması', 'Sürdürülebilir çözümler'],
-      testId: 'dream-living'
-    }
+      title: "Yaşam Alanı",
+      description:
+        "Bahçe düzenlemesinden sosyal alanlara, yaşam kalitesini artıran mekanlar tasarlıyoruz.",
+      features: [
+        "Peyzaj ve çevre tasarımı",
+        "Sosyal alan planlaması",
+        "Sürdürülebilir çözümler",
+      ],
+      testId: "dream-living",
+    },
   ];
 
   const qualityShowcase = [
     {
-      title: 'Mermer & Doğal Taş',
-      desc: 'Birinci sınıf İtalyan ve yerli mermer seçenekleri',
-      image: 'https://images.unsplash.com/photo-1615971677499-5467cbab01c0?q=85&w=800',
+      title: "Mermer & Doğal Taş",
+      desc: "Birinci sınıf İtalyan ve yerli mermer seçenekleri",
+      image:
+        "https://images.unsplash.com/photo-1615971677499-5467cbab01c0?q=85&w=800",
     },
     {
-      title: 'Premium Mutfak',
-      desc: 'Özel tasarım mutfak tezgahları ve dolaplar',
-      image: 'https://images.unsplash.com/photo-1556911220-bff31c812dba?q=85&w=800',
+      title: "Premium Mutfak",
+      desc: "Özel tasarım mutfak tezgahları ve dolaplar",
+      image:
+        "https://images.unsplash.com/photo-1556911220-bff31c812dba?q=85&w=800",
     },
     {
-      title: 'Zemin Kaplamaları',
-      desc: 'Laminat parke, seramik ve doğal ahşap seçenekleri',
-      image: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=85&w=800',
+      title: "Zemin Kaplamaları",
+      desc: "Laminat parke, seramik ve doğal ahşap seçenekleri",
+      image:
+        "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=85&w=800",
     },
     {
-      title: 'Aydınlatma & Detay',
-      desc: 'Zarif aydınlatma sistemleri ve mimari detaylar',
-      image: 'https://images.unsplash.com/photo-1631889993959-41b4e9c6e3c5?q=85&w=800',
-    }
+      title: "Aydınlatma & Detay",
+      desc: "Zarif aydınlatma sistemleri ve mimari detaylar",
+      image:
+        "https://images.unsplash.com/photo-1631889993959-41b4e9c6e3c5?q=85&w=800",
+    },
   ];
 
   return (
     <div data-testid="dreams-page">
+      <SeoMeta
+        title="Dreams | Konyap Muhendislik"
+        description="Hayalinizdeki projeyi Konyap Muhendislik uzmanligi ile birlikte planlayin ve gercege donusturun."
+        path="/dreams"
+        image="/images/7-dreams/dreams.jfif"
+      />
       {/* Hero */}
-      <section className="relative h-screen flex items-center justify-center overflow-hidden" data-testid="dreams-hero">
-        <div 
-          className="absolute inset-0 bg-cover bg-center"
+      <section
+        className="relative h-screen flex items-center justify-center overflow-hidden"
+        data-testid="dreams-hero"
+      >
+        <div
+          className="absolute inset-0 bg-cover bg-[center_20%]"
           style={{
-            backgroundImage: 'url(https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=85&w=1920)'
+            backgroundImage: "url(/images/7-dreams/dreams.jfif)",
           }}
         />
         <div className="absolute inset-0 bg-gradient-to-t from-[#050505] via-black/70 to-black/40" />
-        
+
         <div className="relative z-10 max-w-[1000px] mx-auto px-6 md:px-12 text-center">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -94,12 +139,19 @@ const DreamsPage = () => {
             transition={{ duration: 1 }}
           >
             <motion.div
-              initial={{ clipPath: 'inset(-15% 100% -15% 0)' }}
-              animate={{ clipPath: 'inset(-15% 0% -15% 0)' }}
-              transition={{ duration: 1.5, delay: 0.3, ease: [0.25, 0.46, 0.45, 0.94] }}
+              initial={{ clipPath: "inset(-15% 100% -15% 0)" }}
+              animate={{ clipPath: "inset(-15% 0% -15% 0)" }}
+              transition={{
+                duration: 1.5,
+                delay: 0.3,
+                ease: [0.25, 0.46, 0.45, 0.94],
+              }}
               className="mb-8 overflow-visible"
             >
-              <span className="font-signature text-7xl md:text-8xl lg:text-9xl signature-gold signature-glow inline-block" data-testid="dreams-title">
+              <span
+                className="font-signature text-7xl md:text-8xl lg:text-9xl signature-gold signature-glow inline-block"
+                data-testid="dreams-title"
+              >
                 Konyap Dreams
               </span>
             </motion.div>
@@ -118,7 +170,8 @@ const DreamsPage = () => {
               transition={{ duration: 0.8, delay: 1.5 }}
               className="text-[#86868B]/60 text-base font-light max-w-xl mx-auto"
             >
-              Size özel projeler, kişiye özel malzeme seçimi ve hayallerinize uygun mimari çözümler.
+              Size özel projeler, kişiye özel malzeme seçimi ve hayallerinize
+              uygun mimari çözümler.
             </motion.p>
           </motion.div>
         </div>
@@ -150,13 +203,16 @@ const DreamsPage = () => {
           >
             <div className="flex items-center justify-center gap-3 mb-6">
               <Sparkles size={16} className="text-[#C5A059]" />
-              <p className="text-[#C5A059] text-xs tracking-[0.3em] uppercase font-light">HAYALLERİNİZ</p>
+              <p className="text-[#C5A059] text-xs tracking-[0.3em] uppercase font-light">
+                HAYALLERİNİZ
+              </p>
             </div>
             <h2 className="font-light text-4xl md:text-5xl tracking-tight text-[#F5F5F7] mb-6">
               Ne Hayal Ediyorsunuz?
             </h2>
             <p className="text-[#86868B] text-base md:text-lg font-light leading-relaxed max-w-2xl mx-auto">
-              Her hayal farklıdır. Sizin hayalinize özel, size ait bir proje tasarlıyoruz.
+              Her hayal farklıdır. Sizin hayalinize özel, size ait bir proje
+              tasarlıyoruz.
             </p>
           </motion.div>
 
@@ -176,13 +232,19 @@ const DreamsPage = () => {
                   <div className="w-14 h-14 rounded-full bg-[#C5A059]/10 flex items-center justify-center mb-8 group-hover:bg-[#C5A059]/20 transition-colors duration-500">
                     <Icon size={24} className="text-[#C5A059]" />
                   </div>
-                  <h3 className="text-[#F5F5F7] text-2xl font-light tracking-tight mb-4">{cat.title}</h3>
-                  <p className="text-[#86868B] text-sm font-light leading-relaxed mb-8">{cat.description}</p>
+                  <h3 className="text-[#F5F5F7] text-2xl font-light tracking-tight mb-4">
+                    {cat.title}
+                  </h3>
+                  <p className="text-[#86868B] text-sm font-light leading-relaxed mb-8">
+                    {cat.description}
+                  </p>
                   <div className="space-y-3">
                     {cat.features.map((f, idx) => (
                       <div key={idx} className="flex items-center gap-3">
                         <div className="w-1 h-1 rounded-full bg-[#C5A059]" />
-                        <span className="text-[#F5F5F7]/80 text-sm font-light">{f}</span>
+                        <span className="text-[#F5F5F7]/80 text-sm font-light">
+                          {f}
+                        </span>
                       </div>
                     ))}
                   </div>
@@ -194,9 +256,12 @@ const DreamsPage = () => {
       </section>
 
       {/* Quality Showcase */}
-      <section className="py-32 bg-[#000000] relative overflow-hidden" data-testid="dreams-quality">
+      <section
+        className="py-32 bg-[#000000] relative overflow-hidden"
+        data-testid="dreams-quality"
+      >
         <div className="absolute inset-0 bg-gradient-to-br from-[#0A0A0A] via-[#1A1410] to-[#000000]" />
-        
+
         <div className="max-w-[1400px] mx-auto px-6 md:px-12 relative z-10">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -207,13 +272,16 @@ const DreamsPage = () => {
           >
             <div className="flex items-center justify-center gap-3 mb-6">
               <Gem size={16} className="text-[#C5A059]" />
-              <p className="text-[#C5A059] text-xs tracking-[0.3em] uppercase font-light">MALZEME KALİTESİ</p>
+              <p className="text-[#C5A059] text-xs tracking-[0.3em] uppercase font-light">
+                MALZEME KALİTESİ
+              </p>
             </div>
             <h2 className="font-light text-4xl md:text-5xl tracking-tight text-[#F5F5F7] mb-6">
               Seçim Sizin, Kalite Bizden
             </h2>
             <p className="text-[#86868B] text-base md:text-lg font-light leading-relaxed max-w-2xl mx-auto">
-              Hayalinizdeki mekanda kullanılacak her malzemeyi birlikte seçiyoruz. İşte size sunduğumuz kalite dünyası.
+              Hayalinizdeki mekanda kullanılacak her malzemeyi birlikte
+              seçiyoruz. İşte size sunduğumuz kalite dünyası.
             </p>
           </motion.div>
 
@@ -237,8 +305,12 @@ const DreamsPage = () => {
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
                   <div className="absolute bottom-4 left-4 right-4">
-                    <h4 className="text-[#F5F5F7] text-lg font-light tracking-tight mb-1">{item.title}</h4>
-                    <p className="text-[#86868B] text-xs font-light">{item.desc}</p>
+                    <h4 className="text-[#F5F5F7] text-lg font-light tracking-tight mb-1">
+                      {item.title}
+                    </h4>
+                    <p className="text-[#86868B] text-xs font-light">
+                      {item.desc}
+                    </p>
                   </div>
                 </div>
               </motion.div>
@@ -248,7 +320,10 @@ const DreamsPage = () => {
       </section>
 
       {/* Dream Form */}
-      <section className="py-20 md:py-32 bg-[#050505]" data-testid="dreams-form-section">
+      <section
+        className="py-20 md:py-32 bg-[#050505]"
+        data-testid="dreams-form-section"
+      >
         <div className="max-w-[1400px] mx-auto px-6 md:px-12">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16">
             {/* Left - Intro */}
@@ -261,12 +336,14 @@ const DreamsPage = () => {
             >
               <div className="flex items-center gap-3 mb-6">
                 <Palette size={16} className="text-[#C5A059]" />
-                <p className="text-[#C5A059] text-xs tracking-[0.3em] uppercase font-light">HAYALİNİZİ ANLATIN</p>
+                <p className="text-[#C5A059] text-xs tracking-[0.3em] uppercase font-light">
+                  HAYALİNİZİ ANLATIN
+                </p>
               </div>
 
               <motion.div
-                initial={{ clipPath: 'inset(-15% 100% -15% 0)' }}
-                whileInView={{ clipPath: 'inset(-15% 0% -15% 0)' }}
+                initial={{ clipPath: "inset(-15% 100% -15% 0)" }}
+                whileInView={{ clipPath: "inset(-15% 0% -15% 0)" }}
                 transition={{ duration: 1.2, ease: [0.25, 0.46, 0.45, 0.94] }}
                 viewport={{ once: true }}
                 className="mb-8 overflow-visible"
@@ -277,23 +354,29 @@ const DreamsPage = () => {
               </motion.div>
 
               <h2 className="font-light text-2xl md:text-4xl tracking-tight text-[#F5F5F7] mb-6 leading-tight">
-                Hayalinizi Bize Anlatın,<br/>Biz Gerçeğe Dönüştürelim
+                Hayalinizi Bize Anlatın,
+                <br />
+                Biz Gerçeğe Dönüştürelim
               </h2>
               <p className="text-[#86868B] text-base md:text-lg font-light leading-relaxed mb-8">
-                Nasıl bir mekanda yaşamak istediğinizi, hangi detayların sizin için önemli olduğunu ve bütçenizi bizimle paylaşın. 
-                Uzman ekibimiz hayalinizdeki projeyi tasarlamak için sizinle iletişime geçecek.
+                Nasıl bir mekanda yaşamak istediğinizi, hangi detayların sizin
+                için önemli olduğunu ve bütçenizi bizimle paylaşın. Uzman
+                ekibimiz hayalinizdeki projeyi tasarlamak için sizinle iletişime
+                geçecek.
               </p>
 
               <div className="space-y-4">
                 {[
-                  'Ücretsiz ön görüşme ve danışmanlık',
-                  'Kişiye özel mimari tasarım önerileri',
-                  'Malzeme ve bütçe optimizasyonu',
-                  '48 saat içinde geri dönüş'
+                  "Ücretsiz ön görüşme ve danışmanlık",
+                  "Kişiye özel mimari tasarım önerileri",
+                  "Malzeme ve bütçe optimizasyonu",
+                  "48 saat içinde geri dönüş",
                 ].map((item, idx) => (
                   <div key={idx} className="flex items-center gap-3">
                     <div className="w-1.5 h-1.5 rounded-full bg-[#C5A059]" />
-                    <span className="text-[#F5F5F7] text-sm font-light">{item}</span>
+                    <span className="text-[#F5F5F7] text-sm font-light">
+                      {item}
+                    </span>
                   </div>
                 ))}
               </div>
@@ -306,11 +389,20 @@ const DreamsPage = () => {
               transition={{ duration: 0.8 }}
               viewport={{ once: true }}
             >
-              <form onSubmit={handleSubmit} className="bg-black/40 backdrop-blur-xl border border-[#C5A059]/10 p-8 md:p-10" data-testid="dreams-form">
+              <form
+                onSubmit={handleSubmit}
+                className="bg-black/40 backdrop-blur-xl border border-[#C5A059]/10 p-8 md:p-10"
+                data-testid="dreams-form"
+              >
                 <div className="space-y-5">
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                     <div>
-                      <label htmlFor="dream-name" className="block text-[#F5F5F7] text-sm mb-2 font-light">Ad Soyad *</label>
+                      <label
+                        htmlFor="dream-name"
+                        className="block text-[#F5F5F7] text-sm mb-2 font-light"
+                      >
+                        Ad Soyad *
+                      </label>
                       <input
                         type="text"
                         id="dream-name"
@@ -323,7 +415,12 @@ const DreamsPage = () => {
                       />
                     </div>
                     <div>
-                      <label htmlFor="dream-phone" className="block text-[#F5F5F7] text-sm mb-2 font-light">Telefon *</label>
+                      <label
+                        htmlFor="dream-phone"
+                        className="block text-[#F5F5F7] text-sm mb-2 font-light"
+                      >
+                        Telefon *
+                      </label>
                       <input
                         type="tel"
                         id="dream-phone"
@@ -338,7 +435,12 @@ const DreamsPage = () => {
                   </div>
 
                   <div>
-                    <label htmlFor="dream-email" className="block text-[#F5F5F7] text-sm mb-2 font-light">E-posta</label>
+                    <label
+                      htmlFor="dream-email"
+                      className="block text-[#F5F5F7] text-sm mb-2 font-light"
+                    >
+                      E-posta
+                    </label>
                     <input
                       type="email"
                       id="dream-email"
@@ -352,7 +454,12 @@ const DreamsPage = () => {
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                     <div>
-                      <label htmlFor="dream-type" className="block text-[#F5F5F7] text-sm mb-2 font-light">Proje Tipi</label>
+                      <label
+                        htmlFor="dream-type"
+                        className="block text-[#F5F5F7] text-sm mb-2 font-light"
+                      >
+                        Proje Tipi
+                      </label>
                       <select
                         id="dream-type"
                         name="projectType"
@@ -370,7 +477,12 @@ const DreamsPage = () => {
                       </select>
                     </div>
                     <div>
-                      <label htmlFor="dream-budget" className="block text-[#F5F5F7] text-sm mb-2 font-light">Bütçe Aralığı</label>
+                      <label
+                        htmlFor="dream-budget"
+                        className="block text-[#F5F5F7] text-sm mb-2 font-light"
+                      >
+                        Bütçe Aralığı
+                      </label>
                       <select
                         id="dream-budget"
                         name="budget"
@@ -390,7 +502,12 @@ const DreamsPage = () => {
                   </div>
 
                   <div>
-                    <label htmlFor="dream-location" className="block text-[#F5F5F7] text-sm mb-2 font-light">Tercih Edilen Konum</label>
+                    <label
+                      htmlFor="dream-location"
+                      className="block text-[#F5F5F7] text-sm mb-2 font-light"
+                    >
+                      Tercih Edilen Konum
+                    </label>
                     <input
                       type="text"
                       id="dream-location"
@@ -404,7 +521,12 @@ const DreamsPage = () => {
                   </div>
 
                   <div>
-                    <label htmlFor="dream-desc" className="block text-[#F5F5F7] text-sm mb-2 font-light">Hayalinizi Anlatın *</label>
+                    <label
+                      htmlFor="dream-desc"
+                      className="block text-[#F5F5F7] text-sm mb-2 font-light"
+                    >
+                      Hayalinizi Anlatın *
+                    </label>
                     <textarea
                       id="dream-desc"
                       name="description"
@@ -424,7 +546,10 @@ const DreamsPage = () => {
                     className="w-full group flex items-center justify-center gap-3 bg-[#C5A059] hover:bg-[#D4AF37] text-black py-4 text-sm font-medium transition-all duration-200 hover:scale-[1.02]"
                   >
                     Hayalimi Paylaş
-                    <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform duration-300" />
+                    <ArrowRight
+                      size={16}
+                      className="group-hover:translate-x-1 transition-transform duration-300"
+                    />
                   </button>
 
                   {submitted && (
@@ -435,7 +560,8 @@ const DreamsPage = () => {
                       data-testid="dreams-success-message"
                     >
                       <p className="text-[#C5A059] text-sm font-light">
-                        Hayaliniz bize ulaştı! En kısa sürede sizinle iletişime geçeceğiz.
+                        Hayaliniz bize ulaştı! En kısa sürede sizinle iletişime
+                        geçeceğiz.
                       </p>
                     </motion.div>
                   )}

@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { motion } from 'framer-motion';
 
 const pageVariants = {
@@ -21,6 +22,10 @@ const pageVariants = {
 };
 
 const PageTransition = ({ children }) => {
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  }, []);
+
   return (
     <motion.div
       variants={pageVariants}

@@ -1,65 +1,88 @@
-import { motion } from 'framer-motion';
-import { CheckCircle, Ruler, Shield, Award } from 'lucide-react';
-import Footer from '@/components/Footer';
+import { motion } from "framer-motion";
+import { CheckCircle, Ruler, Shield, Award } from "lucide-react";
+import Footer from "@/components/Footer";
+import SeoMeta from "@/components/SeoMeta";
 
 const AboutPage = () => {
   const principles = [
     {
       icon: Ruler,
-      title: 'Mimari Mükemmellik',
-      description: 'Her projemizde estetik ve işlevselliği birleştiren mimari çözümler üretiriz.',
-      testId: 'principle-architecture'
+      title: "Mimari Mükemmellik",
+      description:
+        "Her projemizde estetik ve işlevselliği birleştiren mimari çözümler üretiriz.",
+      testId: "principle-architecture",
     },
     {
       icon: Shield,
-      title: 'Üstün Malzeme Kalitesi',
-      description: 'Yalnızca test edilmiş, onaylanmış ve uzun ömürlü inşaat malzemeleri kullanırız.',
-      testId: 'principle-materials'
+      title: "Üstün Malzeme Kalitesi",
+      description:
+        "Yalnızca test edilmiş, onaylanmış ve uzun ömürlü inşaat malzemeleri kullanırız.",
+      testId: "principle-materials",
     },
     {
       icon: Award,
-      title: 'Mühendislik Hassasiyeti',
-      description: 'Statik hesaplamalardan zemin etüdüne, her adımı titizlikle planlıyoruz.',
-      testId: 'principle-engineering'
+      title: "Mühendislik Hassasiyeti",
+      description:
+        "Statik hesaplamalardan zemin etüdüne, her adımı titizlikle planlıyoruz.",
+      testId: "principle-engineering",
     },
     {
       icon: CheckCircle,
-      title: 'Uzun Vadeli Değer',
-      description: 'Bugün inşa ettiğimiz yapılar, yarının güvenli ve değerli mirası olacak.',
-      testId: 'principle-value'
-    }
+      title: "Uzun Vadeli Değer",
+      description:
+        "Bugün inşa ettiğimiz yapılar, yarının güvenli ve değerli mirası olacak.",
+      testId: "principle-value",
+    },
   ];
 
   const qualityStandards = [
-    'A+ kalite beton ve çelik yapı',
-    'Depreme dayanıklı altyapı',
-    'Yüksek yalıtım standartları',
-    'TSE ve uluslararası sertifikalar',
-    'Uzun ömürlü yapı tasarımı',
-    'Çevre dostu inşaat teknolojileri'
+    "Sınıf A malzeme seçimiyle uzun ömürlü yapı kalitesi",
+    "Yüksek mukavemetli beton ve çelik taşıyıcı sistemler",
+    "Deprem yönetmeliğine tam uygunluk, güçlendirilmiş altyapı",
+    "İtalyan mermer ve doğal taş kaplama seçenekleri",
+    "Isı, ses ve su yalıtımında sınıfın en iyi çözümleri",
+    "TSE ve uluslararası sertifikalı ürün ve sistemler",
+    "Enerji verimli ve çevreci inşaat teknolojileri",
+    "Premium ahşap ve doğal doku detaylarıyla estetik tasarım",
   ];
 
   return (
     <div data-testid="about-page">
+      <SeoMeta
+        title="Hakkimizda | Konyap Muhendislik"
+        description="Konyap Muhendislik'in kalite, guvenlik ve mimari mukemmellik odakli calisma prensiplerini kesfedin."
+        path="/hakkimizda"
+        image="/images/3-hakkimizda/hakkimizda.jpg"
+      />
       {/* Hero */}
-      <section className="relative h-[70vh] flex items-center justify-center overflow-hidden" data-testid="about-hero">
-        <div 
-          className="absolute inset-0 bg-cover bg-center"
+      <section
+        className="relative h-[70vh] flex items-center justify-center overflow-hidden"
+        data-testid="about-hero"
+      >
+        <div
+          className="absolute inset-0 bg-cover"
           style={{
-            backgroundImage: 'url(https://images.unsplash.com/photo-1622015663319-e97e697503ee?crop=entropy&cs=srgb&fm=jpg&q=85)'
+            backgroundImage: "url(/images/3-hakkimizda/hakkimizda.jpg)",
+            backgroundPosition: "center 35%",
           }}
         />
         <div className="absolute inset-0 hero-overlay" />
-        
+
         <div className="relative z-10 max-w-[1000px] mx-auto px-6 md:px-12 text-center">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
           >
-            <p className="text-[#C5A059] text-xs tracking-[0.3em] uppercase mb-6 font-light">HAKKIMIZDA</p>
+            <p className="text-[#C5A059] text-xs tracking-[0.3em] uppercase mb-6 font-light">
+              HAKKIMIZDA
+            </p>
             <h1 className="font-light text-5xl md:text-6xl lg:text-7xl tracking-tighter text-[#F5F5F7] mb-8 leading-tight">
-              Mimari,<br/>Malzeme,<br/>Mühendislik
+              Mimari,
+              <br />
+              Malzeme,
+              <br />
+              Mühendislik
             </h1>
             <p className="text-[#86868B] text-lg md:text-xl font-light leading-relaxed">
               Kalite bir seçenek değil, kimliğimizin temelidir.
@@ -69,9 +92,12 @@ const AboutPage = () => {
       </section>
 
       {/* Brand Philosophy */}
-      <section className="py-32 bg-[#000000] relative overflow-hidden" data-testid="brand-philosophy-section">
+      <section
+        className="py-32 bg-[#000000] relative overflow-hidden"
+        data-testid="brand-philosophy-section"
+      >
         <div className="absolute inset-0 bg-gradient-to-br from-[#0A0A0A] via-[#1A1410] to-[#000000]" />
-        
+
         <div className="max-w-[900px] mx-auto px-6 md:px-12 relative z-10">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -85,17 +111,20 @@ const AboutPage = () => {
             </h2>
             <div className="space-y-6 text-[#86868B] text-base md:text-lg leading-relaxed font-light">
               <p>
-                Her projemizde mimari estetik, malzeme kalitesi ve mühendislik hassasiyeti bir arada bulunur. 
-                Bu üç unsur bizim için pazarlık konusu değildir; yapılarımızın temel yapı taşlarıdır.
+                Her projemizde mimari estetik, malzeme kalitesi ve mühendislik
+                hassasiyeti bir arada bulunur. Bu üç unsur bizim için pazarlık
+                konusu değildir; yapılarımızın temel yapı taşlarıdır.
               </p>
               <p>
-                Konya'da inşa ettiğimiz her yapı, yalnızca bugünün değil, gelecek nesillerin de güvenle yaşayacağı 
-                dayanıklı ve estetik mekanlar olarak tasarlanır. Malzeme seçiminden statik hesaplamalara, 
-                her adımda titizlik ve özen gösteririz.
+                Konya'da inşa ettiğimiz her yapı, yalnızca bugünün değil,
+                gelecek nesillerin de güvenle yaşayacağı dayanıklı ve estetik
+                mekanlar olarak tasarlanır. Malzeme seçiminden statik
+                hesaplamalara, her adımda titizlik ve özen gösteririz.
               </p>
               <p>
-                Çünkü biliyoruz ki, kaliteli bir yapı sadece dört duvar değildir. Uzun vadeli değer, güvenlik ve 
-                konfor sunan bir yatırımdır.
+                Çünkü biliyoruz ki, kaliteli bir yapı sadece dört duvar
+                değildir. Uzun vadeli değer, güvenlik ve konfor sunan bir
+                yatırımdır.
               </p>
             </div>
           </motion.div>
@@ -109,8 +138,9 @@ const AboutPage = () => {
             className="border-l-2 border-[#C5A059] pl-6 md:pl-8 py-4"
           >
             <p className="text-[#F5F5F7] text-lg md:text-2xl font-light italic leading-relaxed">
-              "Mimari detaylara dikkat eden, üstün malzeme kullanan ve mühendislik hassasiyetiyle inşa eden bir firma olmak, 
-              bizim için tercih değil, zorunluluktur."
+              "Mimari detaylara dikkat eden, üstün malzeme kullanan ve
+              mühendislik hassasiyetiyle inşa eden bir firma olmak, bizim için
+              tercih değil, zorunluluktur."
             </p>
             <p className="text-[#C5A059] text-sm tracking-wider uppercase mt-6 font-light">
               — Konyap Mühendislik
@@ -120,7 +150,10 @@ const AboutPage = () => {
       </section>
 
       {/* Core Principles */}
-      <section className="py-32 bg-[#050505]" data-testid="core-principles-section">
+      <section
+        className="py-32 bg-[#050505]"
+        data-testid="core-principles-section"
+      >
         <div className="max-w-[1400px] mx-auto px-6 md:px-12">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -129,7 +162,9 @@ const AboutPage = () => {
             viewport={{ once: true }}
             className="text-center mb-16"
           >
-            <p className="text-[#C5A059] text-xs tracking-[0.3em] uppercase mb-4 font-light">TEMEL İLKELER</p>
+            <p className="text-[#C5A059] text-xs tracking-[0.3em] uppercase mb-4 font-light">
+              TEMEL İLKELER
+            </p>
             <h2 className="font-light text-4xl md:text-5xl tracking-tight text-[#F5F5F7] mb-6">
               Kalite Standartlarımız
             </h2>
@@ -153,8 +188,12 @@ const AboutPage = () => {
                       <Icon size={28} className="text-[#C5A059]" />
                     </div>
                     <div>
-                      <h3 className="text-[#F5F5F7] text-xl font-light mb-3 tracking-tight">{principle.title}</h3>
-                      <p className="text-[#86868B] text-sm leading-relaxed font-light">{principle.description}</p>
+                      <h3 className="text-[#F5F5F7] text-xl font-light mb-3 tracking-tight">
+                        {principle.title}
+                      </h3>
+                      <p className="text-[#86868B] text-sm leading-relaxed font-light">
+                        {principle.description}
+                      </p>
                     </div>
                   </div>
                 </motion.div>
@@ -165,7 +204,10 @@ const AboutPage = () => {
       </section>
 
       {/* Quality & Materials Focus */}
-      <section className="py-32 bg-[#000000]" data-testid="quality-materials-section">
+      <section
+        className="py-32 bg-[#000000]"
+        data-testid="quality-materials-section"
+      >
         <div className="max-w-[1400px] mx-auto px-6 md:px-12">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
             {/* Image */}
@@ -177,7 +219,7 @@ const AboutPage = () => {
               className="relative h-[600px] overflow-hidden"
             >
               <img
-                src="https://static.prod-images.emergentagent.com/jobs/1b327e7c-19cf-4c85-bed7-e7541620f8e8/images/fd93ae235961099f5af0567c6dc59891c13912b79e50d65da4ab9a1559a44a84.png"
+                src="/images/3-hakkimizda/malzeme.jpg"
                 alt="Premium Materials"
                 className="w-full h-full object-cover"
               />
@@ -190,14 +232,19 @@ const AboutPage = () => {
               transition={{ duration: 0.8 }}
               viewport={{ once: true }}
             >
-              <p className="text-[#C5A059] text-xs tracking-[0.3em] uppercase mb-4 font-light">MALZEME SEÇİMİ</p>
+              <p className="text-[#C5A059] text-xs tracking-[0.3em] uppercase mb-4 font-light">
+                MALZEME SEÇİMİ
+              </p>
               <h2 className="font-light text-4xl md:text-5xl tracking-tight text-[#F5F5F7] mb-8 leading-tight">
-                Yalnızca En İyi<br/>Malzemeleri Kullanırız
+                Yalnızca En İyi
+                <br />
+                Malzemeleri Kullanırız
               </h2>
               <p className="text-[#86868B] text-base md:text-lg leading-relaxed mb-8 font-light">
-                Bir yapının ömrü, kullanılan malzemelerin kalitesiyle doğru orantılıdır. Bu nedenle, 
-                her projemizde yalnızca test edilmiş, sertifikalı ve güvenilir tedarikçilerden 
-                temin edilen malzemeler tercih ederiz.
+                Bir yapının ömrü, kullanılan malzemelerin kalitesiyle doğru
+                orantılıdır. Bu nedenle, her projemizde yalnızca test edilmiş,
+                sertifikalı ve güvenilir tedarikçilerden temin edilen malzemeler
+                tercih ederiz.
               </p>
 
               <div className="space-y-3 mb-10">
@@ -211,14 +258,16 @@ const AboutPage = () => {
                     className="flex items-center gap-3"
                   >
                     <div className="w-1.5 h-1.5 rounded-full bg-[#C5A059]" />
-                    <span className="text-[#F5F5F7] text-sm font-light">{standard}</span>
+                    <span className="text-[#F5F5F7] text-sm font-light">
+                      {standard}
+                    </span>
                   </motion.div>
                 ))}
               </div>
 
               <p className="text-[#6B6B6B] text-sm leading-relaxed font-light italic border-l-2 border-[#C5A059]/30 pl-6 py-2">
-                Malzeme kalitesinde ödün vermek, yapının tüm ömrüne mal olur. 
-                Bu yüzden biz baştan doğru tercih yaparız.
+                Malzeme kalitesinde ödün vermek, yapının tüm ömrüne mal olur. Bu
+                yüzden biz baştan doğru tercih yaparız.
               </p>
             </motion.div>
           </div>
@@ -226,14 +275,17 @@ const AboutPage = () => {
       </section>
 
       {/* Experience Stats */}
-      <section className="py-24 bg-[#050505]" data-testid="experience-stats-section">
+      <section
+        className="py-24 bg-[#050505]"
+        data-testid="experience-stats-section"
+      >
         <div className="max-w-[1400px] mx-auto px-6 md:px-12">
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-8">
             {[
-              { number: '15+', label: 'YILLIK DENEYIM' },
-              { number: '40+', label: 'TAMAMLANAN PROJE' },
-              { number: '3', label: 'ANA İLÇE' },
-              { number: '100+', label: 'MUTLU AİLE' }
+              { number: "5+", label: "YILLIK DENEYIM" },
+              { number: "10+", label: "TAMAMLANAN PROJE" },
+              { number: "3", label: "ANA İLÇE" },
+              { number: "50+", label: "MUTLU AİLE" },
             ].map((stat, index) => (
               <motion.div
                 key={index}

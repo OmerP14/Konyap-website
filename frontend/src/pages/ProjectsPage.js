@@ -64,13 +64,11 @@ const ProjectsPage = () => {
 
   const hasFilteredResults = filteredProjects.length > 0;
 
-  const featuredProject = hasFilteredResults
-    ? filteredProjects[0]
-    : activeFilter.value
-      ? null
-      : projectsData[0];
+  const featuredProject = projectsData[0];
 
-  const gridProjects = hasFilteredResults ? filteredProjects.slice(1) : [];
+  const gridProjects = filteredProjects.filter(
+    (p) => p.id !== featuredProject?.id,
+  );
 
   const handleFilterChange = (value) => {
     const currentScrollY = window.scrollY;
@@ -107,14 +105,17 @@ const ProjectsPage = () => {
           />
           <div className="absolute inset-0 bg-gradient-to-t from-[#050505] via-black/60 to-black/10" />
 
-          <div className="projects-hero-content-wrap relative z-10 max-w-[1400px] mx-auto px-5 md:px-12 pb-8 md:pb-20 w-full">
+          <div className="projects-hero-content-wrap relative z-10 max-w-[1400px] mx-auto px-5 md:px-12 pb-3 md:pb-20 w-full">
             <motion.div
               className="projects-hero-copy"
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8 }}
             >
-              <p className="text-[#C5A059] text-[10px] md:text-xs tracking-[0.3em] uppercase mb-2 md:mb-4 font-light">
+              <p
+                className="text-[#C5A059] text-[10px] md:text-xs tracking-[0.3em] uppercase mb-2 md:mb-4 font-light"
+                style={{ textShadow: "0 1px 6px rgba(0,0,0,0.8)" }}
+              >
                 ÖNE ÇIKAN PROJE
               </p>
               <h1 className="projects-hero-title font-light text-2xl md:text-6xl lg:text-7xl tracking-tighter text-[#F5F5F7] mb-2 md:mb-4 leading-tight">
@@ -144,11 +145,13 @@ const ProjectsPage = () => {
                   {featuredProject.statusLabel}
                 </span>
               </div>
-              <p className="hidden md:block text-[#86868B] text-base md:text-lg font-light leading-relaxed max-w-3xl">
-                {featuredProject.description}
-              </p>
+              {featuredProject.shortDescription && (
+                <p className="hidden md:block text-[#86868B] text-sm md:text-lg font-light leading-relaxed max-w-3xl">
+                  {featuredProject.shortDescription}
+                </p>
+              )}
               <button
-                className="projects-hero-cta mt-6 inline-flex items-center gap-2 bg-[#C5A059] hover:bg-[#D4AF37] text-black px-6 py-3 text-xs font-semibold tracking-widest uppercase transition-colors duration-200"
+                className="hidden md:inline-flex projects-hero-cta mt-6 items-center gap-1.5 bg-[#C5A059] hover:bg-[#D4AF37] text-black px-6 py-3 text-xs font-semibold tracking-widest uppercase transition-colors duration-200"
                 onClick={(e) => {
                   e.stopPropagation();
                   navigate(`/projeler/${featuredProject.id}`);
@@ -158,6 +161,17 @@ const ProjectsPage = () => {
               </button>
             </motion.div>
           </div>
+
+          {/* Mobil — sağ alt köşe butonu */}
+          <button
+            className="md:hidden absolute bottom-3 right-4 z-20 inline-flex items-center gap-1 bg-[#C5A059]/90 hover:bg-[#C5A059] text-black px-3 py-1.5 text-[9px] font-semibold tracking-widest uppercase transition-colors duration-200"
+            onClick={(e) => {
+              e.stopPropagation();
+              navigate(`/projeler/${featuredProject.id}`);
+            }}
+          >
+            İncele <ArrowRight size={10} />
+          </button>
         </section>
       )}
 
@@ -227,11 +241,7 @@ const ProjectsPage = () => {
                 <div className="col-span-1 md:col-span-2 p-20 text-center text-[#F5F5F7] bg-[#0C0C0C] rounded-3xl">
                   Bu filtreye ait proje bulunamadı.
                 </div>
-              ) : gridProjects.length === 0 ? (
-                <div className="col-span-1 md:col-span-2 p-10 text-center text-[#86868B] bg-[#0C0C0C] rounded-3xl">
-                  Bu filtrede yalnızca öne çıkan proje bulunuyor.
-                </div>
-              ) : (
+              ) : gridProjects.length === 0 ? null : (
                 gridProjects.map((project, index) => {
                   const status = normalizeStatus(project.status);
                   const badgeClass =
@@ -270,14 +280,14 @@ const ProjectsPage = () => {
                         </div>
 
                         <div className="absolute bottom-0 left-0 right-0 p-4 md:p-8">
-                          <div className="flex items-center gap-2 text-[#C5A059] text-xs tracking-[0.2em] uppercase mb-3">
+                          <div className="flex items-center gap-2 text-[#C5A059] text-xs tracking-[0.2em] uppercase mb-2 md:mb-3">
                             <MapPin size={14} />
                             <span>{project.location}</span>
                           </div>
-                          <h3 className="text-[#F5F5F7] text-3xl md:text-4xl font-light tracking-tight mb-3">
+                          <h3 className="text-[#F5F5F7] text-xl sm:text-2xl md:text-4xl font-light tracking-tight mb-2 md:mb-3 line-clamp-2 md:line-clamp-none">
                             {project.title}
                           </h3>
-                          <div className="flex flex-wrap gap-4 text-[#86868B] text-xs font-light mb-4">
+                          <div className="hidden sm:flex flex-wrap gap-4 text-[#86868B] text-xs font-light mb-4">
                             <span>{project.year}</span>
                             {project.type && (
                               <>
@@ -298,9 +308,11 @@ const ProjectsPage = () => {
                               </>
                             )}
                           </div>
-                          <p className="text-[#86868B] text-sm leading-relaxed font-light max-w-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500">
-                            {project.description}
-                          </p>
+                          {project.shortDescription && (
+                            <p className="text-[#86868B] text-sm leading-relaxed font-light max-w-2xl">
+                              {project.shortDescription}
+                            </p>
+                          )}
                         </div>
                       </div>
                     </motion.div>

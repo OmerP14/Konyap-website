@@ -2,6 +2,13 @@ import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import {
+  loadAboutPage,
+  loadServicesPage,
+  loadProjectsPage,
+  loadContactPage,
+  loadDreamsPage,
+} from "@/lib/pageLoaders";
 
 const Header = () => {
   const [scrolled, setScrolled] = useState(false);
@@ -45,6 +52,18 @@ const Header = () => {
     { name: "İletişim", path: "/iletisim" },
   ];
 
+  const preloadByPath = {
+    "/hakkimizda": loadAboutPage,
+    "/hizmetler": loadServicesPage,
+    "/projeler": loadProjectsPage,
+    "/iletisim": loadContactPage,
+    "/dreams": loadDreamsPage,
+  };
+
+  const handlePreload = (path) => {
+    preloadByPath[path]?.();
+  };
+
   return (
     <>
       <header
@@ -59,6 +78,10 @@ const Header = () => {
               src="/images/1-logo/dikey/Renkli 2.png"
               alt="Konyap Mühendislik"
               className="h-12 md:h-16 w-auto object-contain"
+              style={{
+                filter:
+                  "drop-shadow(0 1px 6px rgba(0,0,0,0.85)) drop-shadow(0 0px 16px rgba(0,0,0,0.6)) drop-shadow(0 0px 3px rgba(0,0,0,0.9))",
+              }}
             />
           </Link>
 
@@ -67,18 +90,26 @@ const Header = () => {
               <Link
                 key={link.path}
                 to={link.path}
+                onMouseEnter={() => handlePreload(link.path)}
+                onFocus={() => handlePreload(link.path)}
                 data-testid={`nav-${link.name.toLowerCase().replace(" ", "-")}`}
                 className={`text-base font-light tracking-wide transition-colors duration-200 ${
                   location.pathname === link.path
                     ? "text-[#C5A059]"
                     : "text-[#F5F5F7] hover:text-[#C5A059]"
                 }`}
+                style={{
+                  textShadow:
+                    "0 1px 4px rgba(0,0,0,0.8), 0 0 10px rgba(0,0,0,0.5)",
+                }}
               >
                 {link.name}
               </Link>
             ))}
             <Link
               to="/dreams"
+              onMouseEnter={() => handlePreload("/dreams")}
+              onFocus={() => handlePreload("/dreams")}
               data-testid="nav-dreams"
               className="signature-container relative group overflow-visible py-1"
             >
@@ -96,6 +127,8 @@ const Header = () => {
 
           <Link
             to="/iletisim"
+            onMouseEnter={() => handlePreload("/iletisim")}
+            onFocus={() => handlePreload("/iletisim")}
             data-testid="header-cta-button"
             className="hidden lg:block bg-[#C5A059] hover:bg-[#D4AF37] text-black px-7 py-3 text-sm font-medium transition-all duration-200 hover:scale-105"
           >

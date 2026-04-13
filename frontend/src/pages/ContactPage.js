@@ -18,6 +18,10 @@ L.Icon.Default.mergeOptions({
 });
 
 const COMPANY_COORDS = [37.8399, 32.4602];
+const KONYA_BOUNDS = [
+  [37.2, 31.6],
+  [38.45, 33.6],
+];
 const MAPS_URL = `https://www.google.com/maps?q=Ulu%C4%B1rmak+Mah.+Dr.+Ahmet+%C3%96zcan+Cad.+179A+Meram+Konya`;
 
 const ContactPage = () => {
@@ -135,7 +139,9 @@ const ContactPage = () => {
               İletişim
             </h1>
             <p className="text-[#86868B] text-base md:text-lg">
-              Sizinle iletişime geçmek için sabırsızlanıyoruz
+              Bir telefon kadar yakın, bir tık kadar kolay. Sorularınız, proje
+              talepleriniz veya işbirliği fırsatları için bizimle iletişime
+              geçmekten çekinmeyin.
             </p>
           </motion.div>
         </div>
@@ -347,6 +353,15 @@ const ContactPage = () => {
               center={COMPANY_COORDS}
               zoom={16}
               scrollWheelZoom={false}
+              minZoom={11}
+              maxZoom={18}
+              maxBounds={KONYA_BOUNDS}
+              maxBoundsViscosity={1}
+              zoomControl={false}
+              updateWhenIdle={true}
+              preferCanvas={true}
+              zoomAnimation={false}
+              fadeAnimation={false}
               className="h-[420px] w-full"
             >
               <TileLayer

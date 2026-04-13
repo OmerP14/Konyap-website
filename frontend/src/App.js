@@ -1,16 +1,29 @@
 import "@/App.css";
+import { Suspense, lazy, useEffect } from "react";
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import { AnimatePresence } from "framer-motion";
 import Header from "@/components/Header";
 import ScrollToTop from "@/components/ScrollToTop";
 import PageTransition from "@/components/PageTransition";
 import HomePage from "@/pages/HomePage";
-import AboutPage from "@/pages/AboutPage";
-import ServicesPage from "@/pages/ServicesPage";
-import ProjectsPage from "@/pages/ProjectsPage";
-import ProjectDetailPage from "@/pages/ProjectDetailPage";
-import ContactPage from "@/pages/ContactPage";
-import DreamsPage from "@/pages/DreamsPage";
+import {
+  loadAboutPage,
+  loadServicesPage,
+  loadProjectsPage,
+  loadProjectDetailPage,
+  loadContactPage,
+  loadDreamsPage,
+  warmRouteChunks,
+} from "@/lib/pageLoaders";
+
+const AboutPage = lazy(loadAboutPage);
+const ServicesPage = lazy(loadServicesPage);
+const ProjectsPage = lazy(loadProjectsPage);
+const ProjectDetailPage = lazy(loadProjectDetailPage);
+const ContactPage = lazy(loadContactPage);
+const DreamsPage = lazy(loadDreamsPage);
+
+const PageFallback = () => null;
 
 const AnimatedRoutes = () => {
   const location = useLocation();
@@ -30,7 +43,9 @@ const AnimatedRoutes = () => {
           path="/hakkimizda"
           element={
             <PageTransition>
-              <AboutPage />
+              <Suspense fallback={<PageFallback />}>
+                <AboutPage />
+              </Suspense>
             </PageTransition>
           }
         />
@@ -38,7 +53,9 @@ const AnimatedRoutes = () => {
           path="/hizmetler"
           element={
             <PageTransition>
-              <ServicesPage />
+              <Suspense fallback={<PageFallback />}>
+                <ServicesPage />
+              </Suspense>
             </PageTransition>
           }
         />
@@ -46,7 +63,9 @@ const AnimatedRoutes = () => {
           path="/projeler"
           element={
             <PageTransition>
-              <ProjectsPage />
+              <Suspense fallback={<PageFallback />}>
+                <ProjectsPage />
+              </Suspense>
             </PageTransition>
           }
         />
@@ -54,7 +73,9 @@ const AnimatedRoutes = () => {
           path="/projeler/:projectId"
           element={
             <PageTransition>
-              <ProjectDetailPage />
+              <Suspense fallback={<PageFallback />}>
+                <ProjectDetailPage />
+              </Suspense>
             </PageTransition>
           }
         />
@@ -62,7 +83,9 @@ const AnimatedRoutes = () => {
           path="/iletisim"
           element={
             <PageTransition>
-              <ContactPage />
+              <Suspense fallback={<PageFallback />}>
+                <ContactPage />
+              </Suspense>
             </PageTransition>
           }
         />
@@ -70,7 +93,9 @@ const AnimatedRoutes = () => {
           path="/dreams"
           element={
             <PageTransition>
-              <DreamsPage />
+              <Suspense fallback={<PageFallback />}>
+                <DreamsPage />
+              </Suspense>
             </PageTransition>
           }
         />
@@ -80,6 +105,30 @@ const AnimatedRoutes = () => {
 };
 
 function App() {
+  useEffect(() => {
+    let idleId;
+    let timeoutId;
+
+    const warm = () => {
+      warmRouteChunks();
+    };
+
+    if ("requestIdleCallback" in window) {
+      idleId = window.requestIdleCallback(warm, { timeout: 1800 });
+    } else {
+      timeoutId = window.setTimeout(warm, 1200);
+    }
+
+    return () => {
+      if (idleId && "cancelIdleCallback" in window) {
+        window.cancelIdleCallback(idleId);
+      }
+      if (timeoutId) {
+        window.clearTimeout(timeoutId);
+      }
+    };
+  }, []);
+
   return (
     <div className="App">
       <BrowserRouter>

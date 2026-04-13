@@ -15,6 +15,13 @@ import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import { projectsData } from "../data/projects";
 
+const KONYA_CENTER = [37.8667, 32.4833];
+const INITIAL_MAP_ZOOM = 11.7;
+const KONYA_URBAN_BOUNDS = [
+  [37.68, 32.22],
+  [38.03, 32.78],
+];
+
 // Fix Leaflet default icon issue
 delete L.Icon.Default.prototype._getIconUrl;
 L.Icon.Default.mergeOptions({
@@ -48,7 +55,7 @@ const MapControls = () => {
         <ZoomOut size={18} className="text-[#C5A059]" />
       </button>
       <button
-        onClick={() => map.setView([37.8667, 32.4833], 12)}
+        onClick={() => map.setView(KONYA_CENTER, INITIAL_MAP_ZOOM)}
         className="w-11 h-11 flex items-center justify-center bg-black/60 backdrop-blur-xl border border-[#C5A059]/20 hover:border-[#C5A059]/40 hover:bg-black/80 transition-all shadow-lg hover:shadow-[0_0_20px_rgba(197,160,89,0.3)]"
         data-testid="map-reset"
         title="Sıfırla"
@@ -64,7 +71,7 @@ const KonyaMap = () => {
   const [hoveredMarker, setHoveredMarker] = useState(null);
   const navigate = useNavigate();
 
-  const konyaCenter = [37.8667, 32.4833];
+  const konyaCenter = KONYA_CENTER;
   const completedProjectsCount = projectsData.filter(
     (project) => project.status === "completed",
   ).length;
@@ -328,8 +335,16 @@ const KonyaMap = () => {
               <div className="absolute inset-0 bg-gradient-to-br from-[#C5A059]/5 via-transparent to-[#D4AF37]/5 opacity-50 pointer-events-none" />
               <MapContainer
                 center={konyaCenter}
-                zoom={12}
+                zoom={INITIAL_MAP_ZOOM}
                 scrollWheelZoom={true}
+                minZoom={INITIAL_MAP_ZOOM}
+                maxZoom={17}
+                maxBounds={KONYA_URBAN_BOUNDS}
+                maxBoundsViscosity={1}
+                zoomControl={false}
+                updateWhenIdle={true}
+                zoomSnap={0.1}
+                zoomDelta={0.3}
                 style={{
                   height: "100%",
                   width: "100%",
@@ -338,8 +353,8 @@ const KonyaMap = () => {
                 }}
                 data-testid="leaflet-map-container"
                 preferCanvas={true}
-                zoomAnimation={true}
-                fadeAnimation={true}
+                zoomAnimation={false}
+                fadeAnimation={false}
                 markerZoomAnimation={true}
               >
                 <TileLayer
@@ -436,9 +451,11 @@ const KonyaMap = () => {
                         </span>
                       </div>
 
-                      <p className="text-[#6B6B6B] text-xs leading-relaxed mb-2.5 font-light line-clamp-2">
-                        {selectedProject.description}
-                      </p>
+                      {selectedProject.shortDescription && (
+                        <p className="text-[#6B6B6B] text-xs leading-relaxed mb-2.5 font-light line-clamp-2">
+                          {selectedProject.shortDescription}
+                        </p>
+                      )}
 
                       <div className="flex items-center gap-2 text-xs font-light text-[#555]">
                         <span>{selectedProject.units}</span>

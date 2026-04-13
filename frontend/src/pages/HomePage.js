@@ -1,14 +1,61 @@
+import { Suspense, lazy } from "react";
+import { useEffect } from "react";
 import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
 import TrustIndicators from "@/components/TrustIndicators";
-import KonyaMap from "@/components/KonyaMap";
 import FeaturedProjects from "@/components/FeaturedProjects";
 import QualityMaterials from "@/components/QualityMaterials";
 import Footer from "@/components/Footer";
 import SeoMeta from "@/components/SeoMeta";
+import OptimizedImage from "@/components/OptimizedImage";
+
+const KonyaMap = lazy(() => import("@/components/KonyaMap"));
+
+const MapFallback = () => (
+  <section className="py-32 bg-[#000000]">
+    <div className="max-w-[1400px] mx-auto px-6 md:px-12">
+      <div className="h-[280px] md:h-[380px] border border-[#C5A059]/15 bg-gradient-to-br from-[#0A0A0A] via-[#141414] to-[#0A0A0A] flex items-center justify-center text-[#86868B] text-xs md:text-sm tracking-[0.18em] uppercase">
+        Harita Yukleniyor
+      </div>
+    </div>
+  </section>
+);
 
 const HomePage = () => {
   const navigate = useNavigate();
+
+  useEffect(() => {
+    const materialSources = [
+      "/images/2-anasayfa/malzeme_opt.webp",
+      "/images/2-anasayfa/mimari_kalite_opt.webp",
+      "/images/2-anasayfa/uygulama_kalitesi_opt.webp",
+    ];
+
+    const preload = () => {
+      materialSources.forEach((src) => {
+        const img = new Image();
+        img.decoding = "async";
+        img.src = src;
+      });
+    };
+
+    let idleId;
+    let timeoutId;
+    if ("requestIdleCallback" in window) {
+      idleId = window.requestIdleCallback(preload, { timeout: 2200 });
+    } else {
+      timeoutId = window.setTimeout(preload, 1400);
+    }
+
+    return () => {
+      if (idleId && "cancelIdleCallback" in window) {
+        window.cancelIdleCallback(idleId);
+      }
+      if (timeoutId) {
+        window.clearTimeout(timeoutId);
+      }
+    };
+  }, []);
 
   return (
     <div data-testid="home-page">
@@ -106,7 +153,9 @@ const HomePage = () => {
       <FeaturedProjects />
 
       {/* Konya Map */}
-      <KonyaMap />
+      <Suspense fallback={<MapFallback />}>
+        <KonyaMap />
+      </Suspense>
 
       {/* Material Quality & Construction Standards Section */}
       <section
@@ -146,7 +195,7 @@ const HomePage = () => {
             <div className="home-material-top-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
               {[
                 {
-                  img: "/images/2-anasayfa/malzeme.jpg",
+                  img: "/images/2-anasayfa/malzeme_opt.webp",
                   title: "Malzeme Kalitesi",
                   items: [
                     "Seçkin ve sertifikalı yapı malzemeleri",
@@ -155,7 +204,7 @@ const HomePage = () => {
                   ],
                 },
                 {
-                  img: "/images/2-anasayfa/mimari_kalite.jpg",
+                  img: "/images/2-anasayfa/mimari_kalite_opt.webp",
                   title: "Mimari Kalite",
                   items: [
                     "Dengeli ve işlevsel planlama",
@@ -164,7 +213,7 @@ const HomePage = () => {
                   ],
                 },
                 {
-                  img: "/images/2-anasayfa/uygulama_kalitesi.jpg",
+                  img: "/images/2-anasayfa/uygulama_kalitesi_opt.webp",
                   title: "Uygulama Kalitesi",
                   items: [
                     "Titiz ve kontrollü uygulama süreci",
@@ -182,11 +231,13 @@ const HomePage = () => {
                   className="group"
                 >
                   <div className="relative h-80 overflow-hidden mb-6">
-                    <img
+                    <OptimizedImage
                       src={card.img}
                       alt={card.title}
                       className="w-full h-full object-cover image-hover-zoom"
-                      loading="lazy"
+                      rootMargin="1000px"
+                      loading={i === 0 ? "eager" : "lazy"}
+                      priority={i === 0}
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
                     <div className="absolute bottom-6 left-6 right-6">
@@ -218,7 +269,7 @@ const HomePage = () => {
             <div className="home-material-bottom-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
               {[
                 {
-                  img: "/images/2-anasayfa/mermer2.jpg",
+                  img: "/images/2-anasayfa/mermer2_opt.webp",
                   title: "Mermer & Doğal Taş",
                   items: [
                     "Seçkin doğal taş ve mermer yüzeyler",
@@ -227,7 +278,7 @@ const HomePage = () => {
                   ],
                 },
                 {
-                  img: "/images/2-anasayfa/zemin_sistemleri.jpg",
+                  img: "/images/2-anasayfa/zemin_sistemleri_opt.webp",
                   title: "Zemin Sistemleri",
                   items: [
                     "Isı ve ses konforu sağlayan altyapı",
@@ -236,7 +287,7 @@ const HomePage = () => {
                   ],
                 },
                 {
-                  img: "/images/2-anasayfa/mutfak-banyo.jpg",
+                  img: "/images/2-anasayfa/mutfak-banyo_opt.webp",
                   title: "Mutfak & Banyo",
                   items: [
                     "Modern ve işlevsel tasarım çözümleri",
@@ -245,7 +296,7 @@ const HomePage = () => {
                   ],
                 },
                 {
-                  img: "/images/2-anasayfa/icmekan.jpg",
+                  img: "/images/2-anasayfa/icmekan_opt.webp",
                   title: "İç Mekan Detayları",
                   items: [
                     "Her noktada hissedilen malzeme kalitesi",
@@ -263,10 +314,11 @@ const HomePage = () => {
                   className="group"
                 >
                   <div className="relative h-72 overflow-hidden mb-4">
-                    <img
+                    <OptimizedImage
                       src={card.img}
                       alt={card.title}
                       className="w-full h-full object-cover image-hover-zoom"
+                      rootMargin="1000px"
                       loading="lazy"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />

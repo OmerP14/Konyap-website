@@ -133,9 +133,11 @@ const FeaturedProjects = () => {
                 <h3 className="text-[#F5F5F7] font-light text-3xl md:text-4xl tracking-tight mb-4">
                   {project.title}
                 </h3>
-                <p className="text-[#86868B] text-sm leading-relaxed mb-6 max-w-md">
-                  {project.description}
-                </p>
+                {project.shortDescription && (
+                  <p className="text-[#86868B] text-sm leading-relaxed mb-6 max-w-md">
+                    {project.shortDescription}
+                  </p>
+                )}
                 <div className="flex gap-6 mb-8 text-sm text-[#86868B]">
                   <span>{project.units}</span>
                   <span className="text-[#C5A059]/40">|</span>

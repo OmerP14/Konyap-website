@@ -32,6 +32,11 @@ import Footer from "@/components/Footer";
 import { projectsData } from "@/data/projects";
 import SeoMeta from "@/components/SeoMeta";
 
+const KONYA_BOUNDS = [
+  [37.2, 31.6],
+  [38.45, 33.6],
+];
+
 // Fix Leaflet default icon issue
 delete L.Icon.Default.prototype._getIconUrl;
 L.Icon.Default.mergeOptions({
@@ -875,7 +880,7 @@ const ProjectDetailPage = () => {
             style={{ backgroundImage: `url(${project.coverImage})` }}
           />
         )}
-        <div className="absolute inset-0 bg-gradient-to-t from-[#050505] via-black/80 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#050505] via-black/30 md:via-black/80 to-transparent" />
         <div
           className={`fixed left-4 md:left-8 z-[2100] ${
             isPhoneLandscape ? "top-[46px]" : "top-[62px] md:top-[96px]"
@@ -901,7 +906,7 @@ const ProjectDetailPage = () => {
             </Link>
           </motion.div>
         </div>
-        <div className="relative z-10 max-w-[1400px] mx-auto px-5 md:px-12 pt-8 md:pt-12 pb-8 md:pb-24 w-full h-full flex items-end">
+        <div className="relative z-10 max-w-[1400px] mx-auto px-5 md:px-12 pt-8 md:pt-12 pb-3 md:pb-24 w-full h-full flex items-end">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{
@@ -912,7 +917,7 @@ const ProjectDetailPage = () => {
             className={hideHeroText ? "pointer-events-none" : ""}
           >
             <div className="max-w-3xl">
-              <span className="text-[#C5A059] text-[10px] md:text-xs tracking-[0.3em] uppercase mb-2 md:mb-4 inline-block">
+              <span className="hidden md:inline-block text-[#C5A059] text-xs tracking-[0.3em] uppercase mb-4">
                 Proje Detayı
               </span>
               <h1 className="text-2xl md:text-5xl lg:text-6xl font-light tracking-tight mt-2 md:mt-4 mb-2 md:mb-4">
@@ -945,6 +950,20 @@ const ProjectDetailPage = () => {
           </motion.div>
         </div>
       </section>
+
+      {/* ── Mobil açıklama — sadece md altında görünür ──────── */}
+      {project.description && (
+        <section className="md:hidden px-5 pt-8 pb-2 bg-[#050505]">
+          <div className="border-l-2 border-[#C5A059]/50 pl-4">
+            <p className="text-[#C5A059] text-[10px] tracking-[0.25em] uppercase mb-2 font-light">
+              Proje Hakkında
+            </p>
+            <p className="text-[#B0B0B0] text-sm leading-relaxed font-light">
+              {project.description}
+            </p>
+          </div>
+        </section>
+      )}
 
       {/* ── Features strip ─────────────────────────────────── */}
       <FeaturesCarousel features={project.features} />
@@ -1119,6 +1138,15 @@ const ProjectDetailPage = () => {
                   center={center}
                   zoom={15}
                   scrollWheelZoom={false}
+                  minZoom={11}
+                  maxZoom={18}
+                  maxBounds={KONYA_BOUNDS}
+                  maxBoundsViscosity={1}
+                  zoomControl={false}
+                  updateWhenIdle={true}
+                  preferCanvas={true}
+                  zoomAnimation={false}
+                  fadeAnimation={false}
                   className="h-[320px] md:h-[420px] w-full relative"
                 >
                   <TileLayer

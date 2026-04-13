@@ -24,6 +24,8 @@ const KONYA_BOUNDS = [
 ];
 const MAPS_URL = `https://www.google.com/maps?q=Ulu%C4%B1rmak+Mah.+Dr.+Ahmet+%C3%96zcan+Cad.+179A+Meram+Konya`;
 
+const BACKEND_URL = process.env.REACT_APP_BACKEND_URL || "";
+
 const ContactPage = () => {
   const [formData, setFormData] = useState({
     name: "",
@@ -32,14 +34,32 @@ const ContactPage = () => {
     message: "",
   });
   const [submitted, setSubmitted] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    setSubmitted(true);
-    setTimeout(() => {
-      setSubmitted(false);
-      setFormData({ name: "", email: "", phone: "", message: "" });
-    }, 3000);
+    setLoading(true);
+    setError("");
+    try {
+      const res = await fetch(`${BACKEND_URL}/api/contact`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formData),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setError(data.detail || "Bir hata oluştu. Lütfen tekrar deneyin.");
+      } else {
+        setSubmitted(true);
+        setFormData({ name: "", email: "", phone: "", message: "" });
+        setTimeout(() => setSubmitted(false), 5000);
+      }
+    } catch {
+      setError("Bağlantı hatası. Lütfen tekrar deneyin.");
+    } finally {
+      setLoading(false);
+    }
   };
 
   const handleChange = (e) => {
@@ -293,11 +313,22 @@ const ContactPage = () => {
 
                   <button
                     type="submit"
+                    disabled={loading}
                     data-testid="contact-submit-button"
-                    className="w-full bg-[#C5A059] hover:bg-[#D4AF37] text-black py-3 text-sm font-medium transition-all duration-200 hover:scale-105"
+                    className="w-full bg-[#C5A059] hover:bg-[#D4AF37] disabled:opacity-60 disabled:cursor-not-allowed text-black py-3 text-sm font-medium transition-all duration-200 hover:scale-105"
                   >
-                    Mesaj Gönder
+                    {loading ? "Gönderiliyor..." : "Mesaj Gönder"}
                   </button>
+
+                  {error && (
+                    <motion.div
+                      initial={{ opacity: 0, y: 10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      className="text-red-400 text-sm text-center"
+                    >
+                      {error}
+                    </motion.div>
+                  )}
 
                   {submitted && (
                     <motion.div
@@ -306,7 +337,7 @@ const ContactPage = () => {
                       className="text-[#C5A059] text-sm text-center"
                       data-testid="contact-success-message"
                     >
-                      Mesajınız başarıyla gönderildi. En kısa sürede size dönüş
+                      Mesajınız başarıyla alındı. En kısa sürede size dönüş
                       yapacağız.
                     </motion.div>
                   )}

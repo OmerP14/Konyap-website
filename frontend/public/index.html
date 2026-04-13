@@ -104,18 +104,70 @@
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "Organization",
+        "@type": ["Organization", "LocalBusiness", "RealEstateAgent"],
         "name": "Konyap Muhendislik",
         "url": "https://konyapmuhendislik.com/",
         "logo": "https://konyapmuhendislik.com/images/1-logo/dikey/Renkli%202.png",
+        "image": "https://konyapmuhendislik.com/images/2-anasayfa/anasayfa.jpg",
+        "description": "Konya'da modern konut ve ticari proje gelistirme, muhendislik ve uygulama hizmetleri.",
         "email": "konyapmuhendislik@gmail.com",
         "telephone": "+905320658519",
+        "priceRange": "₺₺₺",
+        "areaServed": {
+          "@type": "City",
+          "name": "Konya"
+        },
         "address": {
           "@type": "PostalAddress",
           "streetAddress": "Uluirmak Mah. Dr. Ahmet Ozcan Cad. 179A",
           "addressLocality": "Meram",
           "addressRegion": "Konya",
+          "postalCode": "42080",
           "addressCountry": "TR"
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 37.8399,
+          "longitude": 32.4602
+        },
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Friday"
+            ],
+            "opens": "09:00",
+            "closes": "18:00"
+          }
+        ],
+        "sameAs": [],
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "Konut ve Ticari Projeler",
+          "itemListElement": [
+            {
+              "@type": "Offer",
+              "itemOffered": { "@type": "Service", "name": "Villa Projeleri" }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Apartman Projeleri"
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Muhendislik Hizmetleri"
+              }
+            }
+          ]
         }
       }
     </script>

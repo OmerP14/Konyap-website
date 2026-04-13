@@ -4,9 +4,9 @@ import { MapPin, Phone, Mail, Instagram } from "lucide-react";
 const Footer = () => {
   return (
     <footer className="bg-[#111111] py-16 md:py-32" data-testid="footer">
-      <div className="max-w-[1400px] mx-auto px-6 md:px-12">
-        <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-8 md:gap-12 mb-16">
-          <div className="col-span-2 md:col-span-1">
+      <div className="footer-shell max-w-[1400px] mx-auto px-6 md:px-12">
+        <div className="footer-grid grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-8 md:gap-12 mb-16">
+          <div className="footer-brand col-span-2 md:col-span-1">
             <div className="mb-4">
               <img
                 src="/images/1-logo/dikey/Beyaz.png"
@@ -19,7 +19,7 @@ const Footer = () => {
             </p>
           </div>
 
-          <div>
+          <div className="footer-links-group">
             <h3 className="text-[#F5F5F7] font-medium text-base md:text-lg mb-4 md:mb-6">
               Hızlı Bağlantılar
             </h3>
@@ -81,7 +81,7 @@ const Footer = () => {
             </ul>
           </div>
 
-          <div>
+          <div className="footer-services-group">
             <h3 className="text-[#F5F5F7] font-medium text-base md:text-lg mb-4 md:mb-6">
               Hizmetlerimiz
             </h3>
@@ -94,7 +94,7 @@ const Footer = () => {
             </ul>
           </div>
 
-          <div className="col-span-2 md:col-span-1">
+          <div className="footer-contact col-span-2 md:col-span-1">
             <h3 className="text-[#F5F5F7] font-medium text-base md:text-lg mb-4 md:mb-6">
               İletişim
             </h3>
@@ -148,8 +148,8 @@ const Footer = () => {
           </div>
         </div>
 
-        <div className="border-t border-white/10 pt-8">
-          <div className="flex flex-col md:flex-row justify-between items-center gap-4">
+        <div className="footer-bottom border-t border-white/10 pt-8">
+          <div className="footer-bottom-row flex flex-col md:flex-row justify-between items-center gap-4">
             <p className="text-[#555555] text-sm">
               © {new Date().getFullYear()} Konyap Mühendislik. Tüm hakları
               saklıdır.

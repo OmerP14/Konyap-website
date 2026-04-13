@@ -106,14 +106,18 @@ const FeaturedProjects = () => {
                     style={{
                       backgroundColor:
                         project.status === "completed"
-                          ? "rgba(197,160,89,0.25)"
-                          : "rgba(255,255,255,0.08)",
+                          ? "rgba(197,160,89,0.92)"
+                          : "rgba(20,20,20,0.92)",
                       color:
-                        project.status === "completed" ? "#C5A059" : "#E8E8E8",
+                        project.status === "completed" ? "#111111" : "#F5F5F7",
                       border:
                         project.status === "completed"
-                          ? "1px solid rgba(197,160,89,0.5)"
-                          : "1px solid rgba(255,255,255,0.15)",
+                          ? "1px solid rgba(197,160,89,1)"
+                          : "1px solid rgba(255,255,255,0.35)",
+                      textShadow:
+                        project.status === "completed"
+                          ? "none"
+                          : "0 1px 1px rgba(0,0,0,0.45)",
                     }}
                   >
                     {project.statusLabel}

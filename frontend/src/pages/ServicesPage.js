@@ -153,7 +153,7 @@ const ServicesPage = () => {
               whileInView={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.8 }}
               viewport={{ once: true }}
-              className={`relative aspect-video lg:h-[700px] lg:aspect-auto overflow-hidden ${service.reverse ? "lg:order-2" : "lg:order-1"}`}
+              className={`service-visual relative aspect-video lg:h-[700px] lg:aspect-auto overflow-hidden ${service.reverse ? "lg:order-2" : "lg:order-1"}`}
             >
               <img
                 src={service.image}
@@ -172,7 +172,7 @@ const ServicesPage = () => {
               whileInView={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.8, delay: 0.1 }}
               viewport={{ once: true }}
-              className={`flex flex-col justify-center px-6 md:px-16 lg:px-20 py-16 lg:py-0 ${service.reverse ? "lg:order-1" : "lg:order-2"}`}
+              className={`service-content flex flex-col justify-center px-6 md:px-16 lg:px-20 py-16 lg:py-0 ${service.reverse ? "lg:order-1" : "lg:order-2"}`}
             >
               <p className="text-[#C5A059] text-xs tracking-[0.3em] uppercase mb-6 font-light">
                 {service.tag}

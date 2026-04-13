@@ -143,7 +143,7 @@ const HomePage = () => {
 
           {/* Yapısal Kalite */}
           <div className="mb-32">
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div className="home-material-top-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
               {[
                 {
                   img: "/images/2-anasayfa/malzeme.jpg",
@@ -215,7 +215,7 @@ const HomePage = () => {
 
           {/* İç Mekan Kalitesi */}
           <div className="mb-32">
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div className="home-material-bottom-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
               {[
                 {
                   img: "/images/2-anasayfa/mermer2.jpg",
@@ -245,7 +245,7 @@ const HomePage = () => {
                   ],
                 },
                 {
-                  img: "/images/2-anasayfa/içmekan.jpg",
+                  img: "/images/2-anasayfa/icmekan.jpg",
                   title: "İç Mekan Detayları",
                   items: [
                     "Her noktada hissedilen malzeme kalitesi",

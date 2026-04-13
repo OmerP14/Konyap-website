@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { MapPin, ArrowRight } from "lucide-react";
 import { useNavigate } from "react-router-dom";
@@ -6,25 +6,81 @@ import Footer from "@/components/Footer";
 import { projectsData } from "@/data/projects";
 import SeoMeta from "@/components/SeoMeta";
 
-const filters = [
-  { label: "Tümü", value: null },
-  { label: "Tamamlandı", value: "completed" },
-  { label: "Devam Ediyor", value: "ongoing" },
-  { label: "Planlama", value: "planning" },
-];
+const STATUS_LABELS = {
+  completed: "Tamamlandı",
+  ongoing: "Devam Ediyor",
+  planning: "Planlama",
+};
+
+const STATUS_ORDER = ["completed", "ongoing", "planning"];
+
+const normalizeStatus = (value) =>
+  String(value || "")
+    .trim()
+    .toLowerCase();
 
 const ProjectsPage = () => {
   const navigate = useNavigate();
-  const [activeFilter, setActiveFilter] = useState(filters[0]);
+  const [activeFilterValue, setActiveFilterValue] = useState(null);
 
-  const filteredProjects = activeFilter.value
-    ? projectsData.filter((project) => project.status === activeFilter.value)
+  const filters = useMemo(() => {
+    const statuses = Array.from(
+      new Set(projectsData.map((project) => normalizeStatus(project.status))),
+    ).filter(Boolean);
+
+    const orderedStatuses = statuses.sort((a, b) => {
+      const ai = STATUS_ORDER.indexOf(a);
+      const bi = STATUS_ORDER.indexOf(b);
+      if (ai === -1 && bi === -1) return a.localeCompare(b, "tr");
+      if (ai === -1) return 1;
+      if (bi === -1) return -1;
+      return ai - bi;
+    });
+
+    return [
+      { label: "Tümü", value: null, count: projectsData.length },
+      ...orderedStatuses.map((status) => ({
+        value: status,
+        label:
+          STATUS_LABELS[status] ||
+          status.charAt(0).toUpperCase() + status.slice(1),
+        count: projectsData.filter(
+          (project) => normalizeStatus(project.status) === status,
+        ).length,
+      })),
+    ];
+  }, []);
+
+  const activeFilter =
+    filters.find((filter) => filter.value === activeFilterValue) || filters[0];
+
+  const filteredProjects = activeFilterValue
+    ? projectsData.filter(
+        (project) =>
+          normalizeStatus(project.status) ===
+          normalizeStatus(activeFilterValue),
+      )
     : projectsData;
 
-  const featuredProject = filteredProjects[0] || projectsData[0];
-  const gridProjects = filteredProjects.filter(
-    (project) => project.id !== featuredProject.id,
-  );
+  const hasFilteredResults = filteredProjects.length > 0;
+
+  const featuredProject = hasFilteredResults
+    ? filteredProjects[0]
+    : activeFilter.value
+      ? null
+      : projectsData[0];
+
+  const gridProjects = hasFilteredResults ? filteredProjects.slice(1) : [];
+
+  const handleFilterChange = (value) => {
+    const currentScrollY = window.scrollY;
+    setActiveFilterValue(value);
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        window.scrollTo({ top: currentScrollY, left: 0, behavior: "auto" });
+      });
+    });
+  };
 
   return (
     <div data-testid="projects-page">
@@ -32,59 +88,78 @@ const ProjectsPage = () => {
         title="Projeler | Konyap Muhendislik"
         description="Konyap Muhendislik tarafindan gelistirilen konut ve ticari projeleri, durumlari ve detaylariyla inceleyin."
         path="/projeler"
-        image={featuredProject?.coverImage || "/images/2-anasayfa/anasayfa.jpg"}
+        image={
+          featuredProject?.coverImage ||
+          projectsData[0]?.coverImage ||
+          "/images/2-anasayfa/anasayfa.jpg"
+        }
       />
       {/* Hero - Featured Project */}
-      <section
-        className="relative h-[56vw] min-h-[340px] md:h-[85vh] flex items-end overflow-hidden cursor-pointer"
-        data-testid="projects-hero"
-        onClick={() => navigate(`/projeler/${featuredProject.id}`)}
-      >
-        <div
-          className="absolute inset-0 bg-cover bg-[center_20%]"
-          style={{ backgroundImage: `url(${featuredProject.coverImage})` }}
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#050505] via-black/60 to-black/10" />
+      {featuredProject && (
+        <section
+          className="projects-hero-shell relative h-[56vw] min-h-[340px] md:h-[85vh] flex items-end overflow-hidden cursor-pointer"
+          data-testid="projects-hero"
+          onClick={() => navigate(`/projeler/${featuredProject.id}`)}
+        >
+          <div
+            className="projects-hero-image absolute inset-0 bg-cover bg-[center_20%]"
+            style={{ backgroundImage: `url(${featuredProject.coverImage})` }}
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#050505] via-black/60 to-black/10" />
 
-        <div className="relative z-10 max-w-[1400px] mx-auto px-5 md:px-12 pb-8 md:pb-20 w-full">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-          >
-            <p className="text-[#C5A059] text-[10px] md:text-xs tracking-[0.3em] uppercase mb-2 md:mb-4 font-light">
-              ÖNE ÇIKAN PROJE
-            </p>
-            <h1 className="font-light text-2xl md:text-6xl lg:text-7xl tracking-tighter text-[#F5F5F7] mb-2 md:mb-4 leading-tight">
-              {featuredProject.title}
-            </h1>
-            <div className="flex flex-wrap items-center gap-2 md:gap-6 text-[#86868B] text-xs md:text-sm font-light mb-2 md:mb-6">
-              <span className="flex items-center gap-1.5">
-                <MapPin size={12} className="text-[#C5A059]" />
-                {featuredProject.location}
-              </span>
-              <span>{featuredProject.year}</span>
-              <span className="hidden sm:inline">{featuredProject.units}</span>
-              <span className="hidden sm:inline">{featuredProject.area}</span>
-              <span className="bg-[#C5A059]/90 text-black px-2 py-0.5 md:px-3 md:py-1 text-[10px] md:text-xs font-medium">
-                {featuredProject.statusLabel}
-              </span>
-            </div>
-            <p className="hidden md:block text-[#86868B] text-base md:text-lg font-light leading-relaxed max-w-3xl">
-              {featuredProject.description}
-            </p>
-            <button
-              className="mt-6 inline-flex items-center gap-2 bg-[#C5A059] hover:bg-[#D4AF37] text-black px-6 py-3 text-xs font-semibold tracking-widest uppercase transition-colors duration-200"
-              onClick={(e) => {
-                e.stopPropagation();
-                navigate(`/projeler/${featuredProject.id}`);
-              }}
+          <div className="projects-hero-content-wrap relative z-10 max-w-[1400px] mx-auto px-5 md:px-12 pb-8 md:pb-20 w-full">
+            <motion.div
+              className="projects-hero-copy"
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8 }}
             >
-              Projeyi İncele <ArrowRight size={14} />
-            </button>
-          </motion.div>
-        </div>
-      </section>
+              <p className="text-[#C5A059] text-[10px] md:text-xs tracking-[0.3em] uppercase mb-2 md:mb-4 font-light">
+                ÖNE ÇIKAN PROJE
+              </p>
+              <h1 className="projects-hero-title font-light text-2xl md:text-6xl lg:text-7xl tracking-tighter text-[#F5F5F7] mb-2 md:mb-4 leading-tight">
+                {featuredProject.title}
+              </h1>
+              <div className="projects-hero-meta flex flex-wrap items-center gap-2 md:gap-6 text-[#86868B] text-xs md:text-sm font-light mb-2 md:mb-6">
+                <span className="flex items-center gap-1.5">
+                  <MapPin size={12} className="text-[#C5A059]" />
+                  {featuredProject.location}
+                </span>
+                <span>{featuredProject.year}</span>
+                {featuredProject.type && (
+                  <span className="hidden sm:inline">
+                    {featuredProject.type}
+                  </span>
+                )}
+                <span className="hidden sm:inline">
+                  {featuredProject.units}
+                </span>
+                <span className="hidden sm:inline">{featuredProject.area}</span>
+                {String(featuredProject.shopCount || "").trim() !== "" && (
+                  <span className="hidden sm:inline">
+                    Mağaza / Dükkan: {featuredProject.shopCount}
+                  </span>
+                )}
+                <span className="bg-[#C5A059]/90 text-black px-2 py-0.5 md:px-3 md:py-1 text-[10px] md:text-xs font-medium">
+                  {featuredProject.statusLabel}
+                </span>
+              </div>
+              <p className="hidden md:block text-[#86868B] text-base md:text-lg font-light leading-relaxed max-w-3xl">
+                {featuredProject.description}
+              </p>
+              <button
+                className="projects-hero-cta mt-6 inline-flex items-center gap-2 bg-[#C5A059] hover:bg-[#D4AF37] text-black px-6 py-3 text-xs font-semibold tracking-widest uppercase transition-colors duration-200"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  navigate(`/projeler/${featuredProject.id}`);
+                }}
+              >
+                Projeyi İncele <ArrowRight size={14} />
+              </button>
+            </motion.div>
+          </div>
+        </section>
+      )}
 
       {/* Filter & Grid */}
       <section
@@ -121,8 +196,9 @@ const ProjectsPage = () => {
               >
                 {filters.map((filter) => (
                   <button
-                    key={filter.label}
-                    onClick={() => setActiveFilter(filter)}
+                    key={String(filter.value ?? "all")}
+                    type="button"
+                    onClick={() => handleFilterChange(filter.value)}
                     data-testid={`filter-${filter.label.toLowerCase().replace(" ", "-")}`}
                     className={`px-3 py-1.5 text-xs md:text-sm font-light transition-all duration-300 whitespace-nowrap ${
                       activeFilter.label === filter.label
@@ -130,7 +206,7 @@ const ProjectsPage = () => {
                         : "bg-white/5 text-[#86868B] hover:text-[#F5F5F7] border border-white/10"
                     }`}
                   >
-                    {filter.label}
+                    {filter.label} ({filter.count})
                   </button>
                 ))}
               </div>
@@ -140,23 +216,28 @@ const ProjectsPage = () => {
           {/* Projects Grid - Staggered */}
           <AnimatePresence mode="wait">
             <motion.div
-              key={activeFilter.label}
+              key={String(activeFilterValue ?? "all")}
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -20 }}
               transition={{ duration: 0.4 }}
               className="grid grid-cols-1 md:grid-cols-2 gap-8"
             >
-              {gridProjects.length === 0 ? (
+              {!hasFilteredResults ? (
                 <div className="col-span-1 md:col-span-2 p-20 text-center text-[#F5F5F7] bg-[#0C0C0C] rounded-3xl">
                   Bu filtreye ait proje bulunamadı.
                 </div>
+              ) : gridProjects.length === 0 ? (
+                <div className="col-span-1 md:col-span-2 p-10 text-center text-[#86868B] bg-[#0C0C0C] rounded-3xl">
+                  Bu filtrede yalnızca öne çıkan proje bulunuyor.
+                </div>
               ) : (
                 gridProjects.map((project, index) => {
+                  const status = normalizeStatus(project.status);
                   const badgeClass =
-                    project.status === "completed"
+                    status === "completed"
                       ? "bg-[#C5A059]/90 text-black"
-                      : project.status === "ongoing"
+                      : status === "ongoing"
                         ? "bg-[#F5F5F7]/90 text-black"
                         : "bg-[#333]/90 text-[#F5F5F7]";
 
@@ -198,10 +279,24 @@ const ProjectsPage = () => {
                           </h3>
                           <div className="flex flex-wrap gap-4 text-[#86868B] text-xs font-light mb-4">
                             <span>{project.year}</span>
+                            {project.type && (
+                              <>
+                                <span className="text-[#C5A059]/50">|</span>
+                                <span>{project.type}</span>
+                              </>
+                            )}
                             <span className="text-[#C5A059]/50">|</span>
                             <span>{project.units}</span>
                             <span className="text-[#C5A059]/50">|</span>
                             <span>{project.area}</span>
+                            {String(project.shopCount || "").trim() !== "" && (
+                              <>
+                                <span className="text-[#C5A059]/50">|</span>
+                                <span>
+                                  Mağaza / Dükkan: {project.shopCount}
+                                </span>
+                              </>
+                            )}
                           </div>
                           <p className="text-[#86868B] text-sm leading-relaxed font-light max-w-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500">
                             {project.description}

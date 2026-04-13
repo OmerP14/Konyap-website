@@ -87,27 +87,23 @@ const DreamsPage = () => {
   const qualityShowcase = [
     {
       title: "Mermer & Doğal Taş",
-      desc: "Birinci sınıf İtalyan ve yerli mermer seçenekleri",
-      image:
-        "https://images.unsplash.com/photo-1615971677499-5467cbab01c0?q=85&w=800",
+      desc: "Birinci sınıf İtalyan ve yerli mermer",
+      image: "/images/7-dreams/mermer.jpg",
     },
     {
-      title: "Premium Mutfak",
-      desc: "Özel tasarım mutfak tezgahları ve dolaplar",
-      image:
-        "https://images.unsplash.com/photo-1556911220-bff31c812dba?q=85&w=800",
+      title: "Premium Dekorasyon",
+      desc: "Özel tasarım mobilya ve lüks iç mekan detayları",
+      image: "/images/7-dreams/dekorasyon.jpg",
     },
     {
-      title: "Zemin Kaplamaları",
+      title: "Zemin Sistemleri",
       desc: "Laminat parke, seramik ve doğal ahşap seçenekleri",
-      image:
-        "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=85&w=800",
+      image: "/images/7-dreams/zemin.jpg",
     },
     {
-      title: "Aydınlatma & Detay",
-      desc: "Zarif aydınlatma sistemleri ve mimari detaylar",
-      image:
-        "https://images.unsplash.com/photo-1631889993959-41b4e9c6e3c5?q=85&w=800",
+      title: "Aydınlatma & Peyzaj",
+      desc: "Zarif aydınlatma sistemleri ve peyzaj detayları",
+      image: "/images/7-dreams/peyzaj.jpg",
     },
   ];
 
@@ -277,7 +273,7 @@ const DreamsPage = () => {
               </p>
             </div>
             <h2 className="font-light text-4xl md:text-5xl tracking-tight text-[#F5F5F7] mb-6">
-              Seçim Sizin, Kalite Bizden
+              Seçim Sizin, Kalite Bizim İmzamız
             </h2>
             <p className="text-[#86868B] text-base md:text-lg font-light leading-relaxed max-w-2xl mx-auto">
               Hayalinizdeki mekanda kullanılacak her malzemeyi birlikte

@@ -6,6 +6,7 @@ Buradaki adimlari takip ederek:
 - yeni proje ekleyebilirsin
 - kapak gorselini ayarlayabilirsin
 - galeri gorsellerini ekleyebilirsin
+- kat planlarini ekleyebilirsin (otomatik surumlu)
 - projenin haritadaki konumunu ayarlayabilirsin
 - proje ozellik ikonlarini dogru gosterebilirsin
 - projenin vitrin, uzun kart veya normal kart olarak nerede gorunecegini kontrol edebilirsin
@@ -83,40 +84,57 @@ Kisacasi bir projenin ilk gorunen ana resmi coverImage alanidir.
 
 
 =====================================================================
-4. GALERI GORSELLERI NASIL CALISIR?
+4. GALERI MEDYA (GORSEL + VIDEO) NASIL CALISIR?
 =====================================================================
 
-Proje detay sayfasindaki gorsel slider su alanla calisir:
+Proje detay sayfasindaki medya slider su alanla calisir:
 
 gallery
 
-Ornek:
+Gallery icine artik hem resim hem video ekleyebilirsin.
+
+1) Sadece resim kullanim:
 
 gallery: [
   "/images/5-projeler/ornek-proje/kapak.jpg",
   "/images/5-projeler/ornek-proje/foto1.jpg",
   "/images/5-projeler/ornek-proje/foto2.jpg",
-  "/images/5-projeler/ornek-proje/foto3.jpg",
+]
+
+2) Resim + video birlikte kullanim:
+
+gallery: [
+  { type: "video", src: "/images/5-projeler/ornek-proje/tanitim.mp4", poster: "/images/5-projeler/ornek-proje/video-poster.jpg" },
+  "/images/5-projeler/ornek-proje/foto1.jpg",
+  "/images/5-projeler/ornek-proje/foto2.jpg",
 ]
 
 Onemli bilgi:
-- detay sayfasinda ilk acilan gorsel gallery listesindeki ilk elemandir
-- bu yuzden en temiz kullanim su sekildedir:
-  gallery[0] = kapak gorseli
+- Video varsa galeri icinde otomatik ilk sirada gosterilir.
+- Video oynarken otomatik kaydirma durur.
+- Video bitince bir sonraki medyaya otomatik gecer.
+- Video yoksa galeride 15 saniyede bir otomatik gecis devam eder.
 
-Yani en dogru kullanim:
+Desteklenen video uzantilari:
+- mp4
+- webm
+- ogg
+- mov
+- m4v
 
+Tavsiye edilen format:
+- mp4 (H.264)
+- 1080p veya 720p
+- 8-20 Mbps arasi bitrate
+
+Kapakta video gostermek istersen:
+
+coverVideo: "/images/5-projeler/ornek-proje/kapak-video.mp4",
 coverImage: "/images/5-projeler/ornek-proje/kapak.jpg",
-gallery: [
-  "/images/5-projeler/ornek-proje/kapak.jpg",
-  "/images/5-projeler/ornek-proje/foto1.jpg",
-  "/images/5-projeler/ornek-proje/foto2.jpg",
-]
 
-Boylece:
-- kapak her yerde ayni gorunur
-- detay sayfasina gecince ilk gorsel de yine kapak olur
-- sonra diger gorseller slider'da devam eder
+Not:
+- coverVideo varsa proje detayinin ust hero alaninda video oynar.
+- coverImage hero video acilmazsa/yuklenmezse yedek gorsel olarak da kullanilir.
 
 
 =====================================================================
@@ -171,8 +189,9 @@ Asagidaki sablonu projects.js icine ekleyip icini doldurabilirsin:
   coordinates: [37.8500, 32.4700],
   description: "Projenin kisa aciklamasi.",
   coverImage: "/images/5-projeler/proje-adi/kapak.jpg",
+  coverVideo: "/images/5-projeler/proje-adi/kapak-video.mp4", // opsiyonel
   gallery: [
-    "/images/5-projeler/proje-adi/kapak.jpg",
+    { type: "video", src: "/images/5-projeler/proje-adi/tanitim.mp4", poster: "/images/5-projeler/proje-adi/video-poster.jpg" },
     "/images/5-projeler/proje-adi/foto1.jpg",
     "/images/5-projeler/proje-adi/foto2.jpg",
     "/images/5-projeler/proje-adi/foto3.jpg",
@@ -655,3 +674,134 @@ Cozum:
 Kod degisikligi:
 - frontend/src/components/Header.js
 - z-50 yerine z-[2000] kullanildi.
+
+
+=====================================================================
+23. KAT PLANLARI NASIL EKLENIR? (YENİ ÖZELLİK)
+=====================================================================
+
+Proje detay sayfasinda galeri bolumunun hemen altinda kat planlari alani vardir.
+Bu alan sadece o projeye kat plani resmi eklenmisse gozukur.
+Eklenmemisse bos gecilir, sayfa normal gozukur.
+
+--- RESIMLER NEREYE KONUR? ---
+
+Kat plani resimlerini su klasore koy:
+
+  frontend/public/images/5-projeler/proje-adi/kat-planlari/
+
+Ornek klasor yapisi:
+
+  frontend/public/images/5-projeler/meram-vadi/kat-planlari/
+    kat-1.jpg
+    kat-2.jpg
+    kat-3.jpg
+    kat-4.jpg
+    ...
+
+Resimler JPG, PNG veya WEBP olabilir.
+Her resim bir kati temsil eder.
+45 adet resme kadar ekleyebilirsin.
+
+
+--- projects.js ICINE NASIL YAZILIR? ---
+
+Her kat plani bir obje olarak yazilir.
+"image" resmin yolunu, "label" ise sag tarafta gorunecek aciklamayi belirtir.
+
+  floorPlans: [
+    {
+      image: "/images/5-projeler/proje-adi/kat-planlari/kat-1.jpg",
+      label: "Zemin Kat\n• Salon 45m²\n• Mutfak 18m²\n• WC 4m²",
+    },
+    {
+      image: "/images/5-projeler/proje-adi/kat-planlari/kat-2.jpg",
+      label: "1. Kat\n• Ana Yatak Odasi 28m²\n• Cocuk Odasi 20m²\n• Banyo 8m²",
+    },
+    {
+      image: "/images/5-projeler/proje-adi/kat-planlari/kat-3.jpg",
+      label: "2. Kat\n• Calisma Odasi 22m²\n• Teras 30m²",
+    },
+  ],
+
+Onemli:
+- \n yeni satir demektir. Odalar arasi bosluk icin kullan.
+- label yazmazsan sag tarafta "Aciklama eklenmedi" yazar.
+- label alani istege baglidir.
+
+Bu alani nearby satirinin altina ekleyebilirsin. Ornek tam gorunum:
+
+  {
+    id: 9,
+    title: "Proje Adi",
+    ...
+    nearby: [
+      "Alisveris Merkezi - 2 km",
+      "Toplu tasima - 400 m",
+    ],
+    floorPlans: [
+      {
+        image: "/images/5-projeler/proje-adi/kat-planlari/kat-1.jpg",
+        label: "Zemin Kat\n• Salon 45m²\n• Mutfak 18m²",
+      },
+      {
+        image: "/images/5-projeler/proje-adi/kat-planlari/kat-2.jpg",
+        label: "1. Kat\n• Yatak Odasi 28m²\n• Banyo 8m²",
+      },
+    ],
+  },
+
+
+--- NASIL GORUNUR? ---
+
+- Her kart: sol tarafta kucuk kare resim, sag tarafta yazdigin aciklama.
+- Mobilde tek kart gosterilir.
+- Masaustunde ayni anda 2 kart yan yana gosterilir.
+- Her 10 saniyede bir bir sonraki kata otomatik gecer.
+- Sag ustte "X / Toplam" sayaci ve ok tuslari vardir.
+- Alttaki cizgi gostergelerine tiklayarak dogrudan belirli kata gidilebilir.
+
+
+--- ORNEK ADIM ADIM ---
+
+Adim 1:
+Su klasoru olustur:
+
+  frontend/public/images/5-projeler/meram-vadi/kat-planlari/
+
+Adim 2:
+Kat plani resimlerini o klasore koy:
+
+  kat-1.jpg
+  kat-2.jpg
+  kat-3.jpg
+  ...
+
+Adim 3:
+frontend/src/data/projects.js dosyasini ac.
+
+Adim 4:
+Ilgili projeye floorPlans alanini ekle:
+
+  floorPlans: [
+    {
+      image: "/images/5-projeler/meram-vadi/kat-planlari/kat-1.jpg",
+      label: "Zemin Kat\n• Salon 45m²\n• Mutfak 18m²\n• WC 4m²",
+    },
+    {
+      image: "/images/5-projeler/meram-vadi/kat-planlari/kat-2.jpg",
+      label: "1. Kat\n• Yatak Odasi 28m²\n• Cocuk Odasi 20m²",
+    },
+  ],
+
+Adim 5:
+Kaydet. Kat Planları bölümü sayfada otomatik gorunur.
+
+
+--- ONEMLI NOTLAR ---
+
+- floorPlans alani OLMAYAN projeler icin bolum GOZUKMEZ. Bu normaldir.
+- Resim sayisinda bir sinir yoktur, 45 taneye kadar rahatca ekleyebilirsin.
+- Resimler icin tavsiye edilen format: JPG, kare veya dikey format (800x800 veya 800x1100).
+- Otomatik gecis suresi 10 saniyedir.
+

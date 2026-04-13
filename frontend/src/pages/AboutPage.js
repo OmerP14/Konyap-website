@@ -216,7 +216,7 @@ const AboutPage = () => {
               whileInView={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.8 }}
               viewport={{ once: true }}
-              className="relative h-[600px] overflow-hidden"
+              className="about-material-visual relative h-[600px] overflow-hidden"
             >
               <img
                 src="/images/3-hakkimizda/malzeme.jpg"

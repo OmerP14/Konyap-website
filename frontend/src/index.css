@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700&family=Inter:wght@300;400;500&family=Great+Vibes&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700&family=Inter:wght@300;400;500&family=Great+Vibes&display=swap");
 
 @tailwind base;
 @tailwind components;
@@ -14,6 +14,28 @@
   html {
     scroll-behavior: smooth;
     overflow-x: hidden;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(197, 160, 89, 0.6) rgba(255, 255, 255, 0.04);
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  /* Global sayfa scrollbar'ı — altın renk, siteyle uyumlu */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.03);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(197, 160, 89, 0.55);
+    border-radius: 999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(197, 160, 89, 0.85);
   }
 
   /* Hide scrollbar for filter tabs */
@@ -25,30 +47,313 @@
     scrollbar-width: none;
   }
 
+  /* Project gallery media strip: show tasteful scrollbar only on hover */
+  .gallery-media-strip {
+    scrollbar-width: thin;
+    scrollbar-color: transparent transparent;
+  }
+
+  .gallery-media-strip::-webkit-scrollbar {
+    height: 8px;
+  }
+
+  .gallery-media-strip::-webkit-scrollbar-track {
+    background: transparent;
+    border-radius: 999px;
+  }
+
+  .gallery-media-strip::-webkit-scrollbar-thumb {
+    background: transparent;
+    border-radius: 999px;
+    border: 2px solid transparent;
+  }
+
+  .gallery-media-strip:hover {
+    scrollbar-color: rgba(197, 160, 89, 0.75) rgba(255, 255, 255, 0.08);
+  }
+
+  .gallery-media-strip:hover::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  .gallery-media-strip:hover::-webkit-scrollbar-thumb {
+    background: rgba(197, 160, 89, 0.85);
+  }
+
   body {
     margin: 0;
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+    font-family:
+      "Inter",
+      -apple-system,
+      BlinkMacSystemFont,
+      "Segoe UI",
+      "Roboto",
+      sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     background-color: #050505;
-    color: #F5F5F7;
+    color: #f5f5f7;
+    overflow-x: hidden;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  #root {
     overflow-x: hidden;
   }
 
-  h1, h2, h3, h4, h5, h6 {
-    font-family: 'Outfit', sans-serif;
+  /* Phone landscape stabilization: prevent typography/layout shift on rotate */
+  @media (orientation: landscape) and (max-height: 560px) {
+    html,
+    body,
+    #root {
+      overflow-x: hidden;
+    }
+
+    /* Keep full-screen sections stable on short landscape viewports */
+    .h-screen {
+      height: 100dvh !important;
+      min-height: 100dvh !important;
+    }
+
+    /* Slightly tighten hero and headline sizing to avoid overflow/jump */
+    [data-testid="hero-section"] h1 {
+      font-size: clamp(1.6rem, 5.4vw, 2.7rem) !important;
+      line-height: 1.1 !important;
+      margin-bottom: 0.75rem !important;
+    }
+
+    [data-testid="hero-section"] p {
+      font-size: clamp(0.82rem, 2.2vw, 1rem) !important;
+      margin-bottom: 1rem !important;
+    }
+
+    [data-testid="main-header"] nav {
+      padding-top: 0.55rem !important;
+      padding-bottom: 0.55rem !important;
+    }
+
+    [data-testid="main-header"] img {
+      height: 2.25rem !important;
+    }
+
+    /* 1) Hakkimizda: malzeme kalitesi gorseli cok buyumesin */
+    .about-material-visual {
+      height: clamp(220px, 62dvh, 360px) !important;
+    }
+
+    /* 2) Footer: yatay telefonda dikine uzamasin, yatay aksa toplansin */
+    [data-testid="footer"] {
+      padding-top: 1.5rem !important;
+      padding-bottom: 1.5rem !important;
+    }
+
+    .footer-shell {
+      padding-left: 1rem !important;
+      padding-right: 1rem !important;
+    }
+
+    .footer-grid {
+      grid-template-columns: 0.95fr 0.9fr 0.9fr 1.15fr !important;
+      gap: 1rem !important;
+      align-items: start !important;
+      margin-bottom: 1rem !important;
+    }
+
+    [data-testid="footer"] h3 {
+      font-size: 0.8rem !important;
+      margin-bottom: 0.35rem !important;
+    }
+
+    [data-testid="footer"] p,
+    [data-testid="footer"] a,
+    [data-testid="footer"] li,
+    [data-testid="footer"] span {
+      font-size: 0.68rem !important;
+      line-height: 1.25 !important;
+    }
+
+    [data-testid="footer"] img {
+      height: 2.15rem !important;
+    }
+
+    .footer-brand,
+    .footer-links-group,
+    .footer-services-group,
+    .footer-contact {
+      min-width: 0 !important;
+    }
+
+    .footer-links-group ul,
+    .footer-services-group ul {
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 0.35rem !important;
+    }
+
+    .footer-contact ul {
+      display: grid !important;
+      gap: 0.35rem !important;
+    }
+
+    .footer-contact li {
+      align-items: flex-start !important;
+      gap: 0.45rem !important;
+    }
+
+    .footer-contact svg {
+      width: 0.9rem !important;
+      height: 0.9rem !important;
+      margin-top: 0.05rem !important;
+    }
+
+    .footer-contact li,
+    .footer-brand p {
+      max-width: 100% !important;
+    }
+
+    .footer-bottom {
+      padding-top: 0.7rem !important;
+    }
+
+    .footer-bottom-row {
+      flex-direction: row !important;
+      justify-content: space-between !important;
+      align-items: center !important;
+      gap: 0.5rem !important;
+    }
+
+    .footer-bottom-row .flex {
+      gap: 0.75rem !important;
+    }
+
+    /* 3) Hizmetler: gorsel ve metinler yatay telefonda dengelensin */
+    .service-visual {
+      height: clamp(180px, 50dvh, 300px) !important;
+      aspect-ratio: auto !important;
+    }
+
+    .service-content {
+      padding-top: 1.25rem !important;
+      padding-bottom: 1.25rem !important;
+      padding-left: 1rem !important;
+      padding-right: 1rem !important;
+    }
+
+    .service-content h2 {
+      font-size: clamp(1.35rem, 3.2vw, 1.9rem) !important;
+      margin-bottom: 0.75rem !important;
+    }
+
+    .service-content p,
+    .service-content span,
+    .service-content button {
+      font-size: 0.82rem !important;
+    }
+
+    /* 4) Projeler: vitrin projesi daha temiz kompozisyon ve daha buyuk kapak */
+    .projects-hero-shell {
+      padding-top: 3.4rem !important;
+      min-height: clamp(280px, 82dvh, 500px) !important;
+      height: clamp(280px, 82dvh, 500px) !important;
+      align-items: end !important;
+    }
+
+    .projects-hero-image {
+      background-size: cover !important;
+      background-position: center 32% !important;
+      transform: none !important;
+    }
+
+    .projects-hero-content-wrap {
+      display: flex !important;
+      align-items: end !important;
+      padding-bottom: 0.85rem !important;
+    }
+
+    .projects-hero-copy {
+      max-width: min(72%, 520px) !important;
+      background: transparent !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      border: 0 !important;
+      padding: 0 !important;
+    }
+
+    .projects-hero-title {
+      font-size: clamp(1.35rem, 3.6vw, 2.1rem) !important;
+      line-height: 1.08 !important;
+      margin-bottom: 0.35rem !important;
+    }
+
+    .projects-hero-meta {
+      gap: 0.25rem 0.7rem !important;
+      margin-bottom: 0.35rem !important;
+      font-size: 0.72rem !important;
+    }
+
+    .projects-hero-copy > p:first-child {
+      margin-bottom: 0.3rem !important;
+      font-size: 0.58rem !important;
+      letter-spacing: 0.22em !important;
+    }
+
+    .projects-hero-cta {
+      margin-top: 0.4rem !important;
+      padding: 0.55rem 0.85rem !important;
+      font-size: 0.62rem !important;
+      letter-spacing: 0.12em !important;
+    }
+
+    /* 5) Anasayfa malzeme bolumu: ust 3 kart yan yana, alt 4 kart 2'serli */
+    .home-material-top-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+      gap: 0.75rem !important;
+    }
+
+    .home-material-bottom-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      gap: 0.75rem !important;
+    }
+
+    .home-material-top-grid h4 {
+      font-size: 0.95rem !important;
+    }
+
+    .home-material-bottom-grid h4 {
+      font-size: 0.88rem !important;
+    }
+
+    .home-material-top-grid li,
+    .home-material-bottom-grid li {
+      font-size: 0.7rem !important;
+      line-height: 1.25 !important;
+    }
+
+    .home-material-top-grid .relative.h-80,
+    .home-material-bottom-grid .relative.h-72 {
+      height: clamp(120px, 32dvh, 170px) !important;
+    }
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: "Outfit", sans-serif;
   }
 
   /* Performance optimizations */
   img {
-    content-visibility: auto;
+    display: block;
+    max-width: 100%;
   }
 
-  /* GPU acceleration for animations */
-  .glassmorphic,
-  [class*="backdrop-blur"] {
+  /* Keep hardware acceleration scoped to the explicit glass header only */
+  .glassmorphic {
     transform: translateZ(0);
-    will-change: transform;
   }
 }
 
@@ -56,11 +361,11 @@
   :root {
     --background: #050505;
     --surface: #111111;
-    --surface-light: #1A1A1A;
-    --gold: #C5A059;
-    --gold-hover: #D4AF37;
-    --text-primary: #F5F5F7;
-    --text-secondary: #86868B;
+    --surface-light: #1a1a1a;
+    --gold: #c5a059;
+    --gold-hover: #d4af37;
+    --text-primary: #f5f5f7;
+    --text-secondary: #86868b;
     --text-muted: #555555;
     --border-subtle: rgba(255, 255, 255, 0.1);
     --border-gold: rgba(197, 160, 89, 0.3);

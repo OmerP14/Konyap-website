@@ -9,11 +9,25 @@ const Header = () => {
   const location = useLocation();
 
   useEffect(() => {
+    let rafId = null;
+
     const handleScroll = () => {
-      setScrolled(window.scrollY > 50);
+      if (rafId !== null) return;
+      rafId = window.requestAnimationFrame(() => {
+        const nextScrolled = window.scrollY > 50;
+        setScrolled((prev) => (prev === nextScrolled ? prev : nextScrolled));
+        rafId = null;
+      });
     };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      if (rafId !== null) {
+        window.cancelAnimationFrame(rafId);
+      }
+    };
   }, []);
 
   useEffect(() => {

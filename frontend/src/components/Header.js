@@ -75,7 +75,7 @@ const Header = () => {
         <nav className="max-w-[1400px] mx-auto px-6 md:px-12 py-5 flex items-center justify-between">
           <Link to="/" className="flex items-center" data-testid="logo-link">
             <img
-              src="/images/1-logo/dikey/Renkli 2.png"
+              src="/images/1-logo/yatay/Beyaz.png"
               alt="Konyap Mühendislik"
               className="h-12 md:h-16 w-auto object-contain"
               style={{

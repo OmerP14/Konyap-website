@@ -78,15 +78,13 @@ const AboutPage = () => {
               HAKKIMIZDA
             </p>
             <h1 className="font-light text-5xl md:text-6xl lg:text-7xl tracking-tighter text-[#F5F5F7] mb-8 leading-tight">
-              Mimari,
+              Estetik Mimari,
               <br />
-              Malzeme,
+              Kaliteli Mühendislik,
               <br />
-              Mühendislik
+              Mutlu Yaşamlar
             </h1>
-            <p className="text-[#86868B] text-lg md:text-xl font-light leading-relaxed">
-              Kalite bir seçenek değil, kimliğimizin temelidir.
-            </p>
+            
           </motion.div>
         </div>
       </section>
@@ -107,7 +105,7 @@ const AboutPage = () => {
             className="text-center mb-20"
           >
             <h2 className="font-light text-3xl md:text-4xl tracking-tight text-[#F5F5F7] mb-8 leading-relaxed">
-              İnşaat, bize göre bir sanat ve bilim dalıdır.
+              İnşaat, bize göre  sanat ve bilim dalıdır.
             </h2>
             <div className="space-y-6 text-[#86868B] text-base md:text-lg leading-relaxed font-light">
               <p>
@@ -118,14 +116,9 @@ const AboutPage = () => {
               <p>
                 Konya'da inşa ettiğimiz her yapı, yalnızca bugünün değil,
                 gelecek nesillerin de güvenle yaşayacağı dayanıklı ve estetik
-                mekanlar olarak tasarlanır. Malzeme seçiminden statik
-                hesaplamalara, her adımda titizlik ve özen gösteririz.
+                mekanlar olarak tasarlanır.Mühendislik detaylarına gösterdiğimiz özen, yapının tüm ömrü boyunca güvenlik ve konfor sunmasını sağlar. Statik hesaplamalardan zemin etüdüne kadar her adımda titizlikle çalışırız, çünkü biliyoruz ki sağlam bir temel, uzun ömürlü bir yapının anahtarıdır.
               </p>
-              <p>
-                Çünkü biliyoruz ki, kaliteli bir yapı sadece dört duvar
-                değildir. Uzun vadeli değer, güvenlik ve konfor sunan bir
-                yatırımdır.
-              </p>
+              
             </div>
           </motion.div>
 
@@ -138,9 +131,7 @@ const AboutPage = () => {
             className="border-l-2 border-[#C5A059] pl-6 md:pl-8 py-4"
           >
             <p className="text-[#F5F5F7] text-lg md:text-2xl font-light italic leading-relaxed">
-              "Mimari detaylara dikkat eden, üstün malzeme kullanan ve
-              mühendislik hassasiyetiyle inşa eden bir firma olmak, bizim için
-              tercih değil, zorunluluktur."
+              "Kalite, sadece bir hedef değil, her projemizin DNA'sında var olan bir değerdir. Bizim için kalite; estetik ve dayanıklılığın mükemmel birleşimidir."
             </p>
             <p className="text-[#C5A059] text-sm tracking-wider uppercase mt-6 font-light">
               — Konyap Mühendislik
@@ -283,7 +274,7 @@ const AboutPage = () => {
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-8">
             {[
               { number: "5+", label: "YILLIK DENEYIM" },
-              { number: "10+", label: "TAMAMLANAN PROJE" },
+              { number: "5+", label: "TAMAMLANAN PROJE" },
               { number: "3", label: "ANA İLÇE" },
               { number: "50+", label: "MUTLU AİLE" },
             ].map((stat, index) => (

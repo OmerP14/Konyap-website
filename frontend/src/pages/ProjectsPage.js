@@ -332,8 +332,8 @@ const ProjectsPage = () => {
           >
             {[
               { number: "50+", label: "Teslim Edilen Konut" },
-              { number: "10+", label: "Tamamlanan Proje" },
-              { number: "95.000 m²", label: "Toplam İnşaat Alanı" },
+              { number: "5+", label: "Tamamlanan Proje" },
+              { number: "35.000 m²", label: "Toplam İnşaat Alanı" },
               { number: "3", label: "İlçede Aktif Proje" },
             ].map((stat, index) => (
               <div

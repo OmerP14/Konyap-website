@@ -133,7 +133,7 @@ const HomePage = () => {
             <h2 className="font-light text-4xl md:text-5xl tracking-tight text-[#F5F5F7] mb-8">
               Güçlü Temeller,
               <br />
-              Güçlü Yaşamlar
+              Güçlü Yarınlar
             </h2>
             <p className="text-[#86868B] text-base md:text-lg leading-relaxed">
               5 yılı aşkın sektör deneyimimizle, Konya'nın en saygın inşaat

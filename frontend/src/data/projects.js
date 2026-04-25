@@ -124,7 +124,7 @@ export const projectsData = [
     statusLabel: "Tamamlandı",
     location: "Karatay",
     year: "2024",
-    units: "12 Konut",
+    units: "9 Konut",
     area: "2.000 m²",
     type: "Apartman",
     address: "Türkmenoğlu Çk. No:15, 42060 Karatay/Konya",
@@ -191,7 +191,7 @@ export const projectsData = [
   },
   {
     id: 3,
-    title: "Villa A.Ö",
+    title: "Villa Selver",
     status: "completed",
     statusLabel: "Tamamlandı",
     location: "Meram",

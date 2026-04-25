@@ -17,7 +17,7 @@ L.Icon.Default.mergeOptions({
     "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/images/marker-shadow.png",
 });
 
-const COMPANY_COORDS = [37.8399, 32.4602];
+const COMPANY_COORDS = [37.84894054448803, 32.500957375798485];
 const KONYA_BOUNDS = [
   [37.2, 31.6],
   [38.45, 33.6],
@@ -97,12 +97,7 @@ const ContactPage = () => {
           >
             +90 532 065 8519
           </a>
-          <a
-            href="tel:+905308900502"
-            className="hover:text-[#C5A059] transition-colors"
-          >
-            +90 530 890 0502
-          </a>
+          
         </div>
       ),
       testId: "contact-phone",

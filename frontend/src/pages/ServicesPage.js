@@ -12,7 +12,7 @@ const ServicesPage = () => {
       tag: "KONUT PROJELERİ",
       title: "Yaşam Alanları\nTasarlıyoruz",
       description:
-        "Modern mimari anlayış ve mühendislik hassasiyetiyle, Konya'nın en prestijli lokasyonlarında villa, rezidans ve site projeleri gerçekleştiriyoruz. Her konut, ailelerin güvenle ve konforla yaşayacağı, uzun vadeli değer sunan bir yatırım olarak tasarlanır.",
+        "Modern mimari anlayışımız ve mühendislik hassasiyetimizle, Konya’nın en prestijli lokasyonlarında villa, rezidans ve site projeleri hayata geçiriyoruz. Her konutu; ailenizin huzur, güvenlik ve konfor içinde yaşayabileceği, aynı zamanda uzun vadede değer kazandıran bir yatırım olarak tasarlıyoruz.",
       features: [
         "Lüks villa projeleri",
         "Yüksek standartlı rezidanslar",
@@ -40,9 +40,9 @@ const ServicesPage = () => {
     },
     {
       tag: "MÜHENDİSLİK",
-      title: "Hesaplanmış\nGüvenlik",
+      title: "Mühendislikte Yapısal\nGüvence",
       description:
-        "Statik hesaplama, zemin etüdü ve yapısal analiz hizmetleriyle her projenin güvenliğini baştan sona garanti altına alıyoruz. Depreme dayanıklı yapı tasarımı, bizim için bir tercih değil, temel zorunluluktur.",
+        "Statik hesaplama, zemin etüdü ve yapısal analiz hizmetleriyle her projenin güvenliğini baştan sona garanti altına alıyoruz. Depreme dayanıklı yapı tasarımı bizim için temel zorunluluktur.",
       features: [
         "Kapsamlı statik hesaplama",
         "Profesyonel zemin analizi",

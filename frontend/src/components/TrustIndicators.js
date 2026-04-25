@@ -8,7 +8,7 @@ const TrustIndicators = () => {
 
   const stats = [
     { number: "5+", label: "YILLIK TECRüBE", testId: "stat-experience" },
-    { number: "10+", label: "TAMAMLANAN PROJE", testId: "stat-projects" },
+    { number: "5+", label: "TAMAMLANAN PROJE", testId: "stat-projects" },
     { number: "3", label: "HİZMET VERİLEN İLÇE", testId: "stat-districts" },
     { number: "50+", label: "MUTLU AİLE", testId: "stat-families" },
   ];

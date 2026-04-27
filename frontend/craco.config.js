@@ -60,6 +60,16 @@ let webpackConfig = {
 };
 
 webpackConfig.devServer = (devServerConfig) => {
+  // Prevent Chrome from disk-caching dev server responses between refreshes.
+  // Without these headers, Cmd+R serves stale JS/CSS chunks from disk cache;
+  // only Cmd+Shift+R (which bypasses disk cache) would show new code.
+  devServerConfig.headers = {
+    ...devServerConfig.headers,
+    "Cache-Control": "no-store, no-cache, must-revalidate",
+    "Pragma": "no-cache",
+    "Expires": "0",
+  };
+
   // Add health check endpoints if enabled
   if (
     config.enableHealthCheck &&

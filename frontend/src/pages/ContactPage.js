@@ -37,6 +37,11 @@ const ContactPage = () => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
+  const encodeNetlify = (data) =>
+    Object.keys(data)
+      .map((key) => encodeURIComponent(key) + "=" + encodeURIComponent(data[key] ?? ""))
+      .join("&");
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     setLoading(true);
@@ -53,6 +58,13 @@ const ContactPage = () => {
           },
         ]);
       if (sbError) throw sbError;
+
+      await fetch("/", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: encodeNetlify({ "form-name": "contact", ...formData }),
+      });
+
       setSubmitted(true);
       setFormData({ name: "", email: "", phone: "", message: "" });
       setTimeout(() => setSubmitted(false), 5000);
@@ -227,10 +239,14 @@ const ContactPage = () => {
               viewport={{ once: true }}
             >
               <form
+                name="contact"
+                method="POST"
+                data-netlify="true"
                 onSubmit={handleSubmit}
                 className="glassmorphic p-8 md:p-10"
                 data-testid="contact-form"
               >
+                <input type="hidden" name="form-name" value="contact" />
                 <div className="space-y-6">
                   <div>
                     <label

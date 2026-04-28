@@ -37,11 +37,6 @@ const ContactPage = () => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
-  const encodeNetlify = (data) =>
-    Object.keys(data)
-      .map((key) => encodeURIComponent(key) + "=" + encodeURIComponent(data[key] ?? ""))
-      .join("&");
-
   const handleSubmit = async (e) => {
     e.preventDefault();
     setLoading(true);
@@ -59,11 +54,20 @@ const ContactPage = () => {
         ]);
       if (sbError) throw sbError;
 
-      await fetch("/", {
+      const fsRes = await fetch("https://formspree.io/f/mojygeny", {
         method: "POST",
-        headers: { "Content-Type": "application/x-www-form-urlencoded" },
-        body: encodeNetlify({ "form-name": "contact", ...formData }),
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          name: formData.name,
+          email: formData.email,
+          phone: formData.phone || "",
+          message: formData.message,
+        }),
       });
+      if (!fsRes.ok) {
+        const fsData = await fsRes.json().catch(() => ({}));
+        throw new Error(fsData?.error || "Mail gönderilemedi, lütfen tekrar deneyin.");
+      }
 
       setSubmitted(true);
       setFormData({ name: "", email: "", phone: "", message: "" });
@@ -239,14 +243,10 @@ const ContactPage = () => {
               viewport={{ once: true }}
             >
               <form
-                name="contact"
-                method="POST"
-                data-netlify="true"
                 onSubmit={handleSubmit}
                 className="glassmorphic p-8 md:p-10"
                 data-testid="contact-form"
               >
-                <input type="hidden" name="form-name" value="contact" />
                 <div className="space-y-6">
                   <div>
                     <label

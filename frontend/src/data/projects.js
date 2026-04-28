@@ -23,12 +23,12 @@ export const projectsData = [
     description:
       "Modern butik viila konseptiyle tasarlanan Saklı Bahçe Butik Villaları, Meram'ın en prestijli lokasyonunda lüks ve konforu bir araya getiren özel yaşam alanları sunuyor. Geniş yaşam alanları, şık detayları ve doğal çevresiyle huzurlu bir yaşamın kapılarını aralıyor.",
     coverImage: "/images/5-projeler/sakli_bahce/01_kapak.png",
-    coverVideo:
-      "https://www.youtube.com/embed/RRWpY4Rddz0?autoplay=1&mute=1&loop=1&controls=0&rel=0&modestbranding=1&playlist=RRWpY4Rddz0",
+    /*coverVideo:
+      "https://www.youtube.com/embed/RRWpY4Rddz0?autoplay=1&mute=1&loop=1&controls=0&rel=0&modestbranding=1&playlist=RRWpY4Rddz0",*/
     gallery: [
       {
         type: "youtube",
-        src: "https://www.youtube.com/embed/RRWpY4Rddz0?rel=0&modestbranding=1",
+        src: "https://www.youtube.com/embed/AJq7viox6To",
         poster: "images/5-projeler/sakli_bahce/01_kapak.png",
         thumb: "images/5-projeler/sakli_bahce/01_kapak.png",
       },
@@ -219,6 +219,12 @@ export const projectsData = [
       "Yatırım fırsatı sunan S.S Meram Kent Yapı Kooperatifi projesi, Meram'ın gelişen bölgesinde 70 daire ve 10 ticari alan içeren modern bir konut projesidir. Geniş yaşam alanları, şık detayları ve çevre dostu tasarımıyla konforlu bir yaşam sunmayı hedefliyor.",
     coverImage: "/images/5-projeler/S/s.s.png",
     gallery: [
+      {
+        type: "youtube",
+        src: "https://www.youtube.com/embed/e5LzwQlC5Ts",
+        poster: "images/5-projeler/S/s.s.png",
+        thumb: "images/5-projeler/S/s.s.png",
+      },
       "/images/5-projeler/S/s.s.png",
       "/images/5-projeler/S/s1.png",
       "/images/5-projeler/S/s2.png",
@@ -277,7 +283,9 @@ export const projectsData = [
     gallery: [
       {
         type: "youtube",
-        src: "https://www.youtube.com/embed/inIrv7syLeM",
+        src: "https://www.youtube.com/embed/Wlim1alwc7E",
+        poster: "images/5-projeler/villa_selver/kapak.png",
+        thumb: "images/5-projeler/villa_selver/kapak.png",
       },
       "/images/5-projeler/villa_selver/kapak.png",
     ],
@@ -378,13 +386,13 @@ export const projectsData = [
     gallery: [
       {
         type: "youtube",
-        src: "https://www.youtube.com/embed/eSrbWXfd4v0",
+        src: "https://www.youtube.com/embed/susk2xM7geA",
         poster: "images/5-projeler/sakli_bahce/01_kapak.png",
         thumb: "images/5-projeler/sakli_bahce/01_kapak.png",
       },
       {
         type: "youtube",
-        src: "https://www.youtube.com/embed/3s5kUimKTvE",
+        src: "https://www.youtube.com/embed/M9W-tz06QoA",
         poster: "images/5-projeler/sakli_bahce/01_kapak.png",
         thumb: "images/5-projeler/sakli_bahce/01_kapak.png",
       },

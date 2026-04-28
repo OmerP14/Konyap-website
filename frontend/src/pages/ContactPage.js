@@ -6,6 +6,7 @@ import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import Footer from "@/components/Footer";
 import SeoMeta from "@/components/SeoMeta";
+import { supabase } from "@/lib/supabaseClient";
 
 delete L.Icon.Default.prototype._getIconUrl;
 L.Icon.Default.mergeOptions({
@@ -24,7 +25,6 @@ const KONYA_BOUNDS = [
 ];
 const MAPS_URL = `https://www.google.com/maps?q=Ulu%C4%B1rmak+Mah.+Dr.+Ahmet+%C3%96zcan+Cad.+179A+Meram+Konya`;
 
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL || "";
 
 const ContactPage = () => {
   const [formData, setFormData] = useState({
@@ -42,21 +42,22 @@ const ContactPage = () => {
     setLoading(true);
     setError("");
     try {
-      const res = await fetch(`${BACKEND_URL}/api/contact`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData),
-      });
-      const data = await res.json();
-      if (!res.ok) {
-        setError(data.detail || "Bir hata oluştu. Lütfen tekrar deneyin.");
-      } else {
-        setSubmitted(true);
-        setFormData({ name: "", email: "", phone: "", message: "" });
-        setTimeout(() => setSubmitted(false), 5000);
-      }
-    } catch {
-      setError("Bağlantı hatası. Lütfen tekrar deneyin.");
+      const { error: sbError } = await supabase
+        .from("contact_messages")
+        .insert([
+          {
+            name: formData.name,
+            email: formData.email,
+            phone: formData.phone || null,
+            message: formData.message,
+          },
+        ]);
+      if (sbError) throw sbError;
+      setSubmitted(true);
+      setFormData({ name: "", email: "", phone: "", message: "" });
+      setTimeout(() => setSubmitted(false), 5000);
+    } catch (err) {
+      setError(err?.message || "Mesaj gönderilirken hata oluştu.");
     } finally {
       setLoading(false);
     }

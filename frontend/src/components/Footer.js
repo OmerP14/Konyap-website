@@ -115,12 +115,6 @@ const Footer = () => {
                   >
                     +90 532 065 8519
                   </a>
-                  <a
-                    href="tel:+905308900502"
-                    className="hover:text-[#C5A059] transition-colors"
-                  >
-                    +90 530 890 0502
-                  </a>
                 </div>
               </li>
               <li className="flex items-center gap-3 text-[#86868B] text-sm">

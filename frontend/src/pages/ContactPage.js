@@ -127,8 +127,8 @@ const ContactPage = () => {
   return (
     <div data-testid="contact-page">
       <SeoMeta
-        title="Iletisim | Konyap Muhendislik"
-        description="Konyap Muhendislik ile iletisime gecin. Konya proje talepleri, teklif ve detayli bilgi icin bize ulasin."
+        title="İletişim | Konyap Mühendislik Konya"
+        description="Konyap Mühendislik ile iletişime geçin. Konya villa ve konut projeleri için teklif, bilgi ve randevu taleplerinizi iletin."
         path="/iletisim"
         image="/images/6-iletisim/iletisim.jfif"
       />

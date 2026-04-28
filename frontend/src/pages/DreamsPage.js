@@ -110,8 +110,8 @@ const DreamsPage = () => {
   return (
     <div data-testid="dreams-page">
       <SeoMeta
-        title="Dreams | Konyap Muhendislik"
-        description="Hayalinizdeki projeyi Konyap Muhendislik uzmanligi ile birlikte planlayin ve gercege donusturun."
+        title="Hayalimdeki Proje | Konyap Mühendislik Konya"
+        description="Hayalinizdeki özel villa veya konut projesini Konyap Mühendislik uzmanlığı ile birlikte planlayın ve gerçeğe dönüştürün."
         path="/dreams"
         image="/images/7-dreams/dreams.jfif"
       />

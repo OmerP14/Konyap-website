@@ -2,9 +2,9 @@ import { Helmet } from "react-helmet-async";
 
 const SITE_URL = "https://konyapmuhendislik.com";
 const DEFAULT_IMAGE = "/images/2-anasayfa/anasayfa.jpg";
-const DEFAULT_TITLE = "Konyap Muhendislik | Konya Proje ve Muhendislik";
+const DEFAULT_TITLE = "Konyap Mühendislik | Konya İnşaat ve Villa Projeleri";
 const DEFAULT_DESCRIPTION =
-  "Konyap Muhendislik, Konya'da modern konut ve ticari proje gelistirme, muhendislik ve uygulama hizmetleri sunar.";
+  "Konya'da modern konut ve villa projeleri üreten Konyap Mühendislik. Saklı Bahçe, Villa Selver ve diğer prestijli projeler.";
 
 const toAbsoluteUrl = (value) => {
   if (!value) return `${SITE_URL}${DEFAULT_IMAGE}`;
@@ -41,7 +41,7 @@ const SeoMeta = ({
 
       <meta property="og:type" content={type} />
       <meta property="og:locale" content="tr_TR" />
-      <meta property="og:site_name" content="Konyap Muhendislik" />
+      <meta property="og:site_name" content="Konyap Mühendislik" />
       <meta property="og:title" content={title} />
       <meta property="og:description" content={description} />
       <meta property="og:url" content={canonicalUrl} />

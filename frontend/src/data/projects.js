@@ -4,6 +4,10 @@ import { Thumb } from "@radix-ui/react-scroll-area";
 export const projectsData = [
   {
     id: 1,
+    slug: "sakli-bahce-konya",
+    seoTitle: "Saklı Bahçe Konya Villa Projesi | Konyap Mühendislik",
+    seoDescription:
+      "Meram'da butik villa konseptiyle lüks konut projeleri. Saklı Bahçe Butik Villaları Konya'nın en prestijli yaşam alanlarından biri.",
     title: "Saklı Bahçe Butik Villaları",
     status: "completed",
     statusLabel: "Tamamlandı",
@@ -195,6 +199,10 @@ export const projectsData = [
   },
   {
     id: 2,
+    slug: "ss-meram-kent-yapi-kooperatifi",
+    seoTitle: "S.S Meram Kent Yapı Kooperatifi Konya | Konyap Mühendislik",
+    seoDescription:
+      "Meram'da 70 daire ve 10 ticari alan içeren modern kooperatif projesi. Konyap Mühendislik Konya inşaat projeleri.",
     title: "S.S Meram Kent Yapı Kooperatifi",
     status: "planning",
     statusLabel: "Devam Ediyor",
@@ -247,6 +255,10 @@ export const projectsData = [
   },
   {
     id: 3,
+    slug: "villa-selver-konya",
+    seoTitle: "Villa Selver Konya Meram | Konyap Mühendislik",
+    seoDescription:
+      "Meram'da modern mimarisiyle özel 4+1 villa projesi. Villa Selver Konya'nın en ayrıcalıklı konut projelerinden biri.",
     title: "Villa Selver",
     status: "completed",
     statusLabel: "Tamamlandı",
@@ -295,9 +307,13 @@ export const projectsData = [
   },
   {
     id: 4,
+    slug: "villa-konyap-meram",
+    seoTitle: "Villa Konyap Meram Konya | Konyap Mühendislik",
+    seoDescription:
+      "Meram'da lüks 7+1 özel villa projesi. Villa Konyap modern mimarisi ve geniş yaşam alanlarıyla Konya'nın prestijli villa projeleri arasında.",
     title: "Villa Konyap",
     status: "completed",
-    statusLabel: "Planlama",
+    statusLabel: "Tamamlandı",
     location: "Meram",
     year: "2026",
     units: "1 Adet 7+1 Villa",
@@ -339,6 +355,10 @@ export const projectsData = [
   },
   {
     id: 5,
+    slug: "konyap-apartmani-karatay",
+    seoTitle: "Konyap Apartmanı Karatay Konya | Konyap Mühendislik",
+    seoDescription:
+      "Karatay'da 9 konumluk modern apartman projesi. Konyap Apartmanı Konya'da 4+1, 3+1 ve 2+1 seçenekleriyle kaliteli şehir yaşamı.",
     title: "Konyap Apartmanı",
     status: "completed",
     statusLabel: "Tamamlandı",
@@ -418,69 +438,102 @@ export const projectsData = [
     ],
   },
 
-  /*{
-    id: 5, // ← bir öncekinden +1 yap
-    title: "Proje Adı",
-    status: "completed", // "completed" | "ongoing" | "planning"
-    statusLabel: "Tamamlandı", // "Tamamlandı" | "Devam Ediyor" | "Planlama"
-    location: "Meram", // Meram | Selçuklu | Karatay
-    year: "2024",
-    units: "60 Konut",
-    area: "15.000 m²",
-    type: "Rezidans", // "Rezidans" | "Ticari" | "Villa" | "Apartman" | "Kooperatif"
-    address: "Mahalle Adı, İlçe, Konya",
-    coordinates: [37.85, 32.47], // Google Maps'ten sağ tık → kopyala
-    shortDescription: "Proje kartlarında görünecek kısa 1 satır açıklama (boş bırakılabilir).",
-    description: "Proje detay sayfasında görünecek uzun açıklama. Buraya istediğin kadar uzun yazabilirsin.",
-    coverImage: "/images/5-projeler/proje-adi/kapak.jpg"
-    coverVideo: "/images/5-projeler/konyap_apartmani/kapak-video.mp4",
-    // YouTube cover video eklemek için:
-    // coverVideo: "https://www.youtube.com/embed/VIDEO_ID?autoplay=1&mute=1&loop=1&controls=0&rel=0&modestbranding=1&playlist=VIDEO_ID",
-    // ↑ VIDEO_ID'yi iki yere de yaz — youtube.com/watch?v=VIDEO_ID adresindeki ID'yi kopyala
-
-  // ...,
-    gallery: [
+  // ─────────────────────────────────────────────────────────────────────────
+  // YENİ PROJE ŞABLONU — aşağıdaki yorumu kopyala, /* ve */ sil, doldur
+  // ─────────────────────────────────────────────────────────────────────────
+  /*
   {
-    type: "video",
-    src: "/images/5-projeler/konyap_apartmani/tanitim.mp4",
-    poster: "/images/5-projeler/konyap_apartmani/video-poster.jpg",
-    thumb: "/images/5-projeler/konyap_apartmani/video-thumb.jpg"
-  },
-   {
-        type: "youtube",
-        src: "https://www.youtube.com/embed/RRWpY4Rddz0?rel=0&modestbranding=1",
-        (src: "https://www.youtube.com/embed/VIDEO_ID",)
-        poster: "images/5-projeler/sakli_bahce/0_kapak.png",
-        thumb: "images/5-projeler/sakli_bahce/0_kapak.png",
-      },
-  "/images/5-projeler/konyap_apartmani/1.jpg",
-  "/images/5-projeler/konyap_apartmani/2.jpg"
-],
-    features: ["Özellik 1", "Özellik 2", "Özellik 3"],
-    materialHighlights: [
-      {
-        title: "Bosch Ev Aletleri",
-        description: "Mutfaklarda uzun ömürlü ve enerji verimli ankastre çözümler.",
-      },
-      {
-        title: "Vitra",
-        description: "Banyo ve ıslak hacimlerde premium seramik ve armatür seçimi.",
-      },
-      {
-        title: "Doğal Mermer",
-        description: "Ortak alan ve iç mekanda estetik, dayanıklı doğal taş detayları.",
-      },
+    // ── Temel bilgiler ──────────────────────────────────────────────────────
+    id: 6,                              // ← bir önceki id'den +1 yap
+    slug: "proje-adi-konya",            // ← URL'de görünecek kısım (Türkçe karakter YOK, boşluk yerine - )
+                                        //   Örnek: "sakli-bahce-konya" | "villa-selver-konya"
+    seoTitle: "Proje Adı Konya | Konyap Mühendislik",
+                                        // ← Google'da başlık olarak görünür
+    seoDescription: "Kısa, anahtar kelime içeren açıklama. Google arama sonuçlarında görünür.",
+                                        // ← Google'da açıklama satırı (max ~155 karakter)
+
+    // ── Kart & liste bilgileri ──────────────────────────────────────────────
+    title: "Proje Adı",
+    status: "completed",                // "completed" | "ongoing" | "planning"
+    statusLabel: "Tamamlandı",          // "Tamamlandı" | "Devam Ediyor" | "Planlama"
+    location: "Meram",                  // Meram | Selçuklu | Karatay
+    year: "2025",
+    units: "8 Villa",                   // Örnek: "60 Konut" | "1 Adet 4+1 Villa"
+    area: "5.000 m²",
+    type: "Villa",                      // "Villa" | "Apartman" | "Rezidans" | "Ticari" | "Kooperatif"
+    address: "Mahalle Adı, İlçe/Konya",
+    coordinates: [37.85, 32.47],        // Google Maps → sağ tık → koordinatları kopyala
+
+    // ── Açıklamalar ────────────────────────────────────────────────────────
+    shortDescription: "Proje kartında görünecek 1-2 cümlelik kısa açıklama.",
+    description: "Proje detay sayfasında görünecek uzun açıklama. İstediğin kadar uzun yazabilirsin.",
+
+    // ── Görseller ──────────────────────────────────────────────────────────
+    coverImage: "/images/5-projeler/proje-adi/kapak.png",
+
+    // Kapak video (isteğe bağlı — biri yeterli, ikisi birden olmasın):
+    // MP4 için:
+    // coverVideo: "/images/5-projeler/proje-adi/tanitim.mp4",
+    // YouTube için (VIDEO_ID'yi iki yere de yaz):
+    // coverVideo: "https://www.youtube.com/embed/VIDEO_ID?autoplay=1&mute=1&loop=1&controls=0&rel=0&modestbranding=1&playlist=VIDEO_ID",
+
+    // ── Galeri ─────────────────────────────────────────────────────────────
+    gallery: [
+      // YouTube video:
+      // { type: "youtube", src: "https://www.youtube.com/embed/VIDEO_ID", poster: "/images/5-projeler/proje-adi/kapak.png", thumb: "/images/5-projeler/proje-adi/kapak.png" },
+      // MP4 video:
+      // { type: "video", src: "/images/5-projeler/proje-adi/video.mp4", poster: "/images/5-projeler/proje-adi/kapak.png", thumb: "/images/5-projeler/proje-adi/kapak.png" },
+      // Görsel:
+      "/images/5-projeler/proje-adi/kapak.png",
+      "/images/5-projeler/proje-adi/1.png",
+      "/images/5-projeler/proje-adi/2.png",
     ],
+
+    // ── Özellikler (ikonlu liste) ───────────────────────────────────────────
+    features: [
+      "Özel Bahçe Alanı",
+      "7/24 Site Güvenliği",
+      "Kapalı Otopark",
+      "Bireysel Isıtma",
+      "Panoramik Manzara",
+      "Çocuk Oyun Alanı",
+    ],
+
+    // ── Malzeme & Marka (kaydırılabilir kart) ──────────────────────────────
+    materialHighlights: [
+      { title: "Bosch Ev Aletleri", description: "Enerji verimli ankastre beyaz eşyalar." },
+      { title: "Vitra", description: "Banyo ve ıslak hacimlerde premium seramik ve armatür." },
+      { title: "Egepen Pencere", description: "Isı ve ses yalıtımlı PVC pencere sistemleri." },
+    ],
+
+    // ── Teknik bilgiler ────────────────────────────────────────────────────
     technicalDetails: {
-      constructionArea: "10.000 m²",
-      greenArea: "3.000 m²",
-      blocks: "2 Blok",
-      shopCount: "", // Boş bırakırsan görünmez — örn: "10 Ticari Alan"
-      floors: "10 Kat",
-      delivery: "Teslim Edildi",
+      constructionArea: "5.000 m²",
+      greenArea: "1.500 m²",
+      blocks: "4 Villa",           // Boş bırakırsan ("") satır görünmez
+      shopCount: "",               // Ticari alan varsa: "5 Ticari Alan"
+      floors: "2 Kat",
+      delivery: "Teslim Edildi",   // Devam ediyorsa: "Yapım Aşamasında - 2027"
     },
-    nearby: ["Yakın Yer - 1 km", "Yakın Yer - 2 km"],
-  },*/
+
+    // ── Yakın çevre ────────────────────────────────────────────────────────
+    nearby: [
+      "Meram Tıp Hastanesi - 2 km",
+      "Konya Şehir Merkezi - 6 km",
+    ],
+
+    // ── Kat planları (isteğe bağlı) ────────────────────────────────────────
+    // floorPlans: [
+    //   {
+    //     typeTitle: "3+1 Villa Tipi",
+    //     plans: [
+    //       { image: "/images/5-projeler/proje-adi/kat1.png", label: "Zemin Kat\n• Salon 30m²\n• Bahçe 20m²" },
+    //       { image: "/images/5-projeler/proje-adi/kat2.png", label: "1. Kat\n• Yatak Odası 15m²" },
+    //     ],
+    //   },
+    // ],
+  },
+  */
 ];
 
 export const getFeaturedProjects = () => {

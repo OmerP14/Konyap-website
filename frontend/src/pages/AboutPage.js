@@ -49,8 +49,8 @@ const AboutPage = () => {
   return (
     <div data-testid="about-page">
       <SeoMeta
-        title="Hakkimizda | Konyap Muhendislik"
-        description="Konyap Muhendislik'in kalite, guvenlik ve mimari mukemmellik odakli calisma prensiplerini kesfedin."
+        title="Hakkımızda | Konyap Mühendislik Konya"
+        description="Konyap Mühendislik'in kalite, güvenlik ve mimari mükemmellik odaklı çalışma prensiplerini keşfedin. Konya'nın güvenilir inşaat firması."
         path="/hakkimizda"
         image="/images/3-hakkimizda/hakkimizda.jpg"
       />

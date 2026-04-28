@@ -95,7 +95,7 @@ const FeaturedProjects = () => {
               <div className="relative w-full aspect-video overflow-hidden">
                 <img
                   src={project.coverImage}
-                  alt={project.title}
+                  alt={`Konyap ${project.title} Konya ${project.type || ""} Projesi`}
                   className="w-full h-full object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
@@ -146,7 +146,7 @@ const FeaturedProjects = () => {
                   <span>{project.type}</span>
                 </div>
                 <button
-                  onClick={() => navigate(`/projeler/${project.id}`)}
+                  onClick={() => navigate(`/projeler/${project.slug || project.id}`)}
                   className="self-start bg-[#C5A059] hover:bg-[#D4AF37] text-black px-6 py-3 text-xs font-semibold tracking-widest uppercase transition-colors duration-200"
                 >
                   Projeyi İncele

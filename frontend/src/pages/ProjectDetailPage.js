@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
+import { Helmet } from "react-helmet-async";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   ArrowLeft,
@@ -616,7 +617,9 @@ const ProjectDetailPage = () => {
   const backButtonTimerRef = useRef(null);
 
   const project = useMemo(
-    () => projectsData.find((item) => String(item.id) === String(projectId)),
+    () =>
+      projectsData.find((item) => item.slug === projectId) ||
+      projectsData.find((item) => String(item.id) === String(projectId)),
     [projectId],
   );
 
@@ -669,14 +672,14 @@ const ProjectDetailPage = () => {
     : { type: "image", src: project?.coverImage };
 
   const seoTitle = project
-    ? `${project.title} | Konyap Muhendislik Proje Detayi`
-    : "Proje Bulunamadi | Konyap Muhendislik";
+    ? (project.seoTitle || `${project.title} Konya | Konyap Mühendislik`)
+    : "Proje Bulunamadı | Konyap Mühendislik";
   const seoDescription = project
-    ? project.description
-    : "Aradiginiz proje bulunamadi. Tum projeleri incelemek icin projeler sayfasina donun.";
+    ? (project.seoDescription || project.description)
+    : "Aradığınız proje bulunamadı. Tüm projeleri incelemek için projeler sayfasına dönün.";
   const seoImage = project?.coverImage || "/images/2-anasayfa/anasayfa.jpg";
   const seoPath = project
-    ? `/projeler/${project.id}`
+    ? `/projeler/${project.slug || project.id}`
     : `/projeler/${projectId}`;
 
   const technicalDetailsEntries = useMemo(() => {
@@ -866,6 +869,48 @@ const ProjectDetailPage = () => {
         image={seoImage}
         type="article"
       />
+      <Helmet>
+        <script type="application/ld+json">{JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "RealEstateListing",
+          "name": project.title,
+          "description": project.seoDescription || project.description,
+          "url": `https://konyapmuhendislik.com/projeler/${project.slug || project.id}`,
+          "image": project.coverImage
+            ? `https://konyapmuhendislik.com${project.coverImage}`
+            : "https://konyapmuhendislik.com/images/2-anasayfa/anasayfa.jpg",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": project.address || "",
+            "addressLocality": "Konya",
+            "addressRegion": project.location || "Konya",
+            "addressCountry": "TR"
+          },
+          "geo": project.coordinates ? {
+            "@type": "GeoCoordinates",
+            "latitude": project.coordinates[0],
+            "longitude": project.coordinates[1]
+          } : undefined,
+          "floorSize": {
+            "@type": "QuantitativeValue",
+            "value": project.area ? project.area.replace(/[^0-9]/g, "") : "",
+            "unitText": "m²"
+          },
+          "offers": {
+            "@type": "Offer",
+            "priceCurrency": "TRY",
+            "availability": project.status === "completed"
+              ? "https://schema.org/Discontinued"
+              : "https://schema.org/InStock"
+          },
+          "provider": {
+            "@type": "Organization",
+            "name": "Konyap Mühendislik",
+            "url": "https://konyapmuhendislik.com/",
+            "telephone": "+905320658519"
+          }
+        })}</script>
+      </Helmet>
       <section className="relative h-[56vw] min-h-[260px] md:h-screen overflow-hidden">
         {heroMedia.type === "youtube" ? (
           <div className="absolute inset-0 overflow-hidden pointer-events-none">
@@ -1050,7 +1095,7 @@ const ProjectDetailPage = () => {
                 <motion.img
                   key={`image-${selectedImageIndex}`}
                   src={selectedMedia?.src || project.coverImage}
-                  alt={`${project.title} medya ${selectedImageIndex + 1}`}
+                  alt={`Konyap ${project.title} Konya ${selectedImageIndex + 1}. görsel`}
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
@@ -1143,7 +1188,7 @@ const ProjectDetailPage = () => {
               ) : (
                 <img
                   src={media.thumb}
-                  alt={`${project.title} küçük medya ${index + 1}`}
+                  alt={`Konyap ${project.title} Konya ${index + 1}. görsel`}
                   className="h-[72px] w-[128px] md:h-[84px] md:w-[150px] object-contain bg-black"
                 />
               )}

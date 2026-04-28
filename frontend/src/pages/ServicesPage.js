@@ -96,8 +96,8 @@ const ServicesPage = () => {
   return (
     <div data-testid="services-page">
       <SeoMeta
-        title="Hizmetler | Konyap Muhendislik"
-        description="Konut projeleri, ticari yapilar ve muhendislik danismanligi dahil Konyap Muhendislik hizmetlerini inceleyin."
+        title="İnşaat Hizmetleri Konya | Konyap Mühendislik"
+        description="Konut projeleri, villa, ticari yapılar ve mühendislik danışmanlığı dahil Konyap Mühendislik hizmetlerini inceleyin. Konya'nın güvenilir inşaat firması."
         path="/hizmetler"
         image="/images/4-hizmetler/hizmetler.jpg"
       />

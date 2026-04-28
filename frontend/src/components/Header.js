@@ -76,7 +76,7 @@ const Header = () => {
           <Link to="/" className="flex items-center" data-testid="logo-link">
             <img
               src="/images/1-logo/yatay/Beyaz.png"
-              alt="Konyap Mühendislik"
+              alt="Konyap Mühendislik Konya İnşaat"
               className="h-12 md:h-16 w-auto object-contain"
               style={{
                 filter:
@@ -187,7 +187,7 @@ const Header = () => {
               <Link to="/" onClick={() => setMobileMenuOpen(false)}>
                 <img
                   src="/images/1-logo/dikey/Renkli 2.png"
-                  alt="Konyap Mühendislik"
+                  alt="Konyap Mühendislik Konya İnşaat"
                   style={{ height: 44, width: "auto", objectFit: "contain" }}
                 />
               </Link>

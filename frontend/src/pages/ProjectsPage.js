@@ -83,8 +83,8 @@ const ProjectsPage = () => {
   return (
     <div data-testid="projects-page">
       <SeoMeta
-        title="Projeler | Konyap Muhendislik"
-        description="Konyap Muhendislik tarafindan gelistirilen konut ve ticari projeleri, durumlari ve detaylariyla inceleyin."
+        title="Konya Villa ve Konut Projeleri | Konyap Mühendislik"
+        description="Konyap Mühendislik tarafından geliştirilen Saklı Bahçe, Villa Selver, Konyap Apartmanı ve tüm konya inşaat projelerini inceleyin."
         path="/projeler"
         image={
           featuredProject?.coverImage ||
@@ -92,12 +92,13 @@ const ProjectsPage = () => {
           "/images/2-anasayfa/anasayfa.jpg"
         }
       />
+      <h1 className="sr-only">Konyap Mühendislik Konya Villa ve Konut Projeleri — Saklı Bahçe, Villa Selver, Konyap Apartmanı</h1>
       {/* Hero - Featured Project */}
       {featuredProject && (
         <section
           className="projects-hero-shell relative h-[56vw] min-h-[340px] md:h-[85vh] flex items-end overflow-hidden cursor-pointer"
           data-testid="projects-hero"
-          onClick={() => navigate(`/projeler/${featuredProject.id}`)}
+          onClick={() => navigate(`/projeler/${featuredProject.slug || featuredProject.id}`)}
         >
           <div
             className="projects-hero-image absolute inset-0 bg-cover bg-center"
@@ -154,7 +155,7 @@ const ProjectsPage = () => {
                 className="hidden md:inline-flex projects-hero-cta mt-6 items-center gap-1.5 bg-[#C5A059] hover:bg-[#D4AF37] text-black px-6 py-3 text-xs font-semibold tracking-widest uppercase transition-colors duration-200"
                 onClick={(e) => {
                   e.stopPropagation();
-                  navigate(`/projeler/${featuredProject.id}`);
+                  navigate(`/projeler/${featuredProject.slug || featuredProject.id}`);
                 }}
               >
                 Projeyi İncele <ArrowRight size={14} />
@@ -167,7 +168,7 @@ const ProjectsPage = () => {
             className="md:hidden absolute bottom-3 right-4 z-20 inline-flex items-center gap-1 bg-[#C5A059]/90 hover:bg-[#C5A059] text-black px-3 py-1.5 text-[9px] font-semibold tracking-widest uppercase transition-colors duration-200"
             onClick={(e) => {
               e.stopPropagation();
-              navigate(`/projeler/${featuredProject.id}`);
+              navigate(`/projeler/${featuredProject.slug || featuredProject.id}`);
             }}
           >
             İncele <ArrowRight size={10} />
@@ -260,12 +261,12 @@ const ProjectsPage = () => {
                       viewport={{ once: true }}
                       className={`group cursor-pointer ${index === 0 && activeFilter.label === "Tümü" ? "md:col-span-2" : ""}`}
                       data-testid={`project-card-${project.id}`}
-                      onClick={() => navigate(`/projeler/${project.id}`)}
+                      onClick={() => navigate(`/projeler/${project.slug || project.id}`)}
                     >
                       <div className="relative aspect-video overflow-hidden mb-6">
                         <img
                           src={project.coverImage}
-                          alt={project.title}
+                          alt={`Konyap ${project.title} Konya ${project.type || ""} Projesi`}
                           className="w-full h-full object-cover object-center image-hover-zoom"
                           loading="lazy"
                         />

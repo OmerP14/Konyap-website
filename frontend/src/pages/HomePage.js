@@ -60,11 +60,12 @@ const HomePage = () => {
   return (
     <div data-testid="home-page">
       <SeoMeta
-        title="Konyap Muhendislik | Konya'da Modern Yasam Projeleri"
-        description="Konya'da modern konut ve ticari proje gelistiren Konyap Muhendislik ile prestijli yasam alanlarini kesfedin."
+        title="Konyap Mühendislik | Konya İnşaat ve Villa Projeleri"
+        description="Konya'da modern konut ve villa projeleri üreten Konyap Mühendislik. Saklı Bahçe, Villa Selver, Konyap Apartmanı ve diğer prestijli projeler."
         path="/"
         image="/images/2-anasayfa/anasayfa.jpg"
       />
+      <h1 className="sr-only">Konyap Mühendislik Konya İnşaat Projeleri</h1>
       {/* Hero Section */}
       <section
         className="relative h-screen flex items-center justify-center overflow-hidden"

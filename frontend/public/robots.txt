@@ -1,4 +1,9 @@
 User-agent: *
 Allow: /
+Disallow: /api/
+
+User-agent: Googlebot
+Allow: /
+Disallow: /api/
 
 Sitemap: https://konyapmuhendislik.com/sitemap.xml

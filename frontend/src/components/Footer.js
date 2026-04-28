@@ -10,7 +10,7 @@ const Footer = () => {
             <div className="mb-4">
               <img
                 src="/images/1-logo/dikey/Beyaz.png"
-                alt="Konyap Mühendislik"
+                alt="Konyap Mühendislik — Konya İnşaat ve Villa Projeleri"
                 className="h-16 md:h-20 w-auto object-contain"
               />
             </div>

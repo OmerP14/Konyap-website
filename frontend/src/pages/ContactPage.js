@@ -54,13 +54,75 @@ const ContactPage = () => {
         ]);
       if (sbError) throw sbError;
 
+      const emailHtml = `
+<div style="font-family:Arial,Helvetica,sans-serif;max-width:600px;margin:0 auto;background:#f4f4f4;padding:24px;">
+
+  <!-- Üst başlık bandı -->
+  <div style="background:#1a1a1a;border-radius:8px 8px 0 0;padding:28px 32px;text-align:center;">
+    <p style="margin:0 0 4px;font-size:11px;letter-spacing:3px;color:#C5A059;text-transform:uppercase;">Konyap Mühendislik</p>
+    <h1 style="margin:0;font-size:22px;font-weight:600;color:#ffffff;line-height:1.3;">Web Sitenizden Yeni Bir Mesaj Var</h1>
+    <p style="margin:8px 0 0;font-size:13px;color:#888888;">konyapmuhendislik.com üzerinden gönderildi</p>
+  </div>
+
+  <!-- Ana kart -->
+  <div style="background:#ffffff;border-radius:0 0 8px 8px;padding:32px;">
+
+    <!-- Açıklama -->
+    <p style="margin:0 0 24px;font-size:14px;color:#555;line-height:1.6;">
+      Merhaba,<br>
+      Aşağıda web sitenizdeki iletişim formunu dolduran kişinin bilgileri ve mesajı yer almaktadır.
+      Bu kişiye geri dönüş yapmayı unutmayın.
+    </p>
+
+    <!-- İletişim bilgileri -->
+    <table style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom:24px;">
+      <tr>
+        <td style="padding:12px 16px;background:#fafafa;border:1px solid #ebebeb;color:#888;font-weight:bold;width:130px;vertical-align:top;">👤 Ad Soyad</td>
+        <td style="padding:12px 16px;background:#fafafa;border:1px solid #ebebeb;color:#1a1a1a;font-weight:600;">${formData.name}</td>
+      </tr>
+      <tr>
+        <td style="padding:12px 16px;border:1px solid #ebebeb;color:#888;font-weight:bold;vertical-align:top;">✉️ E-posta</td>
+        <td style="padding:12px 16px;border:1px solid #ebebeb;color:#1a1a1a;">
+          <a href="mailto:${formData.email}" style="color:#C5A059;text-decoration:none;">${formData.email}</a>
+        </td>
+      </tr>
+      <tr>
+        <td style="padding:12px 16px;background:#fafafa;border:1px solid #ebebeb;color:#888;font-weight:bold;vertical-align:top;">📞 Telefon</td>
+        <td style="padding:12px 16px;background:#fafafa;border:1px solid #ebebeb;color:#1a1a1a;">
+          ${formData.phone
+            ? `<a href="tel:${formData.phone}" style="color:#C5A059;text-decoration:none;">${formData.phone}</a>`
+            : '<span style="color:#aaa;">Belirtilmedi</span>'}
+        </td>
+      </tr>
+    </table>
+
+    <!-- Mesaj kutusu -->
+    <div style="margin-bottom:8px;">
+      <p style="margin:0 0 8px;font-size:13px;font-weight:bold;color:#888;text-transform:uppercase;letter-spacing:1px;">💬 Mesaj</p>
+      <div style="background:#f9f7f3;border-left:4px solid #C5A059;border-radius:4px;padding:16px 20px;font-size:15px;color:#1a1a1a;line-height:1.7;white-space:pre-wrap;">${formData.message}</div>
+    </div>
+
+  </div>
+
+  <!-- Alt bilgi -->
+  <div style="text-align:center;padding:20px 0 4px;">
+    <p style="margin:0;font-size:12px;color:#aaaaaa;">
+      Bu e-posta <strong>konyapmuhendislik.com</strong> web sitesindeki iletişim formu aracılığıyla otomatik olarak oluşturulmuştur.
+    </p>
+  </div>
+
+</div>`.trim();
+
       const fsRes = await fetch("https://formspree.io/f/mojygeny", {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({
+          _subject: "Konyap Mühendislik - Yeni İletişim Talebi",
+          _replyto: formData.email,
+          _html: emailHtml,
           name: formData.name,
           email: formData.email,
-          phone: formData.phone || "",
+          phone: formData.phone || "Belirtilmedi",
           message: formData.message,
         }),
       });

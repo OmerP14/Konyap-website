@@ -100,7 +100,7 @@ const ProjectsPage = () => {
           onClick={() => navigate(`/projeler/${featuredProject.id}`)}
         >
           <div
-            className="projects-hero-image absolute inset-0 bg-cover bg-[center_20%]"
+            className="projects-hero-image absolute inset-0 bg-cover bg-center"
             style={{ backgroundImage: `url(${featuredProject.coverImage})` }}
           />
           <div className="absolute inset-0 bg-gradient-to-t from-[#050505] via-black/60 to-black/10" />

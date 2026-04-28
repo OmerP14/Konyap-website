@@ -151,7 +151,8 @@ const toMediaItem = (item) => {
 
   if (item && typeof item === "object") {
     const src = item.src || item.image || item.video || "";
-    const explicitType = item.type === "video" || item.type === "image";
+    const explicitType =
+      item.type === "video" || item.type === "image" || item.type === "youtube";
     return {
       type: explicitType ? item.type : isVideoFile(src) ? "video" : "image",
       src,
@@ -164,11 +165,10 @@ const toMediaItem = (item) => {
 };
 
 const TECHNICAL_LABELS = {
-  totalArea: "Toplam Alan",
   constructionArea: "İnşaat Alanı",
   greenArea: "Yeşil Alan",
   blocks: "Blok Sayısı",
-  shopCount: "Mağaza / Dükkan Sayısı",
+  shopCount: "Ticari Alan / Dükkan",
   floors: "Kat Sayısı",
   delivery: "Teslim Tarihi",
 };
@@ -234,7 +234,7 @@ const LightboxModal = ({ item, onClose }) => {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.2 }}
+          transition={{ duration: 0.35, ease: "easeInOut" }}
           className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/70 backdrop-blur-md"
           onClick={onClose}
         >
@@ -656,9 +656,16 @@ const ProjectDetailPage = () => {
     () => galleryMedia.filter((item) => item.type === "image"),
     [galleryMedia],
   );
-  const isSelectedMediaVideo = selectedMedia?.type === "video";
+  const isSelectedMediaVideo =
+    selectedMedia?.type === "video" || selectedMedia?.type === "youtube";
   const heroMedia = project?.coverVideo
-    ? { type: "video", src: project.coverVideo, poster: project.coverImage }
+    ? {
+        type: project.coverVideo.includes("youtube.com/embed")
+          ? "youtube"
+          : "video",
+        src: project.coverVideo,
+        poster: project.coverImage,
+      }
     : { type: "image", src: project?.coverImage };
 
   const seoTitle = project
@@ -672,18 +679,11 @@ const ProjectDetailPage = () => {
     ? `/projeler/${project.id}`
     : `/projeler/${projectId}`;
 
-  const hasShopCount = String(project?.shopCount || "").trim() !== "";
   const technicalDetailsEntries = useMemo(() => {
-    const entries = Object.entries(project?.technicalDetails || {}).filter(
+    return Object.entries(project?.technicalDetails || {}).filter(
       ([, value]) => String(value || "").trim() !== "",
     );
-
-    if (hasShopCount) {
-      entries.push(["shopCount", project.shopCount]);
-    }
-
-    return entries;
-  }, [project, hasShopCount]);
+  }, [project]);
 
   useEffect(() => {
     setSelectedImageIndex(0);
@@ -746,7 +746,7 @@ const ProjectDetailPage = () => {
   useEffect(() => {
     const shouldAutoHide =
       (isMobileViewport || isPhoneLandscape) &&
-      heroMedia.type === "video" &&
+      (heroMedia.type === "video" || heroMedia.type === "youtube") &&
       !hasUserScrolled;
 
     if (!shouldAutoHide) {
@@ -775,17 +775,20 @@ const ProjectDetailPage = () => {
     return () => clearInterval(galleryTimerRef.current);
   }, [resetGalleryTimer]);
 
-  const materialHighlights =
-    project?.materialHighlights?.length > 0
-      ? project.materialHighlights.map((item) =>
-          typeof item === "string"
-            ? { title: item, description: "" }
-            : {
-                title: item.title || "Malzeme Özelliği",
-                description: item.description || "",
-              },
-        )
-      : DEFAULT_MATERIAL_HIGHLIGHTS;
+  const materialHighlights = useMemo(
+    () =>
+      project?.materialHighlights?.length > 0
+        ? project.materialHighlights.map((item) =>
+            typeof item === "string"
+              ? { title: item, description: "" }
+              : {
+                  title: item.title || "Malzeme Özelliği",
+                  description: item.description || "",
+                },
+          )
+        : [],
+    [project?.materialHighlights],
+  );
 
   const resetMaterialTimer = useCallback(() => {
     clearInterval(materialTimerRef.current);
@@ -864,7 +867,18 @@ const ProjectDetailPage = () => {
         type="article"
       />
       <section className="relative h-[56vw] min-h-[260px] md:h-screen overflow-hidden">
-        {heroMedia.type === "video" ? (
+        {heroMedia.type === "youtube" ? (
+          <div className="absolute inset-0 overflow-hidden pointer-events-none">
+            <iframe
+              className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
+              style={{ width: "max(100%, 177.78vh)", height: "max(100%, 56.25vw)" }}
+              src={heroMedia.src}
+              title={`${project.title} kapak video`}
+              allow="autoplay; encrypted-media"
+              allowFullScreen={false}
+            />
+          </div>
+        ) : heroMedia.type === "video" ? (
           <video
             className="absolute inset-0 w-full h-full object-cover"
             src={heroMedia.src}
@@ -934,9 +948,9 @@ const ProjectDetailPage = () => {
                 )}
                 <span className="hidden sm:inline">{project.units}</span>
                 <span className="hidden sm:inline">{project.area}</span>
-                {hasShopCount && (
+                {project.technicalDetails?.shopCount && (
                   <span className="hidden sm:inline">
-                    Mağaza / Dükkan: {project.shopCount}
+                    Ticari: {project.technicalDetails.shopCount}
                   </span>
                 )}
                 <span className="bg-[#C5A059]/90 text-black px-2 py-0.5 md:px-3 md:py-1 text-[10px] md:text-xs font-medium">
@@ -981,17 +995,48 @@ const ProjectDetailPage = () => {
 
         {/* Ana görsel */}
         <div className="group relative w-full aspect-video overflow-hidden mb-4 bg-[#0a0a0a]">
+          {/* Bulanık arka plan — img tag GPU compositing için backgroundImage'dan çok daha hızlı */}
+          {selectedMedia?.type !== "youtube" && (
+            <img
+              src={
+                selectedMedia?.type === "video"
+                  ? selectedMedia.poster || project.coverImage
+                  : selectedMedia?.src || project.coverImage
+              }
+              aria-hidden="true"
+              alt=""
+              className="absolute inset-0 w-full h-full object-cover opacity-50 pointer-events-none"
+              style={{
+                filter: "blur(12px)",
+                transform: "scale(1.08) translateZ(0)",
+                willChange: "transform",
+              }}
+            />
+          )}
           <AnimatePresence mode="wait">
-            {selectedMedia?.type === "video" ? (
+            {selectedMedia?.type === "youtube" ? (
+              <motion.iframe
+                key={`youtube-${selectedImageIndex}`}
+                src={selectedMedia.src}
+                title={`${project.title} YouTube video ${selectedImageIndex + 1}`}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.35, ease: "easeInOut" }}
+                className="relative w-full h-full"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
+              />
+            ) : selectedMedia?.type === "video" ? (
               <motion.video
                 key={`video-${selectedImageIndex}`}
                 src={selectedMedia.src}
                 poster={selectedMedia.poster || project.coverImage}
-                initial={{ opacity: 0, scale: 1.02 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.98 }}
-                transition={{ duration: 0.45, ease: "easeInOut" }}
-                className="w-full h-full object-cover"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.35, ease: "easeInOut" }}
+                className="relative w-full h-full object-contain"
                 controls
                 autoPlay
                 playsInline
@@ -1006,11 +1051,11 @@ const ProjectDetailPage = () => {
                   key={`image-${selectedImageIndex}`}
                   src={selectedMedia?.src || project.coverImage}
                   alt={`${project.title} medya ${selectedImageIndex + 1}`}
-                  initial={{ opacity: 0, scale: 1.03 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.98 }}
-                  transition={{ duration: 0.5, ease: "easeInOut" }}
-                  className="w-full h-full object-cover cursor-zoom-in"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.35, ease: "easeInOut" }}
+                  className="relative w-full h-full object-contain cursor-zoom-in"
                   onClick={() => {
                     const src = selectedMedia?.src || project.coverImage;
                     const index = Math.max(
@@ -1081,7 +1126,14 @@ const ProjectDetailPage = () => {
                   : "opacity-50 hover:opacity-80"
               }`}
             >
-              {media.type === "video" ? (
+              {media.type === "youtube" ? (
+                <div className="relative h-[72px] w-[128px] md:h-[84px] md:w-[150px] bg-[#1a0000] flex items-center justify-center border border-white/10">
+                  <Play size={20} className="text-red-500" />
+                  <span className="absolute bottom-1 right-1 text-[9px] text-white/80 tracking-wider">
+                    YOUTUBE
+                  </span>
+                </div>
+              ) : media.type === "video" ? (
                 <div className="relative h-[72px] w-[128px] md:h-[84px] md:w-[150px] bg-black flex items-center justify-center border border-white/10">
                   <Play size={20} className="text-white/90" />
                   <span className="absolute bottom-1 right-1 text-[9px] text-white/80 tracking-wider">
@@ -1092,7 +1144,7 @@ const ProjectDetailPage = () => {
                 <img
                   src={media.thumb}
                   alt={`${project.title} küçük medya ${index + 1}`}
-                  className="h-[72px] w-[128px] md:h-[84px] md:w-[150px] object-cover"
+                  className="h-[72px] w-[128px] md:h-[84px] md:w-[150px] object-contain bg-black"
                 />
               )}
             </button>
@@ -1218,6 +1270,7 @@ const ProjectDetailPage = () => {
                   </div>
                 </div>
 
+                {materialHighlights.length > 0 && (
                 <div className="bg-[#111111] border border-white/[0.08] p-6 md:p-7">
                   <div className="flex items-center justify-between gap-4 mb-5">
                     <p className="text-[#F5F5F7] text-sm tracking-[0.2em] uppercase">
@@ -1293,6 +1346,7 @@ const ProjectDetailPage = () => {
                     ))}
                   </div>
                 </div>
+                )}
               </div>
 
               <button

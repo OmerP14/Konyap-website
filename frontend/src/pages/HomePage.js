@@ -1,5 +1,4 @@
 import { Suspense, lazy } from "react";
-import { useEffect } from "react";
 import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
 import TrustIndicators from "@/components/TrustIndicators";
@@ -23,39 +22,6 @@ const MapFallback = () => (
 
 const HomePage = () => {
   const navigate = useNavigate();
-
-  useEffect(() => {
-    const materialSources = [
-      "/images/2-anasayfa/malzeme_opt.webp",
-      "/images/2-anasayfa/mimari_kalite_opt.webp",
-      "/images/2-anasayfa/uygulama_kalitesi_opt.webp",
-    ];
-
-    const preload = () => {
-      materialSources.forEach((src) => {
-        const img = new Image();
-        img.decoding = "async";
-        img.src = src;
-      });
-    };
-
-    let idleId;
-    let timeoutId;
-    if ("requestIdleCallback" in window) {
-      idleId = window.requestIdleCallback(preload, { timeout: 2200 });
-    } else {
-      timeoutId = window.setTimeout(preload, 1400);
-    }
-
-    return () => {
-      if (idleId && "cancelIdleCallback" in window) {
-        window.cancelIdleCallback(idleId);
-      }
-      if (timeoutId) {
-        window.clearTimeout(timeoutId);
-      }
-    };
-  }, []);
 
   return (
     <div data-testid="home-page">

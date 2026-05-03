@@ -107,20 +107,16 @@ const AnimatedRoutes = () => {
 
 function App() {
   useEffect(() => {
-    const warm = () => {
-      warmRouteChunks();
-      preloadRouteImages();
-    };
+    // Preload route images immediately (lightweight — just img tags, no JS parse)
+    preloadRouteImages();
 
-    // Start preloading as soon as the app mounts so first navigation is faster.
-    warm();
-
+    // Warm JS chunks only after page is idle — don't compete with hero image
     let idleId;
     let timeoutId;
     if ("requestIdleCallback" in window) {
-      idleId = window.requestIdleCallback(warm, { timeout: 1800 });
+      idleId = window.requestIdleCallback(() => warmRouteChunks(), { timeout: 3000 });
     } else {
-      timeoutId = window.setTimeout(warm, 1200);
+      timeoutId = window.setTimeout(warmRouteChunks, 2500);
     }
 
     return () => {

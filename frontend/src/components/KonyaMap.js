@@ -84,14 +84,26 @@ const KonyaMap = () => {
 
   const createCustomIcon = (project, isSelected, isHovered) => {
     const isCompleted = project.status === "completed";
+    const isPlanning = project.status === "planning";
     const isDimmed = selectedProject && selectedProject.id !== project.id;
-    const color = isCompleted ? "#C5A059" : "#F5F5F7";
+    const color = isCompleted ? "#C5A059" : isPlanning ? "#374151" : "#F5F5F7";
+    const borderColor = isCompleted ? "#D4AF37" : isPlanning ? "#60A5FA" : "#86868B";
+    const dotColor = isCompleted ? "#22C55E" : isPlanning ? "#60A5FA" : "#FFA500";
+    const dotGlow = isCompleted
+      ? "rgba(34,197,94,0.6)"
+      : isPlanning
+        ? "rgba(96,165,250,0.45)"
+        : "rgba(255,165,0,0.6)";
     const size = isSelected ? 36 : isHovered ? 32 : 28;
     const opacity = isDimmed ? 0.3 : 1;
     const glowIntensity = isSelected
-      ? "0 0 25px rgba(197,160,89,0.6), 0 0 40px rgba(197,160,89,0.3)"
+      ? isCompleted
+        ? "0 0 25px rgba(197,160,89,0.6), 0 0 40px rgba(197,160,89,0.3)"
+        : "0 0 25px rgba(96,165,250,0.25), 0 0 40px rgba(96,165,250,0.15)"
       : isHovered
-        ? "0 0 15px rgba(197,160,89,0.4)"
+        ? isCompleted
+          ? "0 0 15px rgba(197,160,89,0.4)"
+          : "0 0 15px rgba(96,165,250,0.25)"
         : "0 4px 12px rgba(0,0,0,0.6)";
 
     return L.divIcon({
@@ -101,7 +113,7 @@ const KonyaMap = () => {
           width: ${size}px;
           height: ${size}px;
           background: ${color};
-          border: 3px solid ${isCompleted ? "#D4AF37" : "#86868B"};
+          border: 3px solid ${borderColor};
           border-radius: 50%;
           box-shadow: ${glowIntensity};
           transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
@@ -125,11 +137,11 @@ const KonyaMap = () => {
             right: -3px;
             width: 12px;
             height: 12px;
-            background: ${isCompleted ? "#00FF00" : "#FFA500"};
+            background: ${dotColor};
             border-radius: 50%;
             border: 2px solid #000000;
-            box-shadow: 0 0 8px ${isCompleted ? "rgba(0,255,0,0.6)" : "rgba(255,165,0,0.6)"};
-            ${!isCompleted ? "animation: blink 2s infinite;" : ""}
+            box-shadow: 0 0 8px ${dotGlow};
+            ${!isCompleted && !isPlanning ? "animation: blink 2s infinite;" : ""}
           "></div>
         </div>
         <style>
@@ -256,7 +268,7 @@ const KonyaMap = () => {
                     {planningCount > 0 && (
                       <>
                         {" • "}
-                        <span className="text-[#D9A441]">
+                        <span className="text-[#8BB8D4]">
                           {planningCount} Planlama
                         </span>
                       </>
@@ -308,10 +320,10 @@ const KonyaMap = () => {
                   onClick={() => navigate("/projeler")}
                   className="flex items-center gap-3 w-full text-left hover:opacity-80 transition-opacity"
                 >
-                  <div className="w-5 h-5 rounded-full bg-[#D9A441] border-2 border-[#F0C35A] relative flex-shrink-0">
-                    <div className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-[#FFD166] border border-[#000000]" />
+                  <div className="w-5 h-5 rounded-full bg-[#374151] border-2 border-[#60A5FA] relative flex-shrink-0">
+                    <div className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-[#60A5FA] border border-[#000000]" />
                   </div>
-                  <span className="text-[#D9A441] text-xs font-light">
+                  <span className="text-[#60A5FA] text-xs font-light">
                     Planlama ({planningProjectsCount})
                   </span>
                 </button>
@@ -405,75 +417,76 @@ const KonyaMap = () => {
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: 30, scale: 0.95 }}
                   transition={{ type: "spring", damping: 25, stiffness: 300 }}
-                  className="absolute bottom-4 left-4 right-4 md:bottom-6 md:left-6 md:right-6 bg-[#0d0d0d] border border-[#C5A059]/20 shadow-[0_20px_60px_rgba(0,0,0,0.8)] z-[1000] overflow-hidden flex flex-col md:flex-row"
+                  className="absolute bottom-3 left-3 right-3 md:bottom-5 md:left-5 md:right-5 bg-[#0d0d0d] border border-[#C5A059]/20 shadow-[0_20px_60px_rgba(0,0,0,0.8)] z-[1000] overflow-hidden flex flex-col"
                   data-testid="project-detail-card"
                 >
-                  {/* Resim — mobilde üstte tam genişlik 16:9, masaüstünde sol %38 */}
-                  <div className="w-full md:w-[38%] md:flex-shrink-0 bg-black">
+                  {/* Görsel — tam genişlik, 16:9 */}
+                  <div className="relative w-full aspect-video flex-shrink-0">
                     <img
                       src={selectedProject.coverImage}
                       alt={selectedProject.title}
-                      className="w-full aspect-video object-cover"
+                      className="absolute inset-0 w-full h-full object-cover"
                       loading="lazy"
                       decoding="async"
                     />
-                  </div>
-
-                  {/* Sağ/alt içerik */}
-                  <div className="flex-1 min-w-0 p-3 md:p-5 flex flex-col justify-between relative">
+                    {/* Kapat butonu */}
                     <button
                       onClick={() => setSelectedProject(null)}
-                      className="absolute top-2 right-2 text-[#6B6B6B] hover:text-[#C5A059] transition-colors z-10 bg-black/70 rounded-full p-1"
+                      className="absolute top-2 right-2 text-white/70 hover:text-[#C5A059] transition-colors z-10 bg-black/60 rounded-full p-1"
                       data-testid="close-project-card"
                     >
-                      <X size={14} />
+                      <X size={13} />
                     </button>
+                  </div>
 
-                    {/* Üst bilgiler */}
-                    <div>
-                      <div className="flex items-start justify-between gap-2 mb-2 pr-6">
-                        <h3 className="text-[#F5F5F7] text-base font-light tracking-tight leading-snug">
-                          {selectedProject.title}
-                        </h3>
-                        <span
-                          className={`flex-shrink-0 px-2.5 py-1 text-xs font-light tracking-wide ${
-                            selectedProject.status === "completed"
-                              ? "bg-[#C5A059]/15 text-[#C5A059] border border-[#C5A059]/30"
-                              : "bg-[#F5F5F7]/10 text-[#F5F5F7] border border-[#F5F5F7]/20"
-                          }`}
-                        >
-                          {selectedProject.statusLabel}
-                        </span>
-                      </div>
+                  {/* İçerik */}
+                  <div className="p-3 md:p-4 flex flex-col gap-1.5">
+                    {/* Başlık + badge */}
+                    <div className="flex items-start justify-between gap-2">
+                      <h3 className="text-[#F5F5F7] text-sm md:text-base font-light tracking-tight leading-snug line-clamp-1">
+                        {selectedProject.title}
+                      </h3>
+                      <span
+                        className={`flex-shrink-0 px-2 py-0.5 text-[10px] font-light tracking-wide ${
+                          selectedProject.status === "completed"
+                            ? "bg-[#C5A059]/15 text-[#C5A059] border border-[#C5A059]/30"
+                            : selectedProject.status === "ongoing"
+                              ? "bg-[#555555]/20 text-[#F5F5F7] border border-[#F5F5F7]/20"
+                              : "bg-[#1E3250]/40 text-[#8BB8D4] border border-[#8BB8D4]/30"
+                        }`}
+                      >
+                        {selectedProject.statusLabel}
+                      </span>
+                    </div>
 
-                      <div className="flex items-center gap-1.5 text-[#C5A059] text-xs tracking-wider uppercase mb-2.5 font-light">
-                        <MapPin size={11} />
-                        <span className="truncate">
-                          {selectedProject.location}
-                        </span>
-                      </div>
+                    {/* Konum */}
+                    <div className="flex items-center gap-1 text-[#C5A059] text-[10px] tracking-widest uppercase font-light">
+                      <MapPin size={10} />
+                      <span>{selectedProject.location}</span>
+                    </div>
 
-                      {selectedProject.shortDescription && (
-                        <p className="text-[#6B6B6B] text-xs leading-relaxed mb-2.5 font-light line-clamp-2">
-                          {selectedProject.shortDescription}
-                        </p>
-                      )}
+                    {/* Kısa açıklama */}
+                    {selectedProject.shortDescription && (
+                      <p className="text-[#6B6B6B] text-xs leading-relaxed line-clamp-2 font-light">
+                        {selectedProject.shortDescription}
+                      </p>
+                    )}
 
-                      <div className="flex items-center gap-2 text-xs font-light text-[#555]">
-                        <span>{selectedProject.units}</span>
-                        <span>•</span>
-                        <span>{selectedProject.year}</span>
-                      </div>
+                    {/* Birim • Yıl */}
+                    <div className="flex items-center gap-2 text-[11px] font-light text-[#555]">
+                      <span>{selectedProject.units}</span>
+                      <span>•</span>
+                      <span>{selectedProject.year}</span>
                     </div>
 
                     {/* Buton */}
                     <button
-                      onClick={() => handleProjectNavigate(selectedProject.id)}
-                      className="w-full mt-4 bg-[#C5A059] hover:bg-[#D4AF37] text-black px-4 py-2.5 text-xs font-medium tracking-wide transition-all duration-300 flex items-center justify-center gap-2"
+                      onClick={() => handleProjectNavigate(selectedProject.slug || selectedProject.id)}
+                      className="w-full mt-0.5 bg-[#C5A059] hover:bg-[#D4AF37] text-black px-4 py-2.5 text-xs font-medium tracking-wide transition-all duration-300 flex items-center justify-center gap-2"
                       data-testid="project-detail-button"
                     >
                       Proje Detaylarını Gör
-                      <ArrowRight size={14} />
+                      <ArrowRight size={13} />
                     </button>
                   </div>
                 </motion.div>

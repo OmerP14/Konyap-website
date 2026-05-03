@@ -142,7 +142,13 @@ const ProjectsPage = () => {
                     Mağaza / Dükkan: {featuredProject.shopCount}
                   </span>
                 )}
-                <span className="bg-[#C5A059]/90 text-black px-2 py-0.5 md:px-3 md:py-1 text-[10px] md:text-xs font-medium">
+                <span className={`px-2 py-0.5 md:px-3 md:py-1 text-[10px] md:text-xs font-medium ${
+                  featuredProject.status === "completed"
+                    ? "bg-[#C5A059]/90 text-black"
+                    : featuredProject.status === "ongoing"
+                      ? "bg-[#555555]/90 text-[#F5F5F7]"
+                      : "bg-[#1E3250]/90 text-[#8BB8D4]"
+                }`}>
                   {featuredProject.statusLabel}
                 </span>
               </div>
@@ -249,8 +255,8 @@ const ProjectsPage = () => {
                     status === "completed"
                       ? "bg-[#C5A059]/90 text-black"
                       : status === "ongoing"
-                        ? "bg-[#F5F5F7]/90 text-black"
-                        : "bg-[#333]/90 text-[#F5F5F7]";
+                        ? "bg-[#555555]/90 text-[#F5F5F7]"
+                        : "bg-[#1E3250]/90 text-[#8BB8D4]";
 
                   return (
                     <motion.div

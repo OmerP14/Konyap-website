@@ -1,5 +1,3 @@
-import { Thumb } from "@radix-ui/react-scroll-area";
-
 // Project data - simplified for homepage and projects page
 export const projectsData = [
   {
@@ -16,7 +14,7 @@ export const projectsData = [
     units: "3+1 / 4+1 Villa Seçenekleri",
     area: "2.000 m²",
     type: "Villa",
-    address: "Selçuklu/Konya",
+    address: "Hocacihan Hacılar, Katar Sk. 42080",
     coordinates: [37.88800095484222, 32.43447459549108],
     shortDescription:
       "Meramda butik villa konseptiyle lüks ve konforu bir araya getiren özel yaşam alanları.",
@@ -205,7 +203,7 @@ export const projectsData = [
       "Meram'da 70 daire ve 10 ticari alan içeren modern kooperatif projesi. Konyap Mühendislik Konya inşaat projeleri.",
     title: "Meram Kent Konut Yapı Kooperatifi",
     status: "planning",
-    statusLabel: "Devam Ediyor",
+    statusLabel: "Planlama",
     location: "Meram",
     year: "2026",
     units: "70 daire + 10 Ticari",

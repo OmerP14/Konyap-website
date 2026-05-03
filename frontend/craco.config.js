@@ -37,7 +37,7 @@ let webpackConfig = {
       "@": path.resolve(__dirname, "src"),
     },
     configure: (webpackConfig) => {
-      // Add ignored patterns to reduce watched directories
+      // Reduce watched directories
       webpackConfig.watchOptions = {
         ...webpackConfig.watchOptions,
         ignored: [
@@ -49,6 +49,40 @@ let webpackConfig = {
           "**/public/**",
         ],
       };
+
+      // Production: split heavy vendor chunks so browsers can cache them separately
+      if (!isDevServer) {
+        webpackConfig.optimization = {
+          ...webpackConfig.optimization,
+          splitChunks: {
+            chunks: "all",
+            cacheGroups: {
+              // Framer Motion kendi chunk'ında — büyük ama nadiren değişir
+              framerMotion: {
+                test: /[\\/]node_modules[\\/]framer-motion[\\/]/,
+                name: "vendor-framer",
+                chunks: "all",
+                priority: 30,
+              },
+              // Leaflet harita kütüphanesi ayrı chunk
+              leaflet: {
+                test: /[\\/]node_modules[\\/](leaflet|react-leaflet)[\\/]/,
+                name: "vendor-leaflet",
+                chunks: "all",
+                priority: 25,
+              },
+              // Geri kalan node_modules
+              vendors: {
+                test: /[\\/]node_modules[\\/]/,
+                name: "vendors",
+                chunks: "all",
+                priority: 10,
+                reuseExistingChunk: true,
+              },
+            },
+          },
+        };
+      }
 
       // Add health check plugin to webpack if enabled
       if (config.enableHealthCheck && healthPluginInstance) {

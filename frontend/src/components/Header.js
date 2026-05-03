@@ -78,6 +78,8 @@ const Header = () => {
               src="/images/1-logo/yatay/Beyaz.png"
               alt="Konyap Mühendislik Konya İnşaat"
               className="h-12 md:h-16 w-auto object-contain"
+              loading="eager"
+              decoding="async"
               style={{
                 filter:
                   "drop-shadow(0 1px 6px rgba(0,0,0,0.85)) drop-shadow(0 0px 16px rgba(0,0,0,0.6)) drop-shadow(0 0px 3px rgba(0,0,0,0.9))",
@@ -188,6 +190,8 @@ const Header = () => {
                 <img
                   src="/images/1-logo/dikey/Renkli 2.png"
                   alt="Konyap Mühendislik Konya İnşaat"
+                  loading="eager"
+                  decoding="async"
                   style={{ height: 44, width: "auto", objectFit: "contain" }}
                 />
               </Link>

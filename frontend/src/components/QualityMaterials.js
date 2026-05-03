@@ -30,6 +30,8 @@ const QualityMaterials = () => {
               src="https://images.unsplash.com/photo-1556761175-129418cb2dfe?auto=format&fit=crop&w=1200&q=80"
               alt="Premium Materials"
               className="w-full h-full object-cover"
+              loading="lazy"
+              decoding="async"
             />
             <div className="absolute inset-0 bg-gradient-to-r from-[#111111] via-transparent to-transparent" />
           </motion.div>

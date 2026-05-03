@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import Footer from "@/components/Footer";
 import SeoMeta from "@/components/SeoMeta";
+import { supabase } from "@/lib/supabaseClient";
 
 const DreamsPage = () => {
   const [formData, setFormData] = useState({
@@ -23,16 +24,113 @@ const DreamsPage = () => {
     description: "",
   });
   const [submitted, setSubmitted] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
 
-  const handleChange = (e) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
-  };
-
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    setSubmitted(true);
-    setTimeout(() => {
-      setSubmitted(false);
+    setLoading(true);
+    setError("");
+
+    try {
+      if (supabase) {
+        const { error: sbError } = await supabase.from("contact_messages").insert([
+          {
+            name: formData.name,
+            email: formData.email || null,
+            phone: formData.phone || null,
+            message: `Proje Tipi: ${formData.projectType || "Belirtilmedi"}\nBütçe: ${formData.budget || "Belirtilmedi"}\nKonum: ${formData.location || "Belirtilmedi"}\n\nAçıklama:\n${formData.description}`,
+          },
+        ]);
+        if (sbError) throw sbError;
+      } else {
+        console.warn(
+          "Supabase is not configured. Skipping contact_messages insert."
+        );
+      }
+
+      const emailHtml = `
+<div style="font-family:Arial,Helvetica,sans-serif;max-width:600px;margin:0 auto;background:#f4f4f4;padding:24px;">
+  <div style="background:#1a1a1a;border-radius:8px 8px 0 0;padding:28px 32px;text-align:center;">
+    <p style="margin:0 0 4px;font-size:11px;letter-spacing:3px;color:#C5A059;text-transform:uppercase;">Konyap Mühendislik</p>
+    <h1 style="margin:0;font-size:22px;font-weight:600;color:#ffffff;line-height:1.3;">Web Sitenizden Yeni Dreams Talebi Var</h1>
+    <p style="margin:8px 0 0;font-size:13px;color:#888888;">konyapmuhendislik.com üzerinden gönderildi</p>
+  </div>
+  <div style="background:#ffffff;border-radius:0 0 8px 8px;padding:32px;">
+    <p style="margin:0 0 24px;font-size:14px;color:#555;line-height:1.6;">
+      Merhaba,<br>
+      Aşağıda Dreams sayfasındaki formu dolduran kişinin bilgileri ve proje isteği yer almaktadır.
+    </p>
+    <table style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom:24px;">
+      <tr>
+        <td style="padding:12px 16px;background:#fafafa;border:1px solid #ebebeb;color:#888;font-weight:bold;width:130px;vertical-align:top;">👤 Ad Soyad</td>
+        <td style="padding:12px 16px;background:#fafafa;border:1px solid #ebebeb;color:#1a1a1a;font-weight:600;">${formData.name}</td>
+      </tr>
+      <tr>
+        <td style="padding:12px 16px;border:1px solid #ebebeb;color:#888;font-weight:bold;vertical-align:top;">✉️ E-posta</td>
+        <td style="padding:12px 16px;border:1px solid #ebebeb;color:#1a1a1a;">
+          ${formData.email ? `<a href="mailto:${formData.email}" style="color:#C5A059;text-decoration:none;">${formData.email}</a>` : '<span style="color:#aaa;">Belirtilmedi</span>'}
+        </td>
+      </tr>
+      <tr>
+        <td style="padding:12px 16px;background:#fafafa;border:1px solid #ebebeb;color:#888;font-weight:bold;vertical-align:top;">📞 Telefon</td>
+        <td style="padding:12px 16px;background:#fafafa;border:1px solid #ebebeb;color:#1a1a1a;">
+          ${formData.phone ? `<a href="tel:${formData.phone}" style="color:#C5A059;text-decoration:none;">${formData.phone}</a>` : '<span style="color:#aaa;">Belirtilmedi</span>'}
+        </td>
+      </tr>
+      <tr>
+        <td style="padding:12px 16px;border:1px solid #ebebeb;color:#888;font-weight:bold;vertical-align:top;">🏷️ Proje Tipi</td>
+        <td style="padding:12px 16px;border:1px solid #ebebeb;color:#1a1a1a;">${formData.projectType || "Belirtilmedi"}</td>
+      </tr>
+      <tr>
+        <td style="padding:12px 16px;background:#fafafa;border:1px solid #ebebeb;color:#888;font-weight:bold;vertical-align:top;">💰 Bütçe</td>
+        <td style="padding:12px 16px;background:#fafafa;border:1px solid #ebebeb;color:#1a1a1a;">${formData.budget || "Belirtilmedi"}</td>
+      </tr>
+      <tr>
+        <td style="padding:12px 16px;border:1px solid #ebebeb;color:#888;font-weight:bold;vertical-align:top;">📍 Konum</td>
+        <td style="padding:12px 16px;border:1px solid #ebebeb;color:#1a1a1a;">${formData.location || "Belirtilmedi"}</td>
+      </tr>
+    </table>
+    <div style="margin-bottom:8px;">
+      <p style="margin:0 0 8px;font-size:13px;font-weight:bold;color:#888;text-transform:uppercase;letter-spacing:1px;">💬 Proje Açıklaması</p>
+      <div style="background:#f9f7f3;border-left:4px solid #C5A059;border-radius:4px;padding:16px 20px;font-size:15px;color:#1a1a1a;line-height:1.7;white-space:pre-wrap;">${formData.description}</div>
+    </div>
+  </div>
+  <div style="text-align:center;padding:20px 0 4px;">
+    <p style="margin:0;font-size:12px;color:#aaaaaa;">
+      Bu e-posta <strong>konyapmuhendislik.com</strong> web sitesindeki Dreams formu aracılığıyla otomatik olarak oluşturulmuştur.
+    </p>
+  </div>
+</div>`.trim();
+
+      const fsBody = new URLSearchParams();
+      fsBody.append("_subject", "Konyap Mühendislik - Yeni Dreams Talebi");
+      if (formData.email) {
+        fsBody.append("_replyto", formData.email);
+      }
+      fsBody.append("_html", emailHtml);
+      fsBody.append("name", formData.name);
+      fsBody.append("email", formData.email || "Belirtilmedi");
+      fsBody.append("phone", formData.phone || "Belirtilmedi");
+      fsBody.append("projectType", formData.projectType || "Belirtilmedi");
+      fsBody.append("budget", formData.budget || "Belirtilmedi");
+      fsBody.append("location", formData.location || "Belirtilmedi");
+      fsBody.append("message", formData.description || "Belirtilmedi");
+
+      const fsRes = await fetch("https://formspree.io/f/mojygeny", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/x-www-form-urlencoded",
+          Accept: "application/json",
+        },
+        body: fsBody.toString(),
+      });
+      if (!fsRes.ok) {
+        const fsData = await fsRes.json().catch(() => ({}));
+        throw new Error(fsData?.error || fsData?.message || "Mail gönderilemedi, lütfen tekrar deneyin.");
+      }
+
+      setSubmitted(true);
       setFormData({
         name: "",
         phone: "",
@@ -42,7 +140,16 @@ const DreamsPage = () => {
         location: "",
         description: "",
       });
-    }, 4000);
+      setTimeout(() => setSubmitted(false), 5000);
+    } catch (err) {
+      setError(err?.message || "Mesaj gönderilirken hata oluştu.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleChange = (e) => {
+    setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
   const dreamCategories = [
@@ -298,6 +405,7 @@ const DreamsPage = () => {
                     alt={item.title}
                     className="w-full h-full object-cover image-hover-zoom"
                     loading="lazy"
+                    decoding="async"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
                   <div className="absolute bottom-4 left-4 right-4">
@@ -538,15 +646,29 @@ const DreamsPage = () => {
 
                   <button
                     type="submit"
+                    disabled={loading}
                     data-testid="dreams-submit-button"
-                    className="w-full group flex items-center justify-center gap-3 bg-[#C5A059] hover:bg-[#D4AF37] text-black py-4 text-sm font-medium transition-all duration-200 hover:scale-[1.02]"
+                    className={`w-full group flex items-center justify-center gap-3 ${loading ? "bg-[#8f7a4f] cursor-not-allowed" : "bg-[#C5A059] hover:bg-[#D4AF37]"} text-black py-4 text-sm font-medium transition-all duration-200 ${loading ? "" : "hover:scale-[1.02]"}`}
                   >
-                    Hayalimi Paylaş
+                    {loading ? "Gönderiliyor..." : "Hayalimi Paylaş"}
                     <ArrowRight
                       size={16}
                       className="group-hover:translate-x-1 transition-transform duration-300"
                     />
                   </button>
+
+                  {error && (
+                    <motion.div
+                      initial={{ opacity: 0, y: 10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      className="text-center py-4"
+                      data-testid="dreams-error-message"
+                    >
+                      <p className="text-[#ff6b6b] text-sm font-light">
+                        {error}
+                      </p>
+                    </motion.div>
+                  )}
 
                   {submitted && (
                     <motion.div

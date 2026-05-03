@@ -160,6 +160,7 @@ const ServicesPage = () => {
                 alt={service.title}
                 className="w-full h-full object-cover object-center image-hover-zoom"
                 loading="lazy"
+                decoding="async"
               />
               <div
                 className={`absolute inset-0 ${service.reverse ? "bg-gradient-to-l" : "bg-gradient-to-r"} from-transparent via-transparent to-black/30`}

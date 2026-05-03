@@ -199,11 +199,11 @@ export const projectsData = [
   },
   {
     id: 2,
-    slug: "ss-meram-kent-yapi-kooperatifi",
-    seoTitle: "S.S Meram Kent Yapı Kooperatifi Konya | Konyap Mühendislik",
+    slug: "meram-kent-konut-yapi-kooperatifi",
+    seoTitle: "Meram Kent Konut Yapı Kooperatifi Konya | Konyap Mühendislik",
     seoDescription:
       "Meram'da 70 daire ve 10 ticari alan içeren modern kooperatif projesi. Konyap Mühendislik Konya inşaat projeleri.",
-    title: "S.S Meram Kent Yapı Kooperatifi",
+    title: "Meram Kent Konut Yapı Kooperatifi",
     status: "planning",
     statusLabel: "Devam Ediyor",
     location: "Meram",
@@ -216,7 +216,7 @@ export const projectsData = [
     shortDescription:
       "Meram'da 70 daire ve 10 ticari alan içeren modern konut projesi.",
     description:
-      "Yatırım fırsatı sunan S.S Meram Kent Yapı Kooperatifi projesi, Meram'ın gelişen bölgesinde 70 daire ve 10 ticari alan içeren modern bir konut projesidir. Geniş yaşam alanları, şık detayları ve çevre dostu tasarımıyla konforlu bir yaşam sunmayı hedefliyor.",
+      "Yatırım fırsatı sunan Meram Kent Konut Yapı Kooperatifi projesi, Meram'ın gelişen bölgesinde 70 daire ve 10 ticari alan içeren modern bir konut projesidir. Geniş yaşam alanları, şık detayları ve çevre dostu tasarımıyla konforlu bir yaşam sunmayı hedefliyor.",
     coverImage: "/images/5-projeler/S/s.s.png",
     gallery: [
       {

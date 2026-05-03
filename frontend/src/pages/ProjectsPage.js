@@ -269,6 +269,7 @@ const ProjectsPage = () => {
                           alt={`Konyap ${project.title} Konya ${project.type || ""} Projesi`}
                           className="w-full h-full object-cover object-center image-hover-zoom"
                           loading="lazy"
+                          decoding="async"
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent" />
 

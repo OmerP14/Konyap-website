@@ -302,6 +302,8 @@ const LightboxModal = ({ item, onClose }) => {
                 alt="Tam ekran görüntü"
                 onClick={(e) => e.stopPropagation()}
                 className="w-[98vw] h-[95vh] md:w-[96vw] md:h-[94vh] object-contain"
+                loading="lazy"
+                decoding="async"
                 draggable={false}
               />
             )}
@@ -336,6 +338,8 @@ const PlanCard = ({ plan, number, total, compact = false, onImageClick }) => {
           src={plan.image}
           alt={`Kat planı ${number}`}
           className="w-full h-full object-contain p-4"
+          loading="lazy"
+          decoding="async"
         />
         {onImageClick && (
           <span className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity bg-black/60 p-1.5">
@@ -1051,6 +1055,8 @@ const ProjectDetailPage = () => {
               aria-hidden="true"
               alt=""
               className="absolute inset-0 w-full h-full object-cover opacity-50 pointer-events-none"
+              loading="lazy"
+              decoding="async"
               style={{
                 filter: "blur(12px)",
                 transform: "scale(1.08) translateZ(0)",
@@ -1096,6 +1102,8 @@ const ProjectDetailPage = () => {
                   key={`image-${selectedImageIndex}`}
                   src={selectedMedia?.src || project.coverImage}
                   alt={`Konyap ${project.title} Konya ${selectedImageIndex + 1}. görsel`}
+                  loading="lazy"
+                  decoding="async"
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
@@ -1190,6 +1198,8 @@ const ProjectDetailPage = () => {
                   src={media.thumb}
                   alt={`Konyap ${project.title} Konya ${index + 1}. görsel`}
                   className="h-[72px] w-[128px] md:h-[84px] md:w-[150px] object-contain bg-black"
+                  loading="lazy"
+                  decoding="async"
                 />
               )}
             </button>

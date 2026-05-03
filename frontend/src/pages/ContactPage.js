@@ -42,17 +42,23 @@ const ContactPage = () => {
     setLoading(true);
     setError("");
     try {
-      const { error: sbError } = await supabase
-        .from("contact_messages")
-        .insert([
-          {
-            name: formData.name,
-            email: formData.email,
-            phone: formData.phone || null,
-            message: formData.message,
-          },
-        ]);
-      if (sbError) throw sbError;
+      if (supabase) {
+        const { error: sbError } = await supabase
+          .from("contact_messages")
+          .insert([
+            {
+              name: formData.name,
+              email: formData.email,
+              phone: formData.phone || null,
+              message: formData.message,
+            },
+          ]);
+        if (sbError) throw sbError;
+      } else {
+        console.warn(
+          "Supabase is not configured. Skipping contact_messages insert."
+        );
+      }
 
       const emailHtml = `
 <div style="font-family:Arial,Helvetica,sans-serif;max-width:600px;margin:0 auto;background:#f4f4f4;padding:24px;">

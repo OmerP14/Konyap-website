@@ -414,6 +414,8 @@ const KonyaMap = () => {
                       src={selectedProject.coverImage}
                       alt={selectedProject.title}
                       className="w-full aspect-video object-cover"
+                      loading="lazy"
+                      decoding="async"
                     />
                   </div>
 

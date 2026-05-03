@@ -14,6 +14,7 @@ import {
   loadContactPage,
   loadDreamsPage,
   warmRouteChunks,
+  preloadRouteImages,
 } from "@/lib/pageLoaders";
 
 const AboutPage = lazy(loadAboutPage);
@@ -106,13 +107,16 @@ const AnimatedRoutes = () => {
 
 function App() {
   useEffect(() => {
-    let idleId;
-    let timeoutId;
-
     const warm = () => {
       warmRouteChunks();
+      preloadRouteImages();
     };
 
+    // Start preloading as soon as the app mounts so first navigation is faster.
+    warm();
+
+    let idleId;
+    let timeoutId;
     if ("requestIdleCallback" in window) {
       idleId = window.requestIdleCallback(warm, { timeout: 1800 });
     } else {

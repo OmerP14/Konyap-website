@@ -97,6 +97,8 @@ const FeaturedProjects = () => {
                   src={project.coverImage}
                   alt={`Konyap ${project.title} Konya ${project.type || ""} Projesi`}
                   className="w-full h-full object-cover"
+                  loading="lazy"
+                  decoding="async"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
                 {/* Durum etiketi */}

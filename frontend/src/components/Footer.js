@@ -12,6 +12,8 @@ const Footer = () => {
                 src="/images/1-logo/dikey/Beyaz.png"
                 alt="Konyap Mühendislik — Konya İnşaat ve Villa Projeleri"
                 className="h-16 md:h-20 w-auto object-contain"
+                loading="lazy"
+                decoding="async"
               />
             </div>
             <p className="text-[#86868B] text-sm leading-relaxed">

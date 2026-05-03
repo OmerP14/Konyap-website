@@ -213,6 +213,8 @@ const AboutPage = () => {
                 src="/images/3-hakkimizda/malzeme.jpg"
                 alt="Premium Materials"
                 className="w-full h-full object-cover"
+                loading="lazy"
+                decoding="async"
               />
             </motion.div>
 

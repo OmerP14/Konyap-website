@@ -3,6 +3,7 @@ import { ArrowRight } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import Footer from "@/components/Footer";
 import SeoMeta from "@/components/SeoMeta";
+import HeroBackground from "@/components/HeroBackground";
 
 const ServicesPage = () => {
   const navigate = useNavigate();
@@ -106,12 +107,7 @@ const ServicesPage = () => {
         className="relative h-[70vh] flex items-center justify-center overflow-hidden"
         data-testid="services-hero"
       >
-        <div
-          className="absolute inset-0 bg-cover bg-[center_20%]"
-          style={{
-            backgroundImage: "url(/images/4-hizmetler/hizmetler.jpg)",
-          }}
-        />
+        <HeroBackground src="/images/4-hizmetler/hizmetler_opt.webp" position="center 20%" />
         <div className="absolute inset-0 hero-overlay" />
 
         <div className="relative z-10 max-w-[1000px] mx-auto px-6 md:px-12 text-center">

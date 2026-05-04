@@ -12,6 +12,8 @@ import {
 import Footer from "@/components/Footer";
 import SeoMeta from "@/components/SeoMeta";
 import { supabase } from "@/lib/supabaseClient";
+import HeroBackground from "@/components/HeroBackground";
+import OptimizedImage from "@/components/OptimizedImage";
 
 const DreamsPage = () => {
   const [formData, setFormData] = useState({
@@ -227,12 +229,7 @@ const DreamsPage = () => {
         className="relative h-screen flex items-center justify-center overflow-hidden"
         data-testid="dreams-hero"
       >
-        <div
-          className="absolute inset-0 bg-cover bg-[center_20%]"
-          style={{
-            backgroundImage: "url(/images/7-dreams/dreams.jfif)",
-          }}
-        />
+        <HeroBackground src="/images/7-dreams/dreams_opt.webp" position="center 20%" />
         <div className="absolute inset-0 bg-gradient-to-t from-[#050505] via-black/70 to-black/40" />
 
         <div className="relative z-10 max-w-[1000px] mx-auto px-6 md:px-12 text-center">
@@ -400,12 +397,10 @@ const DreamsPage = () => {
                 data-testid={`quality-item-${index}`}
               >
                 <div className="relative h-80 overflow-hidden mb-4">
-                  <img
+                  <OptimizedImage
                     src={item.image}
                     alt={item.title}
                     className="w-full h-full object-cover image-hover-zoom"
-                    loading="lazy"
-                    decoding="async"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
                   <div className="absolute bottom-4 left-4 right-4">

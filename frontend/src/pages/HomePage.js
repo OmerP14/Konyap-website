@@ -7,6 +7,7 @@ import QualityMaterials from "@/components/QualityMaterials";
 import Footer from "@/components/Footer";
 import SeoMeta from "@/components/SeoMeta";
 import OptimizedImage from "@/components/OptimizedImage";
+import HeroBackground from "@/components/HeroBackground";
 
 const KonyaMap = lazy(() => import("@/components/KonyaMap"));
 
@@ -37,14 +38,7 @@ const HomePage = () => {
         className="relative h-screen flex items-center justify-center overflow-hidden"
         data-testid="hero-section"
       >
-        <div
-          className="absolute inset-0 bg-no-repeat"
-          style={{
-            backgroundImage: "url(/images/2-anasayfa/anasayfa.jpg)",
-            backgroundSize: "cover",
-            backgroundPosition: "center center",
-          }}
-        />
+        <HeroBackground src="/images/2-anasayfa/anasayfa_opt.webp" position="center center" />
         <div className="absolute inset-0 hero-overlay" />
 
         <div className="relative z-10 max-w-[1400px] mx-auto px-6 md:px-12 text-center">

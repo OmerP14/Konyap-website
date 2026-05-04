@@ -5,6 +5,8 @@ import { useNavigate } from "react-router-dom";
 import Footer from "@/components/Footer";
 import { projectsData } from "@/data/projects";
 import SeoMeta from "@/components/SeoMeta";
+import HeroBackground from "@/components/HeroBackground";
+import OptimizedImage from "@/components/OptimizedImage";
 
 const STATUS_LABELS = {
   completed: "Tamamlandı",
@@ -54,21 +56,24 @@ const ProjectsPage = () => {
   const activeFilter =
     filters.find((filter) => filter.value === activeFilterValue) || filters[0];
 
+  const featuredProject = projectsData[0];
+
+  // Vitrin her zaman görünür. Grid: "Tümü"da vitrin hariç tümü;
+  // filtre aktifse eşleşen tüm projeler (vitrin de dahil eğer eşleşiyorsa).
+  const gridProjects = activeFilterValue
+    ? projectsData.filter(
+        (p) => normalizeStatus(p.status) === normalizeStatus(activeFilterValue),
+      )
+    : projectsData.filter((p) => p.id !== featuredProject?.id);
+
   const filteredProjects = activeFilterValue
     ? projectsData.filter(
         (project) =>
-          normalizeStatus(project.status) ===
-          normalizeStatus(activeFilterValue),
+          normalizeStatus(project.status) === normalizeStatus(activeFilterValue),
       )
     : projectsData;
 
-  const hasFilteredResults = filteredProjects.length > 0;
-
-  const featuredProject = projectsData[0];
-
-  const gridProjects = filteredProjects.filter(
-    (p) => p.id !== featuredProject?.id,
-  );
+  const hasFilteredResults = gridProjects.length > 0;
 
   const handleFilterChange = (value) => {
     const currentScrollY = window.scrollY;
@@ -100,10 +105,7 @@ const ProjectsPage = () => {
           data-testid="projects-hero"
           onClick={() => navigate(`/projeler/${featuredProject.slug || featuredProject.id}`)}
         >
-          <div
-            className="projects-hero-image absolute inset-0 bg-cover bg-center"
-            style={{ backgroundImage: `url(${featuredProject.coverImage})` }}
-          />
+          <HeroBackground src={featuredProject.coverImage} position="center center" />
           <div className="absolute inset-0 bg-gradient-to-t from-[#050505] via-black/60 to-black/10" />
 
           <div className="projects-hero-content-wrap relative z-10 max-w-[1400px] mx-auto px-5 md:px-12 pb-3 md:pb-20 w-full">
@@ -270,12 +272,10 @@ const ProjectsPage = () => {
                       onClick={() => navigate(`/projeler/${project.slug || project.id}`)}
                     >
                       <div className="relative aspect-video overflow-hidden mb-6">
-                        <img
+                        <OptimizedImage
                           src={project.coverImage}
                           alt={`Konyap ${project.title} Konya ${project.type || ""} Projesi`}
                           className="w-full h-full object-cover object-center image-hover-zoom"
-                          loading="lazy"
-                          decoding="async"
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent" />
 

@@ -7,6 +7,7 @@ import "leaflet/dist/leaflet.css";
 import Footer from "@/components/Footer";
 import SeoMeta from "@/components/SeoMeta";
 import { supabase } from "@/lib/supabaseClient";
+import HeroBackground from "@/components/HeroBackground";
 
 delete L.Icon.Default.prototype._getIconUrl;
 L.Icon.Default.mergeOptions({
@@ -221,12 +222,7 @@ const ContactPage = () => {
         className="relative h-[60vh] flex items-center justify-center overflow-hidden"
         data-testid="contact-hero"
       >
-        <div
-          className="absolute inset-0 bg-cover bg-[center_20%]"
-          style={{
-            backgroundImage: "url(/images/6-iletisim/iletisim.jfif)",
-          }}
-        />
+        <HeroBackground src="/images/6-iletisim/iletisim_opt.webp" position="center 20%" />
         <div className="absolute inset-0 hero-overlay" />
 
         <div className="relative z-10 max-w-[1400px] mx-auto px-6 md:px-12 text-center">

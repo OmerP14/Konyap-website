@@ -15,6 +15,7 @@ import {
   loadDreamsPage,
   warmRouteChunks,
   preloadRouteImages,
+  warmHeroImages,
 } from "@/lib/pageLoaders";
 
 const AboutPage = lazy(loadAboutPage);
@@ -107,10 +108,11 @@ const AnimatedRoutes = () => {
 
 function App() {
   useEffect(() => {
-    // Preload route images immediately (lightweight — just img tags, no JS parse)
     preloadRouteImages();
 
-    // Warm JS chunks only after page is idle — don't compete with hero image
+    // Diğer hero görsellerini 300ms sonra ısıt — ilk hero'nun önceliğini koru
+    const warmImagesId = window.setTimeout(warmHeroImages, 300);
+
     let idleId;
     let timeoutId;
     if ("requestIdleCallback" in window) {
@@ -120,12 +122,9 @@ function App() {
     }
 
     return () => {
-      if (idleId && "cancelIdleCallback" in window) {
-        window.cancelIdleCallback(idleId);
-      }
-      if (timeoutId) {
-        window.clearTimeout(timeoutId);
-      }
+      window.clearTimeout(warmImagesId);
+      if (idleId && "cancelIdleCallback" in window) window.cancelIdleCallback(idleId);
+      if (timeoutId) window.clearTimeout(timeoutId);
     };
   }, []);
 

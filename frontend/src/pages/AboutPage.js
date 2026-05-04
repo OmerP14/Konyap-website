@@ -2,6 +2,8 @@ import { motion } from "framer-motion";
 import { CheckCircle, Ruler, Shield, Award } from "lucide-react";
 import Footer from "@/components/Footer";
 import SeoMeta from "@/components/SeoMeta";
+import HeroBackground from "@/components/HeroBackground";
+import OptimizedImage from "@/components/OptimizedImage";
 
 const AboutPage = () => {
   const principles = [
@@ -59,13 +61,7 @@ const AboutPage = () => {
         className="relative h-[70vh] flex items-center justify-center overflow-hidden"
         data-testid="about-hero"
       >
-        <div
-          className="absolute inset-0 bg-cover"
-          style={{
-            backgroundImage: "url(/images/3-hakkimizda/hakkimizda.jpg)",
-            backgroundPosition: "center 35%",
-          }}
-        />
+        <HeroBackground src="/images/3-hakkimizda/hakkimizda_opt.webp" position="center 35%" />
         <div className="absolute inset-0 hero-overlay" />
 
         <div className="relative z-10 max-w-[1000px] mx-auto px-6 md:px-12 text-center">
@@ -209,12 +205,10 @@ const AboutPage = () => {
               viewport={{ once: true }}
               className="about-material-visual relative h-[600px] overflow-hidden"
             >
-              <img
+              <OptimizedImage
                 src="/images/3-hakkimizda/malzeme.jpg"
                 alt="Premium Materials"
                 className="w-full h-full object-cover"
-                loading="lazy"
-                decoding="async"
               />
             </motion.div>
 

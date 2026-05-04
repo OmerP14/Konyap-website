@@ -40,12 +40,15 @@ const OptimizedImage = ({
       className={className}
       style={{ position: "relative", overflow: "hidden" }}
     >
-      {!isLoaded && (
-        <div
-          className="absolute inset-0 bg-gradient-to-br from-[#1A1A1A] to-[#0A0A0A] animate-pulse"
-          style={{ willChange: "opacity" }}
-        />
-      )}
+      {/* Skeleton: opacity ile kaybolur — DOM'dan aniden kaldırılmaz */}
+      <div
+        className="absolute inset-0 bg-gradient-to-br from-[#1A1A1A] to-[#0A0A0A] animate-pulse pointer-events-none"
+        style={{
+          opacity: isLoaded ? 0 : 1,
+          transition: "opacity 0.5s ease",
+          willChange: "opacity",
+        }}
+      />
       {isInView && (
         <img
           src={src}

@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -60,8 +60,24 @@ const Header = () => {
     "/dreams": loadDreamsPage,
   };
 
+  const heroImageByPath = {
+    "/": "/images/2-anasayfa/anasayfa_opt.webp",
+    "/hakkimizda": "/images/3-hakkimizda/hakkimizda_opt.webp",
+    "/hizmetler": "/images/4-hizmetler/hizmetler_opt.webp",
+    "/iletisim": "/images/6-iletisim/iletisim_opt.webp",
+    "/dreams": "/images/7-dreams/dreams_opt.webp",
+  };
+
+  const preloadedImages = useRef(new Set());
+
   const handlePreload = (path) => {
     preloadByPath[path]?.();
+    const imgSrc = heroImageByPath[path];
+    if (imgSrc && !preloadedImages.current.has(imgSrc)) {
+      preloadedImages.current.add(imgSrc);
+      const img = new Image();
+      img.src = imgSrc;
+    }
   };
 
   return (

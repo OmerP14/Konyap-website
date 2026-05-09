@@ -101,6 +101,36 @@ const ServicesPage = () => {
         description="Konut projeleri, villa, ticari yapılar ve mühendislik danışmanlığı dahil Konyap Mühendislik hizmetlerini inceleyin. Konya'nın güvenilir inşaat firması."
         path="/hizmetler"
         image="/images/4-hizmetler/hizmetler.jpg"
+        schema={{
+          "@context": "https://schema.org",
+          "@type": "Service",
+          "name": "Konya İnşaat ve Mühendislik Hizmetleri",
+          "description": "Konut projeleri, villa, ticari yapılar ve mühendislik danışmanlığı.",
+          "url": "https://konyapmuhendislik.com/hizmetler",
+          "provider": {
+            "@type": "Organization",
+            "name": "Konyap Mühendislik",
+            "url": "https://konyapmuhendislik.com/"
+          },
+          "areaServed": { "@type": "City", "name": "Konya" },
+          "hasOfferCatalog": {
+            "@type": "OfferCatalog",
+            "name": "İnşaat Hizmetleri",
+            "itemListElement": [
+              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Konut Projeleri", "description": "Villa, rezidans ve site projeleri" } },
+              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Ticari Yapılar", "description": "Ofis binaları, plazalar ve alışveriş merkezleri" } },
+              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Mühendislik Hizmetleri", "description": "Statik hesaplama, zemin etüdü, deprem güvenliği" } },
+              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Proje Danışmanlığı", "description": "Anahtar teslim proje yönetimi ve teknik danışmanlık" } }
+            ]
+          },
+          "breadcrumb": {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "Ana Sayfa", "item": "https://konyapmuhendislik.com/" },
+              { "@type": "ListItem", "position": 2, "name": "Hizmetler", "item": "https://konyapmuhendislik.com/hizmetler" }
+            ]
+          }
+        }}
       />
       {/* Hero */}
       <section

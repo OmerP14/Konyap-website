@@ -52,9 +52,24 @@ const AboutPage = () => {
     <div data-testid="about-page">
       <SeoMeta
         title="Hakkımızda | Konyap Mühendislik Konya"
-        description="Konyap Mühendislik'in kalite, güvenlik ve mimari mükemmellik odaklı çalışma prensiplerini keşfedin. Konya'nın güvenilir inşaat firması."
+        description="5 yılı aşkın deneyimiyle Konyap Mühendislik; Konya'da kalite, güvenlik ve mimari mükemmellik odaklı villa ve konut projeleri geliştiren güvenilir inşaat firmasıdır."
         path="/hakkimizda"
         image="/images/3-hakkimizda/hakkimizda.jpg"
+        schema={{
+          "@context": "https://schema.org",
+          "@type": "AboutPage",
+          "name": "Hakkımızda | Konyap Mühendislik Konya",
+          "description": "Konyap Mühendislik'in kalite, güvenlik ve mimari mükemmellik odaklı çalışma prensipleri.",
+          "url": "https://konyapmuhendislik.com/hakkimizda",
+          "inLanguage": "tr-TR",
+          "breadcrumb": {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "Ana Sayfa", "item": "https://konyapmuhendislik.com/" },
+              { "@type": "ListItem", "position": 2, "name": "Hakkımızda", "item": "https://konyapmuhendislik.com/hakkimizda" }
+            ]
+          }
+        }}
       />
       {/* Hero */}
       <section

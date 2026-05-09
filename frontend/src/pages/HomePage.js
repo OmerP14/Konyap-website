@@ -28,11 +28,24 @@ const HomePage = () => {
     <div data-testid="home-page">
       <SeoMeta
         title="Konyap Mühendislik | Konya İnşaat ve Villa Projeleri"
-        description="Konya'da modern konut ve villa projeleri üreten Konyap Mühendislik. Saklı Bahçe, Villa Selver, Konyap Apartmanı ve diğer prestijli projeler."
+        description="Konya'da modern konut ve villa projeleri üreten Konyap Mühendislik. Saklı Bahçe, Villa Selver, Konyap Apartmanı ve diğer prestijli projeler. Meram, Selçuklu, Karatay'da kaliteli inşaat."
         path="/"
         image="/images/2-anasayfa/anasayfa.jpg"
+        schema={{
+          "@context": "https://schema.org",
+          "@type": "WebPage",
+          "name": "Konyap Mühendislik | Konya İnşaat ve Villa Projeleri",
+          "description": "Konya'da modern konut ve villa projeleri üreten Konyap Mühendislik. Saklı Bahçe, Villa Selver, Konyap Apartmanı ve diğer prestijli projeler.",
+          "url": "https://konyapmuhendislik.com/",
+          "inLanguage": "tr-TR",
+          "breadcrumb": {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "Ana Sayfa", "item": "https://konyapmuhendislik.com/" }
+            ]
+          }
+        }}
       />
-      <h1 className="sr-only">Konyap Mühendislik Konya İnşaat Projeleri</h1>
       {/* Hero Section */}
       <section
         className="relative h-screen flex items-center justify-center overflow-hidden"

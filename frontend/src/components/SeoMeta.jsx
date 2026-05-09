@@ -24,6 +24,7 @@ const SeoMeta = ({
   image = DEFAULT_IMAGE,
   type = "website",
   noindex = false,
+  schema = null,
 }) => {
   const normalizedPath = normalizePath(path);
   const canonicalUrl = `${SITE_URL}${normalizedPath}`;
@@ -46,11 +47,16 @@ const SeoMeta = ({
       <meta property="og:description" content={description} />
       <meta property="og:url" content={canonicalUrl} />
       <meta property="og:image" content={imageUrl} />
+      <meta property="og:image:alt" content={title} />
 
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content={title} />
       <meta name="twitter:description" content={description} />
       <meta name="twitter:image" content={imageUrl} />
+      <meta name="twitter:image:alt" content={title} />
+      {schema && (
+        <script type="application/ld+json">{JSON.stringify(schema)}</script>
+      )}
     </Helmet>
   );
 };

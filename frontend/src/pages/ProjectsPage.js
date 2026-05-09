@@ -89,15 +89,29 @@ const ProjectsPage = () => {
     <div data-testid="projects-page">
       <SeoMeta
         title="Konya Villa ve Konut Projeleri | Konyap Mühendislik"
-        description="Konyap Mühendislik tarafından geliştirilen Saklı Bahçe, Villa Selver, Konyap Apartmanı ve tüm konya inşaat projelerini inceleyin."
+        description="Konyap Mühendislik'in geliştirdiği Saklı Bahçe, Villa Selver, Konyap Apartmanı ve tüm Konya inşaat projelerini inceleyin. Meram, Selçuklu ve Karatay'da prestijli projeler."
         path="/projeler"
         image={
           featuredProject?.coverImage ||
           projectsData[0]?.coverImage ||
           "/images/2-anasayfa/anasayfa.jpg"
         }
+        schema={{
+          "@context": "https://schema.org",
+          "@type": "CollectionPage",
+          "name": "Konya Villa ve Konut Projeleri | Konyap Mühendislik",
+          "description": "Konyap Mühendislik tarafından geliştirilen Konya villa ve konut projeleri portföyü.",
+          "url": "https://konyapmuhendislik.com/projeler",
+          "inLanguage": "tr-TR",
+          "breadcrumb": {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "Ana Sayfa", "item": "https://konyapmuhendislik.com/" },
+              { "@type": "ListItem", "position": 2, "name": "Projeler", "item": "https://konyapmuhendislik.com/projeler" }
+            ]
+          }
+        }}
       />
-      <h1 className="sr-only">Konyap Mühendislik Konya Villa ve Konut Projeleri — Saklı Bahçe, Villa Selver, Konyap Apartmanı</h1>
       {/* Hero - Featured Project */}
       {featuredProject && (
         <section
@@ -121,9 +135,9 @@ const ProjectsPage = () => {
               >
                 ÖNE ÇIKAN PROJE
               </p>
-              <h1 className="projects-hero-title font-light text-2xl md:text-6xl lg:text-7xl tracking-tighter text-[#F5F5F7] mb-2 md:mb-4 leading-tight">
+              <h2 className="projects-hero-title font-light text-2xl md:text-6xl lg:text-7xl tracking-tighter text-[#F5F5F7] mb-2 md:mb-4 leading-tight">
                 {featuredProject.title}
-              </h1>
+              </h2>
               <div className="projects-hero-meta flex flex-wrap items-center gap-2 md:gap-6 text-[#86868B] text-xs md:text-sm font-light mb-2 md:mb-6">
                 <span className="flex items-center gap-1.5">
                   <MapPin size={12} className="text-[#C5A059]" />
@@ -203,9 +217,9 @@ const ProjectsPage = () => {
             </p>
             <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
               <div>
-                <h2 className="font-light text-4xl md:text-5xl tracking-tight text-[#F5F5F7]">
+                <h1 className="font-light text-4xl md:text-5xl tracking-tight text-[#F5F5F7]">
                   Tüm Projeler
-                </h2>
+                </h1>
                 <p className="text-[#86868B] text-sm mt-2">
                   {filteredProjects.length} proje görüntüleniyor • Filtre:{" "}
                   <span className="text-[#F5F5F7]">{activeFilter.label}</span>

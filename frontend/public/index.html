@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="theme-color" content="#ffffff" />
+    <meta name="theme-color" content="#050505" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta name="author" content="Konyap Muhendislik" />
     <meta
@@ -48,12 +48,12 @@
       content="https://konyapmuhendislik.com/images/2-anasayfa/anasayfa.jpg"
     />
 
-    <link rel="shortcut icon" href="%PUBLIC_URL%/images/favicon_io/favicon.ico" />
-    <link rel="icon" type="image/png" sizes="32x32" href="%PUBLIC_URL%/images/favicon_io/favicon-32x32.png" />
-    <link rel="icon" type="image/png" sizes="16x16" href="%PUBLIC_URL%/images/favicon_io/favicon-16x16.png" />
-    <link rel="icon" type="image/png" sizes="192x192" href="%PUBLIC_URL%/images/favicon_io/android-chrome-192x192.png" />
-    <link rel="apple-touch-icon" sizes="180x180" href="%PUBLIC_URL%/images/favicon_io/apple-touch-icon.png" />
-    <link rel="manifest" href="%PUBLIC_URL%/images/favicon_io/site.webmanifest" />
+    <link rel="icon" href="%PUBLIC_URL%/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="%PUBLIC_URL%/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="%PUBLIC_URL%/favicon-16x16.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="%PUBLIC_URL%/android-chrome-192x192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="%PUBLIC_URL%/apple-touch-icon.png" />
+    <link rel="manifest" href="%PUBLIC_URL%/site.webmanifest" />
     <link rel="canonical" href="https://konyapmuhendislik.com/" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -130,7 +130,7 @@
         "@type": ["Organization", "LocalBusiness", "RealEstateAgent"],
         "name": "Konyap Mühendislik",
         "url": "https://konyapmuhendislik.com/",
-        "logo": "https://konyapmuhendislik.com/images/1-logo/yatay/Renkli_2.png",
+        "logo": "https://konyapmuhendislik.com/android-chrome-512x512.png",
         "image": "https://konyapmuhendislik.com/images/2-anasayfa/anasayfa.jpg",
         "description": "Konya'da modern konut ve villa projeleri üreten Konyap Mühendislik. Saklı Bahçe, Villa Selver ve diğer prestijli projeler.",
         "email": "konyapmuhendislik@gmail.com",
@@ -214,7 +214,61 @@
     </script>
   </head>
   <body>
-    <noscript>Bu uygulamayı çalıştırmak için JavaScript'i etkinleştirmeniz gerekmektedir.</noscript>
+    <noscript>
+      <style>
+        .ns-wrap{font-family:Arial,sans-serif;max-width:900px;margin:40px auto;padding:0 24px;color:#1a1a1a}
+        .ns-wrap h1{font-size:2rem;margin-bottom:.5rem}
+        .ns-wrap h2{font-size:1.2rem;margin:1.5rem 0 .5rem;color:#8B6914}
+        .ns-wrap p,.ns-wrap li{font-size:1rem;line-height:1.7;color:#444}
+        .ns-wrap ul{padding-left:1.2rem}
+        .ns-wrap a{color:#8B6914;text-decoration:none}
+        .ns-wrap .ns-grid{display:flex;flex-wrap:wrap;gap:24px;margin-top:12px}
+        .ns-wrap .ns-card{flex:1 1 200px;border:1px solid #e0d5c0;padding:16px;border-radius:4px}
+      </style>
+      <div class="ns-wrap">
+        <p><strong>Konyap Mühendislik</strong> — konyapmuhendislik.com</p>
+        <h1>Konya İnşaat ve Villa Projeleri | Konyap Mühendislik</h1>
+        <p>Konya'nın en prestijli lokasyonlarında, mimari mükemmellik ve mühendislik hassasiyetiyle yaşam alanları geliştiriyoruz. 5 yılı aşkın sektör deneyimimizle Meram, Selçuklu ve Karatay'da 50'den fazla aileye güvenli ve konforlu konutlar teslim ettik.</p>
+
+        <h2>Projelerimiz</h2>
+        <div class="ns-grid">
+          <div class="ns-card">
+            <strong><a href="/projeler/sakli-bahce-konya">Saklı Bahçe Butik Villaları</a></strong>
+            <p>Meram'da butik villa konseptiyle tasarlanmış, lüks ve konforu bir arada sunan 8 villalık özel proje. 3+1 / 4+1 seçenekleri. Teslim Edildi.</p>
+          </div>
+          <div class="ns-card">
+            <strong><a href="/projeler/villa-selver-konya">Villa Selver</a></strong>
+            <p>Konya'nın huzurlu ortamında özel villa projesi. Geniş bahçe alanları ve modern mimari anlayışıyla tasarlandı.</p>
+          </div>
+          <div class="ns-card">
+            <strong><a href="/projeler/konyap-apartmani-karatay">Konyap Apartmanı — Karatay</a></strong>
+            <p>Karatay ilçesinde kaliteli malzeme kullanımı ve modern tasarımıyla öne çıkan konut projesi.</p>
+          </div>
+          <div class="ns-card">
+            <strong><a href="/projeler">Tüm Projeler →</a></strong>
+            <p>Tamamlanan, devam eden ve planlama aşamasındaki tüm projelerimizi inceleyin.</p>
+          </div>
+        </div>
+
+        <h2>Hizmetlerimiz</h2>
+        <ul>
+          <li><strong>Konut Projeleri:</strong> Villa, rezidans ve site projeleri — Konya'nın prestijli lokasyonlarında</li>
+          <li><strong>Ticari Yapılar:</strong> A sınıfı ofis binaları, plazalar ve alışveriş kompleksleri</li>
+          <li><strong>Mühendislik Hizmetleri:</strong> Statik hesaplama, zemin etüdü, deprem güvenlik denetimi</li>
+          <li><strong>Proje Danışmanlığı:</strong> Anahtar teslim proje yönetimi, teknik ve hukuki danışmanlık</li>
+        </ul>
+
+        <h2>İletişim</h2>
+        <p>
+          <strong>Adres:</strong> Uluırmak Mah. Dr. Ahmet Özcan Cad. 179A, Meram / Konya 42080<br>
+          <strong>Telefon:</strong> <a href="tel:+905320658519">+90 532 065 85 19</a><br>
+          <strong>E-posta:</strong> <a href="mailto:konyapmuhendislik@gmail.com">konyapmuhendislik@gmail.com</a><br>
+          <strong>Çalışma Saatleri:</strong> Pazartesi – Cumartesi, 09:00 – 18:00
+        </p>
+
+        <p>Bu sayfayı görüntülemek için JavaScript gereklidir. Lütfen tarayıcınızda JavaScript'i etkinleştirin.</p>
+      </div>
+    </noscript>
     <div id="root"></div>
     <!--
       This HTML file is a template.

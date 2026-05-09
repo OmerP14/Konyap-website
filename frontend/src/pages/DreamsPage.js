@@ -220,9 +220,24 @@ const DreamsPage = () => {
     <div data-testid="dreams-page">
       <SeoMeta
         title="Hayalimdeki Proje | Konyap Mühendislik Konya"
-        description="Hayalinizdeki özel villa veya konut projesini Konyap Mühendislik uzmanlığı ile birlikte planlayın ve gerçeğe dönüştürün."
+        description="Hayalinizdeki özel villa veya konut projesini Konyap Mühendislik uzmanlığıyla planlayın. Kişiye özel mimari tasarım ve malzeme seçimiyle Konya'da hayata geçirelim."
         path="/dreams"
         image="/images/7-dreams/dreams.jfif"
+        schema={{
+          "@context": "https://schema.org",
+          "@type": "WebPage",
+          "name": "Hayalimdeki Proje | Konyap Mühendislik Konya",
+          "description": "Hayalinizdeki özel villa veya konut projesini Konyap Mühendislik uzmanlığıyla planlayın.",
+          "url": "https://konyapmuhendislik.com/dreams",
+          "inLanguage": "tr-TR",
+          "breadcrumb": {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "Ana Sayfa", "item": "https://konyapmuhendislik.com/" },
+              { "@type": "ListItem", "position": 2, "name": "Hayalimdeki Proje", "item": "https://konyapmuhendislik.com/dreams" }
+            ]
+          }
+        }}
       />
       {/* Hero */}
       <section
@@ -248,12 +263,12 @@ const DreamsPage = () => {
               }}
               className="mb-8 overflow-visible"
             >
-              <span
+              <h1
                 className="font-signature text-7xl md:text-8xl lg:text-9xl signature-gold signature-glow inline-block"
                 data-testid="dreams-title"
               >
                 Konyap Dreams
-              </span>
+              </h1>
             </motion.div>
 
             <motion.p

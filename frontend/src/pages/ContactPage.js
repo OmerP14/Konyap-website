@@ -213,9 +213,46 @@ const ContactPage = () => {
     <div data-testid="contact-page">
       <SeoMeta
         title="İletişim | Konyap Mühendislik Konya"
-        description="Konyap Mühendislik ile iletişime geçin. Konya villa ve konut projeleri için teklif, bilgi ve randevu taleplerinizi iletin."
+        description="Konyap Mühendislik ile iletişime geçin. Meram/Konya ofisimizden teklif, bilgi ve randevu talepleri için +90 532 065 8519 numaralı hattımızı arayabilir ya da form gönderebilirsiniz."
         path="/iletisim"
         image="/images/6-iletisim/iletisim.jfif"
+        schema={{
+          "@context": "https://schema.org",
+          "@type": "ContactPage",
+          "name": "İletişim | Konyap Mühendislik Konya",
+          "description": "Konyap Mühendislik iletişim bilgileri ve talep formu.",
+          "url": "https://konyapmuhendislik.com/iletisim",
+          "inLanguage": "tr-TR",
+          "mainEntity": {
+            "@type": "LocalBusiness",
+            "name": "Konyap Mühendislik",
+            "telephone": "+905320658519",
+            "email": "konyapmuhendislik@gmail.com",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "Uluırmak Mah. Dr. Ahmet Özcan Cad. 179A",
+              "addressLocality": "Meram",
+              "addressRegion": "Konya",
+              "postalCode": "42080",
+              "addressCountry": "TR"
+            },
+            "openingHoursSpecification": [
+              {
+                "@type": "OpeningHoursSpecification",
+                "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],
+                "opens": "09:00",
+                "closes": "18:00"
+              }
+            ]
+          },
+          "breadcrumb": {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "Ana Sayfa", "item": "https://konyapmuhendislik.com/" },
+              { "@type": "ListItem", "position": 2, "name": "İletişim", "item": "https://konyapmuhendislik.com/iletisim" }
+            ]
+          }
+        }}
       />
       {/* Hero */}
       <section
@@ -232,12 +269,12 @@ const ContactPage = () => {
             transition={{ duration: 0.8 }}
           >
             <h1 className="font-light text-5xl md:text-6xl tracking-tighter text-[#F5F5F7] mb-4">
-              İletişim
+              Konyap Mühendislik ile İletişime Geçin
             </h1>
             <p className="text-[#86868B] text-base md:text-lg">
-              Bir telefon kadar yakın, bir tık kadar kolay. Sorularınız, proje
-              talepleriniz veya işbirliği fırsatları için bizimle iletişime
-              geçmekten çekinmeyin.
+              Bir telefon kadar yakın, bir tık kadar kolay. Konya villa ve konut
+              projeleri hakkında sorularınız, teklif talepleriniz veya randevu
+              almak için bizimle iletişime geçmekten çekinmeyin.
             </p>
           </motion.div>
         </div>

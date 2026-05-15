@@ -2,75 +2,75 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://konyapmuhendislik.com/</loc>
-    <lastmod>2026-05-10</lastmod>
+    <lastmod>2026-05-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://konyapmuhendislik.com/hakkimizda</loc>
-    <lastmod>2026-05-10</lastmod>
+    <lastmod>2026-05-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://konyapmuhendislik.com/hizmetler</loc>
-    <lastmod>2026-05-10</lastmod>
+    <lastmod>2026-05-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://konyapmuhendislik.com/projeler</loc>
-    <lastmod>2026-05-10</lastmod>
+    <lastmod>2026-05-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://konyapmuhendislik.com/projeler/sakli-bahce-konya</loc>
-    <lastmod>2026-05-10</lastmod>
+    <lastmod>2026-05-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://konyapmuhendislik.com/projeler/ss-meram-kent-yapi-kooperatifi</loc>
-    <lastmod>2026-05-10</lastmod>
+    <lastmod>2026-05-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://konyapmuhendislik.com/projeler/villa-selver-konya</loc>
-    <lastmod>2026-05-10</lastmod>
+    <lastmod>2026-05-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://konyapmuhendislik.com/projeler/villa-konyap-meram</loc>
-    <lastmod>2026-05-10</lastmod>
+    <lastmod>2026-05-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://konyapmuhendislik.com/projeler/konyap-apartmani-karatay</loc>
-    <lastmod>2026-05-10</lastmod>
+    <lastmod>2026-05-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <!-- YENİ PROJE EKLEDİĞİNDE BURAYA KOPYALA (slug = projects.js'deki slug alanı):
   <url>
     <loc>https://konyapmuhendislik.com/projeler/PROJE-SLUG</loc>
-    <lastmod>2026-05-10</lastmod>
+    <lastmod>2026-05-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   -->
   <url>
     <loc>https://konyapmuhendislik.com/iletisim</loc>
-    <lastmod>2026-05-10</lastmod>
+    <lastmod>2026-05-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://konyapmuhendislik.com/dreams</loc>
-    <lastmod>2026-05-10</lastmod>
+    <lastmod>2026-05-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>

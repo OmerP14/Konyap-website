@@ -2,7 +2,7 @@ import { useState, useEffect, useCallback, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useNavigate } from "react-router-dom";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { projectsData } from "@/data/projects";
+import { useProjects } from "@/hooks/useProjects";
 
 const FeaturedProjects = () => {
   const navigate = useNavigate();
@@ -10,7 +10,7 @@ const FeaturedProjects = () => {
   const [hovered, setHovered] = useState(false);
   const [direction, setDirection] = useState(1);
   const timerRef = useRef(null);
-  const projects = projectsData;
+  const { projects } = useProjects();
   const total = projects.length;
 
   const go = useCallback(

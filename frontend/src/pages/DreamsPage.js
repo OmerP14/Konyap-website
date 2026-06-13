@@ -36,18 +36,21 @@ const DreamsPage = () => {
 
     try {
       if (supabase) {
-        const { error: sbError } = await supabase.from("contact_messages").insert([
+        const { error: sbError } = await supabase.from("dream_requests").insert([
           {
-            name: formData.name,
-            email: formData.email || null,
-            phone: formData.phone || null,
-            message: `Proje Tipi: ${formData.projectType || "Belirtilmedi"}\nBütçe: ${formData.budget || "Belirtilmedi"}\nKonum: ${formData.location || "Belirtilmedi"}\n\nAçıklama:\n${formData.description}`,
+            name:         formData.name,
+            email:        formData.email        || null,
+            phone:        formData.phone        || null,
+            project_type: formData.projectType  || null,
+            budget:       formData.budget       || null,
+            location:     formData.location     || null,
+            description:  formData.description  || null,
           },
         ]);
         if (sbError) throw sbError;
       } else {
         console.warn(
-          "Supabase is not configured. Skipping contact_messages insert."
+          "Supabase is not configured. Skipping dream_requests insert."
         );
       }
 
@@ -144,7 +147,12 @@ const DreamsPage = () => {
       });
       setTimeout(() => setSubmitted(false), 5000);
     } catch (err) {
-      setError(err?.message || "Mesaj gönderilirken hata oluştu.");
+      const msg = err?.message || "";
+      if (!navigator.onLine || msg.toLowerCase().includes("fetch") || msg.toLowerCase().includes("network")) {
+        setError("İnternet bağlantısı sorunu yaşandı. Lütfen bağlantınızı kontrol edip tekrar deneyin.");
+      } else {
+        setError("Talebiniz gönderilemedi. Lütfen kısa bir süre bekleyip tekrar deneyin veya bizi telefonla arayın.");
+      }
     } finally {
       setLoading(false);
     }
@@ -586,6 +594,7 @@ const DreamsPage = () => {
                         <option value="villa">Villa / Müstakil Ev</option>
                         <option value="apartment">Daire / Rezidans</option>
                         <option value="commercial">Ticari Mekan</option>
+                        <option value="site">Site</option>
                         <option value="renovation">Renovasyon / Tadilat</option>
                         <option value="other">Diğer</option>
                       </select>

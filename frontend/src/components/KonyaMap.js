@@ -13,7 +13,7 @@ import {
 } from "lucide-react";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
-import { projectsData } from "../data/projects";
+import { useProjects } from "@/hooks/useProjects";
 
 const KONYA_CENTER = [37.8667, 32.4833];
 const INITIAL_MAP_ZOOM = 11.7;
@@ -67,18 +67,19 @@ const MapControls = () => {
 };
 
 const KonyaMap = () => {
+  const { projects } = useProjects();
   const [selectedProject, setSelectedProject] = useState(null);
   const [hoveredMarker, setHoveredMarker] = useState(null);
   const navigate = useNavigate();
 
   const konyaCenter = KONYA_CENTER;
-  const completedProjectsCount = projectsData.filter(
+  const completedProjectsCount = projects.filter(
     (project) => project.status === "completed",
   ).length;
-  const ongoingProjectsCount = projectsData.filter(
+  const ongoingProjectsCount = projects.filter(
     (project) => project.status === "ongoing",
   ).length;
-  const planningProjectsCount = projectsData.filter(
+  const planningProjectsCount = projects.filter(
     (project) => project.status === "planning",
   ).length;
 
@@ -224,7 +225,7 @@ const KonyaMap = () => {
             </h3>
 
             {["Meram", "Selçuklu", "Karatay"].map((district, index) => {
-              const districtProjects = projectsData.filter(
+              const districtProjects = projects.filter(
                 (p) => p.location === district,
               );
               const completedCount = districtProjects.filter(
@@ -377,7 +378,7 @@ const KonyaMap = () => {
 
                 <MapControls />
 
-                {projectsData.map((project) => (
+                {projects.map((project) => (
                   <Marker
                     key={project.id}
                     position={project.coordinates}
@@ -407,91 +408,85 @@ const KonyaMap = () => {
                   </Marker>
                 ))}
               </MapContainer>
-            </div>
 
-            {/* Premium Project Details Card */}
-            <AnimatePresence>
-              {selectedProject && (
-                <motion.div
-                  initial={{ opacity: 0, y: 30, scale: 0.95 }}
-                  animate={{ opacity: 1, y: 0, scale: 1 }}
-                  exit={{ opacity: 0, y: 30, scale: 0.95 }}
-                  transition={{ type: "spring", damping: 25, stiffness: 300 }}
-                  className="absolute bottom-3 left-3 right-3 md:bottom-5 md:left-5 md:right-5 bg-[#0d0d0d] border border-[#C5A059]/20 shadow-[0_20px_60px_rgba(0,0,0,0.8)] z-[1000] overflow-hidden flex flex-col"
-                  data-testid="project-detail-card"
-                >
-                  {/* Görsel — tam genişlik, 16:9 */}
-                  <div className="relative w-full aspect-video flex-shrink-0">
-                    <img
-                      src={selectedProject.coverImage}
-                      alt={selectedProject.title}
-                      className="absolute inset-0 w-full h-full object-cover"
-                      loading="lazy"
-                      decoding="async"
-                    />
-                    {/* Kapat butonu */}
-                    <button
-                      onClick={() => setSelectedProject(null)}
-                      className="absolute top-2 right-2 text-white/70 hover:text-[#C5A059] transition-colors z-10 bg-black/60 rounded-full p-1"
-                      data-testid="close-project-card"
-                    >
-                      <X size={13} />
-                    </button>
-                  </div>
-
-                  {/* İçerik */}
-                  <div className="p-3 md:p-4 flex flex-col gap-1.5">
-                    {/* Başlık + badge */}
-                    <div className="flex items-start justify-between gap-2">
-                      <h3 className="text-[#F5F5F7] text-sm md:text-base font-light tracking-tight leading-snug line-clamp-1">
-                        {selectedProject.title}
-                      </h3>
-                      <span
-                        className={`flex-shrink-0 px-2 py-0.5 text-[10px] font-light tracking-wide ${
-                          selectedProject.status === "completed"
-                            ? "bg-[#C5A059]/15 text-[#C5A059] border border-[#C5A059]/30"
-                            : selectedProject.status === "ongoing"
-                              ? "bg-[#555555]/20 text-[#F5F5F7] border border-[#F5F5F7]/20"
-                              : "bg-[#1E3250]/40 text-[#8BB8D4] border border-[#8BB8D4]/30"
-                        }`}
+              {/* Project popup — child of the overflow-hidden map box, can never escape it */}
+              <AnimatePresence>
+                {selectedProject && (
+                  <motion.div
+                    initial={{ opacity: 0, y: 20, scale: 0.97 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    exit={{ opacity: 0, y: 20, scale: 0.97 }}
+                    transition={{ type: "spring", damping: 25, stiffness: 300 }}
+                    className="absolute bottom-4 left-4 right-4 bg-[#0d0d0d] border border-[#C5A059]/20 shadow-[0_20px_60px_rgba(0,0,0,0.8)] z-[1000] overflow-hidden flex flex-col md:flex-row"
+                    data-testid="project-detail-card"
+                  >
+                    {/* Görsel — aspect-video (16:9) scales with card width */}
+                    <div className="relative w-full aspect-video flex-shrink-0 md:w-64 md:aspect-auto md:self-stretch">
+                      <img
+                        src={selectedProject.coverImage}
+                        alt={selectedProject.title}
+                        className="absolute inset-0 w-full h-full object-cover object-center"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                      <button
+                        onClick={() => setSelectedProject(null)}
+                        className="absolute top-2 right-2 text-white/70 hover:text-[#C5A059] transition-colors z-10 bg-black/60 rounded-full p-1"
+                        data-testid="close-project-card"
                       >
-                        {selectedProject.statusLabel}
-                      </span>
+                        <X size={13} />
+                      </button>
                     </div>
 
-                    {/* Konum */}
-                    <div className="flex items-center gap-1 text-[#C5A059] text-[10px] tracking-widest uppercase font-light">
-                      <MapPin size={10} />
-                      <span>{selectedProject.location}</span>
+                    {/* İçerik */}
+                    <div className="p-3 md:p-4 flex flex-col gap-1.5 flex-1">
+                      <div className="flex items-start justify-between gap-2">
+                        <h3 className="text-[#F5F5F7] text-sm md:text-base font-light tracking-tight leading-snug line-clamp-1">
+                          {selectedProject.title}
+                        </h3>
+                        <span
+                          className={`flex-shrink-0 px-2 py-0.5 text-[10px] font-light tracking-wide ${
+                            selectedProject.status === "completed"
+                              ? "bg-[#C5A059]/15 text-[#C5A059] border border-[#C5A059]/30"
+                              : selectedProject.status === "ongoing"
+                                ? "bg-[#555555]/20 text-[#F5F5F7] border border-[#F5F5F7]/20"
+                                : "bg-[#1E3250]/40 text-[#8BB8D4] border border-[#8BB8D4]/30"
+                          }`}
+                        >
+                          {selectedProject.statusLabel}
+                        </span>
+                      </div>
+
+                      <div className="flex items-center gap-1 text-[#C5A059] text-[10px] tracking-widest uppercase font-light">
+                        <MapPin size={10} />
+                        <span>{selectedProject.location}</span>
+                      </div>
+
+                      {selectedProject.shortDescription && (
+                        <p className="text-[#6B6B6B] text-xs leading-relaxed line-clamp-2 font-light">
+                          {selectedProject.shortDescription}
+                        </p>
+                      )}
+
+                      <div className="flex items-center gap-2 text-[11px] font-light text-[#555]">
+                        <span>{selectedProject.units}</span>
+                        <span>•</span>
+                        <span>{selectedProject.year}</span>
+                      </div>
+
+                      <button
+                        onClick={() => handleProjectNavigate(selectedProject.slug || selectedProject.id)}
+                        className="w-full mt-0.5 bg-[#C5A059] hover:bg-[#D4AF37] text-black px-4 py-2.5 text-xs font-medium tracking-wide transition-all duration-300 flex items-center justify-center gap-2"
+                        data-testid="project-detail-button"
+                      >
+                        Proje Detaylarını Gör
+                        <ArrowRight size={13} />
+                      </button>
                     </div>
-
-                    {/* Kısa açıklama */}
-                    {selectedProject.shortDescription && (
-                      <p className="text-[#6B6B6B] text-xs leading-relaxed line-clamp-2 font-light">
-                        {selectedProject.shortDescription}
-                      </p>
-                    )}
-
-                    {/* Birim • Yıl */}
-                    <div className="flex items-center gap-2 text-[11px] font-light text-[#555]">
-                      <span>{selectedProject.units}</span>
-                      <span>•</span>
-                      <span>{selectedProject.year}</span>
-                    </div>
-
-                    {/* Buton */}
-                    <button
-                      onClick={() => handleProjectNavigate(selectedProject.slug || selectedProject.id)}
-                      className="w-full mt-0.5 bg-[#C5A059] hover:bg-[#D4AF37] text-black px-4 py-2.5 text-xs font-medium tracking-wide transition-all duration-300 flex items-center justify-center gap-2"
-                      data-testid="project-detail-button"
-                    >
-                      Proje Detaylarını Gör
-                      <ArrowRight size={13} />
-                    </button>
-                  </div>
-                </motion.div>
-              )}
-            </AnimatePresence>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
           </motion.div>
         </div>
 

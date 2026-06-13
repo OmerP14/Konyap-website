@@ -1,0 +1,24 @@
+name: Supabase Heartbeat
+
+on:
+  schedule:
+    - cron: "0 9 * * 1"  # Her Pazartesi 09:00 UTC
+    - cron: "0 9 * * 4"  # Her Perşembe 09:00 UTC
+  workflow_dispatch:       # Manuel tetikleme
+
+jobs:
+  heartbeat:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Supabase
+        run: |
+          STATUS=$(curl -s -o /dev/null -w "%{http_code}" \
+            "${{ secrets.SUPABASE_URL }}/rest/v1/projects?select=id&limit=1" \
+            -H "apikey: ${{ secrets.SUPABASE_ANON_KEY }}" \
+            -H "Authorization: Bearer ${{ secrets.SUPABASE_ANON_KEY }}")
+          echo "HTTP status: $STATUS"
+          if [ "$STATUS" != "200" ]; then
+            echo "Heartbeat failed with status $STATUS"
+            exit 1
+          fi
+          echo "Supabase is alive."

@@ -30,8 +30,15 @@ import { MapContainer, TileLayer, Marker, Popup, useMap } from "react-leaflet";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import Footer from "@/components/Footer";
-import { projectsData } from "@/data/projects";
+import { useProjects } from "@/hooks/useProjects";
 import SeoMeta from "@/components/SeoMeta";
+import {
+  isYouTubeUrl,
+  normalizeYouTubeUrl,
+  buildYouTubeHeroUrl,
+  buildYouTubeGalleryUrl,
+  extractYouTubeId,
+} from "@/lib/youtube";
 
 const KONYA_BOUNDS = [
   [37.2, 31.6],
@@ -142,6 +149,11 @@ const isVideoFile = (src = "") => /\.(mp4|webm|ogg|mov|m4v)(\?|#|$)/i.test(src);
 
 const toMediaItem = (item) => {
   if (typeof item === "string") {
+    if (isYouTubeUrl(item)) {
+      const id  = extractYouTubeId(item);
+      const src = id ? buildYouTubeGalleryUrl(item) : item;
+      return { type: "youtube", src, poster: "", thumb: "" };
+    }
     return {
       type: isVideoFile(item) ? "video" : "image",
       src: item,
@@ -151,14 +163,28 @@ const toMediaItem = (item) => {
   }
 
   if (item && typeof item === "object") {
-    const src = item.src || item.image || item.video || "";
+    const rawSrc = item.src || item.image || item.video || "";
     const explicitType =
       item.type === "video" || item.type === "image" || item.type === "youtube";
+    const detectedType = isYouTubeUrl(rawSrc)
+      ? "youtube"
+      : isVideoFile(rawSrc)
+      ? "video"
+      : "image";
+    const type = explicitType ? item.type : detectedType;
+    // For youtube type: always build a proper gallery embed URL regardless of
+    // what format the stored src uses (watch, shorts, embed, youtu.be).
+    const src =
+      type === "youtube"
+        ? (extractYouTubeId(rawSrc)
+            ? buildYouTubeGalleryUrl(rawSrc)
+            : rawSrc)
+        : rawSrc;
     return {
-      type: explicitType ? item.type : isVideoFile(src) ? "video" : "image",
+      type,
       src,
       poster: item.poster || "",
-      thumb: item.thumb || item.thumbnail || item.poster || src,
+      thumb:  item.thumb || item.thumbnail || item.poster || rawSrc,
     };
   }
 
@@ -286,7 +312,20 @@ const LightboxModal = ({ item, onClose }) => {
               </>
             )}
 
-            {currentItem?.type === "video" ? (
+            {currentItem?.type === "youtube" ? (
+              <div
+                className="w-[98vw] h-[55vw] max-h-[90vh] md:w-[90vw] md:h-[50vw]"
+                onClick={(e) => e.stopPropagation()}
+              >
+                <iframe
+                  src={currentItem.src}
+                  title="YouTube video"
+                  className="w-full h-full"
+                  allow="autoplay; encrypted-media; picture-in-picture"
+                  allowFullScreen
+                />
+              </div>
+            ) : currentItem?.type === "video" ? (
               <video
                 src={currentItem.src}
                 poster={currentItem.poster || ""}
@@ -606,6 +645,7 @@ const FeaturesCarousel = ({ features = [] }) => {
 
 // ── Page component ───────────────────────────────────────────────────────────
 const ProjectDetailPage = () => {
+  const { projects } = useProjects();
   const { projectId } = useParams();
   const navigate = useNavigate();
   const [selectedImageIndex, setSelectedImageIndex] = useState(0);
@@ -619,12 +659,13 @@ const ProjectDetailPage = () => {
   const galleryTimerRef = useRef(null);
   const materialTimerRef = useRef(null);
   const backButtonTimerRef = useRef(null);
+  const heroYtRef = useRef(null);
 
   const project = useMemo(
     () =>
-      projectsData.find((item) => item.slug === projectId) ||
-      projectsData.find((item) => String(item.id) === String(projectId)),
-    [projectId],
+      projects.find((item) => item.slug === projectId) ||
+      projects.find((item) => String(item.id) === String(projectId)),
+    [projectId, projects],
   );
 
   const galleryMedia = useMemo(() => {
@@ -667,13 +708,34 @@ const ProjectDetailPage = () => {
     selectedMedia?.type === "video" || selectedMedia?.type === "youtube";
   const heroMedia = project?.coverVideo
     ? {
-        type: project.coverVideo.includes("youtube.com/embed")
-          ? "youtube"
-          : "video",
-        src: project.coverVideo,
-        poster: project.coverImage,
+        type:   isYouTubeUrl(project.coverVideo) ? "youtube" : "video",
+        src:    isYouTubeUrl(project.coverVideo)
+                  ? buildYouTubeHeroUrl(project.coverVideo)
+                  : project.coverVideo,
+        poster: project.coverVideoPoster || project.coverImage,
       }
     : { type: "image", src: project?.coverImage };
+
+  // Programmatic loop for YouTube hero: listens for video-ended event and
+  // replays from the start via postMessage IFrame API. This avoids the
+  // playlist=ID trick which forces YouTube into playlist mode and renders
+  // the ◄ ‖ ► navigation buttons even when controls=0.
+  useEffect(() => {
+    if (heroMedia.type !== "youtube") return;
+    const onMsg = (e) => {
+      try {
+        const d = JSON.parse(e.data);
+        if (d.event === "onStateChange" && d.info === 0) {
+          const win = heroYtRef.current?.contentWindow;
+          if (!win) return;
+          win.postMessage(JSON.stringify({ event: "command", func: "seekTo",   args: [0, true] }), "*");
+          win.postMessage(JSON.stringify({ event: "command", func: "playVideo", args: []        }), "*");
+        }
+      } catch {}
+    };
+    window.addEventListener("message", onMsg);
+    return () => window.removeEventListener("message", onMsg);
+  }, [heroMedia.type]);
 
   const seoTitle = project
     ? (project.seoTitle || `${project.title} Konya | Konyap Mühendislik`)
@@ -919,13 +981,27 @@ const ProjectDetailPage = () => {
         {heroMedia.type === "youtube" ? (
           <div className="absolute inset-0 overflow-hidden pointer-events-none">
             <iframe
-              className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
+              ref={heroYtRef}
+              className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none"
               style={{ width: "max(100%, 177.78vh)", height: "max(100%, 56.25vw)" }}
               src={heroMedia.src}
               title={`${project.title} kapak video`}
-              allow="autoplay; encrypted-media"
+              allow="autoplay; mute; encrypted-media"
               allowFullScreen={false}
             />
+            {/* Poster renders ON TOP of iframe — covers YouTube's loading state and
+                play button. Fades out once autoplay has had time to start. */}
+            {heroMedia.poster && (
+              <motion.img
+                src={heroMedia.poster}
+                alt=""
+                aria-hidden="true"
+                className="absolute inset-0 w-full h-full object-cover"
+                initial={{ opacity: 1 }}
+                animate={{ opacity: 0 }}
+                transition={{ delay: 1.8, duration: 1.2 }}
+              />
+            )}
           </div>
         ) : heroMedia.type === "video" ? (
           <video

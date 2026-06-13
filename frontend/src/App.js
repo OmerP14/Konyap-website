@@ -1,11 +1,21 @@
 import "@/App.css";
 import { Suspense, lazy, useEffect } from "react";
-import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { AnimatePresence } from "framer-motion";
 import Header from "@/components/Header";
 import ScrollToTop from "@/components/ScrollToTop";
 import PageTransition from "@/components/PageTransition";
 import HomePage from "@/pages/HomePage";
+import AdminLogin from "@/admin/pages/AdminLogin";
+import AdminLayout from "@/admin/components/AdminLayout";
+import ProtectedRoute from "@/admin/components/ProtectedRoute";
+import AdminDashboard from "@/admin/pages/AdminDashboard";
+import AdminProjectList from "@/admin/pages/AdminProjectList";
+import AdminProjectEdit from "@/admin/pages/AdminProjectEdit";
+import AdminMessages from "@/admin/pages/AdminMessages";
+import AdminDreams from "@/admin/pages/AdminDreams";
+import AdminCompany from "@/admin/pages/AdminCompany";
+import AdminServices from "@/admin/pages/AdminServices";
 import {
   loadAboutPage,
   loadServicesPage,
@@ -24,6 +34,8 @@ const ProjectsPage = lazy(loadProjectsPage);
 const ProjectDetailPage = lazy(loadProjectDetailPage);
 const ContactPage = lazy(loadContactPage);
 const DreamsPage = lazy(loadDreamsPage);
+const PrivacyPage = lazy(() => import("@/pages/PrivacyPage"));
+const TermsPage = lazy(() => import("@/pages/TermsPage"));
 
 const PageFallback = () => null;
 
@@ -101,8 +113,61 @@ const AnimatedRoutes = () => {
             </PageTransition>
           }
         />
+        <Route
+          path="/gizlilik-politikasi"
+          element={
+            <PageTransition>
+              <Suspense fallback={<PageFallback />}>
+                <PrivacyPage />
+              </Suspense>
+            </PageTransition>
+          }
+        />
+        <Route
+          path="/kullanim-sartlari"
+          element={
+            <PageTransition>
+              <Suspense fallback={<PageFallback />}>
+                <TermsPage />
+              </Suspense>
+            </PageTransition>
+          }
+        />
       </Routes>
     </AnimatePresence>
+  );
+};
+
+const AppContent = () => {
+  const location = useLocation();
+  const isAdmin = location.pathname.startsWith("/admin");
+
+  return (
+    <>
+      <ScrollToTop />
+      {isAdmin ? (
+        <Routes>
+          <Route path="/admin/login" element={<AdminLogin />} />
+          <Route path="/admin/giris" element={<Navigate to="/admin/login" replace />} />
+          <Route element={<ProtectedRoute />}>
+            <Route path="/admin" element={<AdminLayout />}>
+              <Route index element={<AdminDashboard />} />
+              <Route path="projeler" element={<AdminProjectList />} />
+              <Route path="projeler/:id/duzenle" element={<AdminProjectEdit />} />
+              <Route path="hizmetler" element={<AdminServices />} />
+              <Route path="mesajlar" element={<AdminMessages />} />
+              <Route path="hayalim-talepleri" element={<AdminDreams />} />
+              <Route path="sirket" element={<AdminCompany />} />
+            </Route>
+          </Route>
+        </Routes>
+      ) : (
+        <>
+          <Header />
+          <AnimatedRoutes />
+        </>
+      )}
+    </>
   );
 };
 
@@ -131,9 +196,7 @@ function App() {
   return (
     <div className="App">
       <BrowserRouter>
-        <ScrollToTop />
-        <Header />
-        <AnimatedRoutes />
+        <AppContent />
       </BrowserRouter>
     </div>
   );

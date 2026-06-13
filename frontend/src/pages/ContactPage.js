@@ -8,6 +8,7 @@ import Footer from "@/components/Footer";
 import SeoMeta from "@/components/SeoMeta";
 import { supabase } from "@/lib/supabaseClient";
 import HeroBackground from "@/components/HeroBackground";
+import { useCompanySettings } from "@/hooks/useCompanySettings";
 
 delete L.Icon.Default.prototype._getIconUrl;
 L.Icon.Default.mergeOptions({
@@ -28,6 +29,7 @@ const MAPS_URL = `https://www.google.com/maps?q=Ulu%C4%B1rmak+Mah.+Dr.+Ahmet+%C3
 
 
 const ContactPage = () => {
+  const company = useCompanySettings();
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -142,7 +144,12 @@ const ContactPage = () => {
       setFormData({ name: "", email: "", phone: "", message: "" });
       setTimeout(() => setSubmitted(false), 5000);
     } catch (err) {
-      setError(err?.message || "Mesaj gönderilirken hata oluştu.");
+      const msg = err?.message || "";
+      if (!navigator.onLine || msg.toLowerCase().includes("fetch") || msg.toLowerCase().includes("network")) {
+        setError("İnternet bağlantısı sorunu yaşandı. Lütfen bağlantınızı kontrol edip tekrar deneyin.");
+      } else {
+        setError("Mesajınız gönderilemedi. Lütfen kısa bir süre bekleyip tekrar deneyin veya bizi telefonla arayın.");
+      }
     } finally {
       setLoading(false);
     }
@@ -163,7 +170,7 @@ const ContactPage = () => {
           rel="noopener noreferrer"
           className="hover:text-[#C5A059] transition-colors inline-flex items-start gap-1 group"
         >
-          Uluırmak Mah. Dr. Ahmet Özcan Cad. 179A Meram/KONYA
+          {company.address}
           <ExternalLink
             size={12}
             className="shrink-0 mt-0.5 opacity-0 group-hover:opacity-60 transition-opacity"
@@ -176,15 +183,12 @@ const ContactPage = () => {
       icon: Phone,
       title: "Telefon",
       content: (
-        <div className="flex flex-col gap-1">
-          <a
-            href="tel:+905320658519"
-            className="hover:text-[#C5A059] transition-colors"
-          >
-            +90 532 065 8519
-          </a>
-          
-        </div>
+        <a
+          href={`tel:${(company.phone || "").replace(/\s/g, "")}`}
+          className="hover:text-[#C5A059] transition-colors"
+        >
+          {company.phone}
+        </a>
       ),
       testId: "contact-phone",
     },
@@ -193,10 +197,10 @@ const ContactPage = () => {
       title: "E-posta",
       content: (
         <a
-          href="mailto:konyapmuhendislik@gmail.com"
+          href={`mailto:${company.email}`}
           className="hover:text-[#C5A059] transition-colors break-all"
         >
-          konyapmuhendislik@gmail.com
+          {company.email}
         </a>
       ),
       testId: "contact-email",
@@ -204,7 +208,7 @@ const ContactPage = () => {
     {
       icon: Clock,
       title: "Çalışma Saatleri",
-      content: "Pzt - Cmt: 09:00 - 18:00",
+      content: company.working_hours,
       testId: "contact-hours",
     },
   ];

@@ -71,6 +71,20 @@ let webpackConfig = {
                 chunks: "all",
                 priority: 25,
               },
+              // Supabase — büyük ve nadiren değişir, ayrı cache edilsin
+              supabase: {
+                test: /[\\/]node_modules[\\/]@supabase[\\/]/,
+                name: "vendor-supabase",
+                chunks: "all",
+                priority: 28,
+              },
+              // dnd-kit — yalnızca admin panelinde kullanılır
+              dndKit: {
+                test: /[\\/]node_modules[\\/]@dnd-kit[\\/]/,
+                name: "vendor-dnd",
+                chunks: "all",
+                priority: 22,
+              },
               // Geri kalan node_modules
               vendors: {
                 test: /[\\/]node_modules[\\/]/,

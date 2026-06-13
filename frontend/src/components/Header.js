@@ -9,11 +9,13 @@ import {
   loadContactPage,
   loadDreamsPage,
 } from "@/lib/pageLoaders";
+import { useCompanySettings } from "@/hooks/useCompanySettings";
 
 const Header = () => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const location = useLocation();
+  const company  = useCompanySettings();
 
   useEffect(() => {
     let rafId = null;
@@ -91,7 +93,7 @@ const Header = () => {
         <nav className="max-w-[1400px] mx-auto px-6 md:px-12 py-5 flex items-center justify-between">
           <Link to="/" className="flex items-center" data-testid="logo-link">
             <img
-              src="/images/1-logo/yatay/Beyaz.png"
+              src={company.logo_url || "/images/1-logo/yatay/Beyaz.png"}
               alt="Konyap Mühendislik Konya İnşaat"
               className="h-12 md:h-16 w-auto object-contain"
               loading="eager"
@@ -204,7 +206,7 @@ const Header = () => {
             >
               <Link to="/" onClick={() => setMobileMenuOpen(false)}>
                 <img
-                  src="/images/1-logo/dikey/Renkli 2.png"
+                  src={company.logo_url || "/images/1-logo/dikey/Renkli 2.png"}
                   alt="Konyap Mühendislik Konya İnşaat"
                   loading="eager"
                   decoding="async"

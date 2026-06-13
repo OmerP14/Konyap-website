@@ -1,7 +1,19 @@
 import { Link } from "react-router-dom";
-import { MapPin, Phone, Mail, Instagram } from "lucide-react";
+import { MapPin, Phone, Mail, Instagram, Youtube, Facebook } from "lucide-react";
+import { useCompanySettings } from "@/hooks/useCompanySettings";
 
 const Footer = () => {
+  const company = useCompanySettings();
+
+  // Social links: show when not loaded (fallback) or when loaded and URL is present
+  const showInstagram = !company.loaded ? true : Boolean(company.instagram_url);
+  const showYoutube   = !company.loaded ? false : Boolean(company.youtube_url);
+  const showFacebook  = !company.loaded ? false : Boolean(company.facebook_url);
+
+  const instagramUrl = company.loaded
+    ? company.instagram_url
+    : "https://www.instagram.com/konyapmuhendislik/";
+
   return (
     <footer className="bg-[#111111] py-16 md:py-32" data-testid="footer">
       <div className="footer-shell max-w-[1400px] mx-auto px-6 md:px-12">
@@ -9,9 +21,9 @@ const Footer = () => {
           <div className="footer-brand col-span-2 md:col-span-1">
             <div className="mb-4">
               <img
-                src="/images/1-logo/dikey/Beyaz.png"
+                src={company.logo_url || "/images/1-logo/dikey/Beyaz.png"}
                 alt="Konyap Mühendislik — Konya İnşaat ve Villa Projeleri"
-                className="h-16 md:h-20 w-auto object-contain"
+                className="h-10 md:h-16 w-auto object-contain"
                 loading="lazy"
                 decoding="async"
               />
@@ -27,56 +39,32 @@ const Footer = () => {
             </h3>
             <ul className="space-y-3">
               <li>
-                <Link
-                  to="/"
-                  className="text-[#86868B] hover:text-[#C5A059] text-sm transition-colors"
-                  data-testid="footer-link-ana-sayfa"
-                >
+                <Link to="/" className="text-[#86868B] hover:text-[#C5A059] text-sm transition-colors" data-testid="footer-link-ana-sayfa">
                   Ana Sayfa
                 </Link>
               </li>
               <li>
-                <Link
-                  to="/hakkimizda"
-                  className="text-[#86868B] hover:text-[#C5A059] text-sm transition-colors"
-                  data-testid="footer-link-hakkimizda"
-                >
+                <Link to="/hakkimizda" className="text-[#86868B] hover:text-[#C5A059] text-sm transition-colors" data-testid="footer-link-hakkimizda">
                   Hakkımızda
                 </Link>
               </li>
               <li>
-                <Link
-                  to="/hizmetler"
-                  className="text-[#86868B] hover:text-[#C5A059] text-sm transition-colors"
-                  data-testid="footer-link-hizmetler"
-                >
+                <Link to="/hizmetler" className="text-[#86868B] hover:text-[#C5A059] text-sm transition-colors" data-testid="footer-link-hizmetler">
                   Hizmetler
                 </Link>
               </li>
               <li>
-                <Link
-                  to="/projeler"
-                  className="text-[#86868B] hover:text-[#C5A059] text-sm transition-colors"
-                  data-testid="footer-link-projeler"
-                >
+                <Link to="/projeler" className="text-[#86868B] hover:text-[#C5A059] text-sm transition-colors" data-testid="footer-link-projeler">
                   Projeler
                 </Link>
               </li>
               <li>
-                <Link
-                  to="/iletisim"
-                  className="text-[#86868B] hover:text-[#C5A059] text-sm transition-colors"
-                  data-testid="footer-link-iletisim"
-                >
+                <Link to="/iletisim" className="text-[#86868B] hover:text-[#C5A059] text-sm transition-colors" data-testid="footer-link-iletisim">
                   İletişim
                 </Link>
               </li>
               <li>
-                <Link
-                  to="/dreams"
-                  className="font-signature text-lg signature-gold"
-                  data-testid="footer-link-dreams"
-                >
+                <Link to="/dreams" className="font-signature text-lg signature-gold" data-testid="footer-link-dreams">
                   Dreams
                 </Link>
               </li>
@@ -101,45 +89,74 @@ const Footer = () => {
               İletişim
             </h3>
             <ul className="space-y-4">
-              <li className="flex items-start gap-3 text-[#86868B] text-sm">
-                <MapPin
-                  size={18}
-                  className="text-[#C5A059] mt-1 flex-shrink-0"
-                />
-                <span>Uluırmak Mah. Dr. Ahmet Özcan Cad. 179A Meram/KONYA</span>
-              </li>
-              <li className="flex items-center gap-3 text-[#86868B] text-sm">
-                <Phone size={18} className="text-[#C5A059] flex-shrink-0" />
-                <div className="flex flex-col gap-1">
+              {company.address && (
+                <li className="flex items-start gap-3 text-[#86868B] text-sm">
+                  <MapPin size={18} className="text-[#C5A059] mt-1 flex-shrink-0" />
+                  <span>{company.address}</span>
+                </li>
+              )}
+              {company.phone && (
+                <li className="flex items-center gap-3 text-[#86868B] text-sm">
+                  <Phone size={18} className="text-[#C5A059] flex-shrink-0" />
                   <a
-                    href="tel:+905320658519"
+                    href={`tel:${company.phone.replace(/\s/g, "")}`}
                     className="hover:text-[#C5A059] transition-colors"
                   >
-                    +90 532 065 8519
+                    {company.phone}
                   </a>
-                </div>
-              </li>
-              <li className="flex items-center gap-3 text-[#86868B] text-sm">
-                <Mail size={18} className="text-[#C5A059] flex-shrink-0" />
-                <a
-                  href="mailto:konyapmuhendislik@gmail.com"
-                  className="hover:text-[#C5A059] transition-colors break-all"
-                >
-                  konyapmuhendislik@gmail.com
-                </a>
-              </li>
-              <li className="flex items-center gap-3 text-[#86868B] text-sm">
-                <Instagram size={18} className="text-[#C5A059] flex-shrink-0" />
-                <a
-                  href="https://www.instagram.com/konyapmuhendislik/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-[#C5A059] transition-colors"
-                  data-testid="footer-instagram-link"
-                >
-                  @konyapmuhendislik
-                </a>
-              </li>
+                </li>
+              )}
+              {company.email && (
+                <li className="flex items-center gap-3 text-[#86868B] text-sm">
+                  <Mail size={18} className="text-[#C5A059] flex-shrink-0" />
+                  <a
+                    href={`mailto:${company.email}`}
+                    className="hover:text-[#C5A059] transition-colors break-all"
+                  >
+                    {company.email}
+                  </a>
+                </li>
+              )}
+              {showInstagram && (
+                <li className="flex items-center gap-3 text-[#86868B] text-sm">
+                  <Instagram size={18} className="text-[#C5A059] flex-shrink-0" />
+                  <a
+                    href={instagramUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-[#C5A059] transition-colors"
+                    data-testid="footer-instagram-link"
+                  >
+                    {instagramUrl.replace(/^https?:\/\/(www\.)?instagram\.com\/?/, "@").replace(/\/$/, "") || "Instagram"}
+                  </a>
+                </li>
+              )}
+              {showYoutube && (
+                <li className="flex items-center gap-3 text-[#86868B] text-sm">
+                  <Youtube size={18} className="text-[#C5A059] flex-shrink-0" />
+                  <a
+                    href={company.youtube_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-[#C5A059] transition-colors"
+                  >
+                    YouTube
+                  </a>
+                </li>
+              )}
+              {showFacebook && (
+                <li className="flex items-center gap-3 text-[#86868B] text-sm">
+                  <Facebook size={18} className="text-[#C5A059] flex-shrink-0" />
+                  <a
+                    href={company.facebook_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-[#C5A059] transition-colors"
+                  >
+                    Facebook
+                  </a>
+                </li>
+              )}
             </ul>
           </div>
         </div>
@@ -147,22 +164,15 @@ const Footer = () => {
         <div className="footer-bottom border-t border-white/10 pt-8">
           <div className="footer-bottom-row flex flex-col md:flex-row justify-between items-center gap-4">
             <p className="text-[#555555] text-sm">
-              © {new Date().getFullYear()} Konyap Mühendislik. Tüm hakları
-              saklıdır.
+              © {new Date().getFullYear()} {company.company_name}. Tüm hakları saklıdır.
             </p>
             <div className="flex gap-6">
-              <a
-                href="#"
-                className="text-[#86868B] hover:text-[#C5A059] text-sm transition-colors"
-              >
+              <Link to="/gizlilik-politikasi" className="text-[#86868B] hover:text-[#C5A059] text-sm transition-colors">
                 Gizlilik Politikası
-              </a>
-              <a
-                href="#"
-                className="text-[#86868B] hover:text-[#C5A059] text-sm transition-colors"
-              >
+              </Link>
+              <Link to="/kullanim-sartlari" className="text-[#86868B] hover:text-[#C5A059] text-sm transition-colors">
                 Kullanım Şartları
-              </a>
+              </Link>
             </div>
           </div>
         </div>

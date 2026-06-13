@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { MapPin, ArrowRight } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import Footer from "@/components/Footer";
-import { projectsData } from "@/data/projects";
+import { useProjects } from "@/hooks/useProjects";
 import SeoMeta from "@/components/SeoMeta";
 import HeroBackground from "@/components/HeroBackground";
 import OptimizedImage from "@/components/OptimizedImage";
@@ -22,12 +22,13 @@ const normalizeStatus = (value) =>
     .toLowerCase();
 
 const ProjectsPage = () => {
+  const { projects } = useProjects();
   const navigate = useNavigate();
   const [activeFilterValue, setActiveFilterValue] = useState(null);
 
   const filters = useMemo(() => {
     const statuses = Array.from(
-      new Set(projectsData.map((project) => normalizeStatus(project.status))),
+      new Set(projects.map((project) => normalizeStatus(project.status))),
     ).filter(Boolean);
 
     const orderedStatuses = statuses.sort((a, b) => {
@@ -40,38 +41,38 @@ const ProjectsPage = () => {
     });
 
     return [
-      { label: "Tümü", value: null, count: projectsData.length },
+      { label: "Tümü", value: null, count: projects.length },
       ...orderedStatuses.map((status) => ({
         value: status,
         label:
           STATUS_LABELS[status] ||
           status.charAt(0).toUpperCase() + status.slice(1),
-        count: projectsData.filter(
+        count: projects.filter(
           (project) => normalizeStatus(project.status) === status,
         ).length,
       })),
     ];
-  }, []);
+  }, [projects]);
 
   const activeFilter =
     filters.find((filter) => filter.value === activeFilterValue) || filters[0];
 
-  const featuredProject = projectsData[0];
+  const featuredProject = projects[0];
 
   // Vitrin her zaman görünür. Grid: "Tümü"da vitrin hariç tümü;
   // filtre aktifse eşleşen tüm projeler (vitrin de dahil eğer eşleşiyorsa).
   const gridProjects = activeFilterValue
-    ? projectsData.filter(
+    ? projects.filter(
         (p) => normalizeStatus(p.status) === normalizeStatus(activeFilterValue),
       )
-    : projectsData.filter((p) => p.id !== featuredProject?.id);
+    : projects.filter((p) => p.id !== featuredProject?.id);
 
   const filteredProjects = activeFilterValue
-    ? projectsData.filter(
+    ? projects.filter(
         (project) =>
           normalizeStatus(project.status) === normalizeStatus(activeFilterValue),
       )
-    : projectsData;
+    : projects;
 
   const hasFilteredResults = gridProjects.length > 0;
 
@@ -93,7 +94,7 @@ const ProjectsPage = () => {
         path="/projeler"
         image={
           featuredProject?.coverImage ||
-          projectsData[0]?.coverImage ||
+          projects[0]?.coverImage ||
           "/images/2-anasayfa/anasayfa.jpg"
         }
         schema={{

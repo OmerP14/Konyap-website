@@ -3,10 +3,39 @@
   command = "yarn build"
   publish = "build"
 
+[build.environment]
+  # Source map'ler yayınlanmasın (kaynak kodun açıkta kalmasını önler)
+  GENERATE_SOURCEMAP = "false"
+  # Webpack runtime'ı index.html'e inline gömülmesin (CSP 'unsafe-inline' gerektirmez)
+  INLINE_RUNTIME_CHUNK = "false"
+
 [[redirects]]
   from   = "/*"
   to     = "/index.html"
   status = 200
+
+# ── Güvenlik başlıkları (tüm sayfalar) ──────────────────────────────────────────
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains"
+    X-Content-Type-Options    = "nosniff"
+    X-Frame-Options           = "DENY"
+    Referrer-Policy           = "strict-origin-when-cross-origin"
+    Permissions-Policy        = "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+    Cross-Origin-Opener-Policy = "same-origin"
+    Content-Security-Policy   = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' blob: https:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://formspree.io; frame-src https://www.youtube.com https://www.youtube-nocookie.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
+
+# Yönetim paneli arama motorlarında görünmesin
+[[headers]]
+  for = "/admin"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/admin/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
 
 # Static assets — content-hashed filenames, cache aggressively
 [[headers]]

@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { supabase } from "@/lib/supabaseClient";
+import { assertSafeUpload } from "@/lib/security";
 import { Check, AlertCircle, Loader2, Upload } from "lucide-react";
 import { translateError } from "@/lib/errors";
 
@@ -67,7 +68,7 @@ const AdminCompany = () => {
     if (!file) return;
     setLogoUp(field);
     try {
-      const ext  = file.name.split(".").pop().toLowerCase();
+      const ext  = assertSafeUpload(file, ["image/svg+xml"]);
       const name = `${field}_${Date.now()}.${ext}`;
       const { error } = await supabase.storage.from("project-assets").upload(`company/${name}`, file, { upsert: true });
       if (error) throw error;

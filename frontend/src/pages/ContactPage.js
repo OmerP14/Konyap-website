@@ -7,6 +7,7 @@ import "leaflet/dist/leaflet.css";
 import Footer from "@/components/Footer";
 import SeoMeta from "@/components/SeoMeta";
 import { supabase } from "@/lib/supabaseClient";
+import { escapeHtml } from "@/lib/security";
 import HeroBackground from "@/components/HeroBackground";
 import { useCompanySettings } from "@/hooks/useCompanySettings";
 
@@ -42,6 +43,11 @@ const ContactPage = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    // Spam botları gizli alanı doldurur: sessizce başarılı göster, hiçbir şey gönderme.
+    if (e.currentTarget.elements.namedItem("_gotcha")?.value) {
+      setSubmitted(true);
+      return;
+    }
     setLoading(true);
     setError("");
     try {
@@ -62,6 +68,11 @@ const ContactPage = () => {
           "Supabase is not configured. Skipping contact_messages insert."
         );
       }
+
+      // Kullanıcı girdisi HTML e-postaya kaçışlanarak yazılır (HTML injection önlemi).
+      const safe = Object.fromEntries(
+        Object.entries(formData).map(([k, v]) => [k, escapeHtml(v)])
+      );
 
       const emailHtml = `
 <div style="font-family:Arial,Helvetica,sans-serif;max-width:600px;margin:0 auto;background:#f4f4f4;padding:24px;">
@@ -87,19 +98,19 @@ const ContactPage = () => {
     <table style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom:24px;">
       <tr>
         <td style="padding:12px 16px;background:#fafafa;border:1px solid #ebebeb;color:#888;font-weight:bold;width:130px;vertical-align:top;">👤 Ad Soyad</td>
-        <td style="padding:12px 16px;background:#fafafa;border:1px solid #ebebeb;color:#1a1a1a;font-weight:600;">${formData.name}</td>
+        <td style="padding:12px 16px;background:#fafafa;border:1px solid #ebebeb;color:#1a1a1a;font-weight:600;">${safe.name}</td>
       </tr>
       <tr>
         <td style="padding:12px 16px;border:1px solid #ebebeb;color:#888;font-weight:bold;vertical-align:top;">✉️ E-posta</td>
         <td style="padding:12px 16px;border:1px solid #ebebeb;color:#1a1a1a;">
-          <a href="mailto:${formData.email}" style="color:#C5A059;text-decoration:none;">${formData.email}</a>
+          <a href="mailto:${safe.email}" style="color:#C5A059;text-decoration:none;">${safe.email}</a>
         </td>
       </tr>
       <tr>
         <td style="padding:12px 16px;background:#fafafa;border:1px solid #ebebeb;color:#888;font-weight:bold;vertical-align:top;">📞 Telefon</td>
         <td style="padding:12px 16px;background:#fafafa;border:1px solid #ebebeb;color:#1a1a1a;">
-          ${formData.phone
-            ? `<a href="tel:${formData.phone}" style="color:#C5A059;text-decoration:none;">${formData.phone}</a>`
+          ${safe.phone
+            ? `<a href="tel:${safe.phone}" style="color:#C5A059;text-decoration:none;">${safe.phone}</a>`
             : '<span style="color:#aaa;">Belirtilmedi</span>'}
         </td>
       </tr>
@@ -108,7 +119,7 @@ const ContactPage = () => {
     <!-- Mesaj kutusu -->
     <div style="margin-bottom:8px;">
       <p style="margin:0 0 8px;font-size:13px;font-weight:bold;color:#888;text-transform:uppercase;letter-spacing:1px;">💬 Mesaj</p>
-      <div style="background:#f9f7f3;border-left:4px solid #C5A059;border-radius:4px;padding:16px 20px;font-size:15px;color:#1a1a1a;line-height:1.7;white-space:pre-wrap;">${formData.message}</div>
+      <div style="background:#f9f7f3;border-left:4px solid #C5A059;border-radius:4px;padding:16px 20px;font-size:15px;color:#1a1a1a;line-height:1.7;white-space:pre-wrap;">${safe.message}</div>
     </div>
 
   </div>
@@ -352,6 +363,8 @@ const ContactPage = () => {
                 className="glassmorphic p-8 md:p-10"
                 data-testid="contact-form"
               >
+                {/* Honeypot (spam koruması) — gerçek kullanıcılar görmez */}
+                <input type="text" name="_gotcha" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ position: "absolute", left: "-9999px", width: 1, height: 1, opacity: 0 }} />
                 <div className="space-y-6">
                   <div>
                     <label
@@ -364,6 +377,7 @@ const ContactPage = () => {
                       type="text"
                       id="name"
                       name="name"
+                      maxLength={100}
                       value={formData.name}
                       onChange={handleChange}
                       required
@@ -383,6 +397,7 @@ const ContactPage = () => {
                       type="email"
                       id="email"
                       name="email"
+                      maxLength={254}
                       value={formData.email}
                       onChange={handleChange}
                       required
@@ -402,6 +417,7 @@ const ContactPage = () => {
                       type="tel"
                       id="phone"
                       name="phone"
+                      maxLength={20}
                       value={formData.phone}
                       onChange={handleChange}
                       data-testid="contact-input-phone"
@@ -419,6 +435,7 @@ const ContactPage = () => {
                     <textarea
                       id="message"
                       name="message"
+                      maxLength={2000}
                       value={formData.message}
                       onChange={handleChange}
                       required

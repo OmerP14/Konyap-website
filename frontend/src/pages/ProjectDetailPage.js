@@ -723,13 +723,16 @@ const ProjectDetailPage = () => {
   useEffect(() => {
     if (heroMedia.type !== "youtube") return;
     const onMsg = (e) => {
+      // Yalnızca YouTube iframe'inden gelen mesajları işle.
+      if (!/^https:\/\/(www\.)?youtube(-nocookie)?\.com$/.test(e.origin)) return;
+      if (e.source !== heroYtRef.current?.contentWindow) return;
       try {
         const d = JSON.parse(e.data);
         if (d.event === "onStateChange" && d.info === 0) {
           const win = heroYtRef.current?.contentWindow;
           if (!win) return;
-          win.postMessage(JSON.stringify({ event: "command", func: "seekTo",   args: [0, true] }), "*");
-          win.postMessage(JSON.stringify({ event: "command", func: "playVideo", args: []        }), "*");
+          win.postMessage(JSON.stringify({ event: "command", func: "seekTo",   args: [0, true] }), e.origin);
+          win.postMessage(JSON.stringify({ event: "command", func: "playVideo", args: []        }), e.origin);
         }
       } catch {}
     };

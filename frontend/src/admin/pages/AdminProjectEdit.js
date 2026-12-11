@@ -15,6 +15,7 @@ import {
 } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 import { supabase } from "@/lib/supabaseClient";
+import { assertSafeUpload } from "@/lib/security";
 import { isYouTubeUrl, normalizeYouTubeUrl, extractYouTubeId } from "@/lib/youtube";
 import {
   ArrowLeft, Plus, Trash2, GripVertical, Upload,
@@ -72,7 +73,7 @@ const toSlug = (t) =>
 
 const upload = async (file, folder = "uploads") => {
   if (!supabase) throw new Error("Supabase bağlantısı yapılandırılmamış.");
-  const ext  = file.name.split(".").pop().toLowerCase();
+  const ext  = assertSafeUpload(file);
   const name = `${Date.now()}_${Math.random().toString(36).slice(2,8)}.${ext}`;
   const { error } = await supabase.storage
     .from("project-assets")

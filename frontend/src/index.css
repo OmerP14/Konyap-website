@@ -401,3 +401,38 @@
     border-bottom-color: inherit;
   }
 }
+
+/* Ömer Pehriz imzası */
+.op-imza {
+  --op-imza-renk: #86868B;
+  --op-imza-guclu: #ffffff;
+  --op-imza-vurgu: #C5A059;
+  --op-imza-cizgi: rgba(255, 255, 255, .25);
+  display: inline-flex; align-items: center; gap: 8px;
+  color: var(--op-imza-renk); text-decoration: none; font: inherit; line-height: 1.2;
+}
+.op-imza--acik {
+  --op-imza-renk: #4a5058;
+  --op-imza-guclu: #000000;
+  --op-imza-cizgi: rgba(0, 0, 0, .25);
+}
+.op-imza:hover, .op-imza:focus-visible { color: var(--op-imza-guclu); }
+.op-imza strong { font-weight: 600; color: var(--op-imza-guclu); }
+.op-imza__mark {
+  display: grid; place-items: center; flex: none; width: 24px; height: 24px; border-radius: 50%;
+  border: 1px solid var(--op-imza-cizgi); color: var(--op-imza-guclu);
+  transition: border-color .4s cubic-bezier(.2, .8, .2, 1), color .4s cubic-bezier(.2, .8, .2, 1), transform .6s cubic-bezier(.2, .8, .2, 1);
+}
+.op-imza__mark svg { display: block; width: 12px; height: 12px; }
+.op-imza__ok { display: inline-block; transition: transform .4s cubic-bezier(.2, .8, .2, 1); }
+.op-imza:hover .op-imza__mark, .op-imza:focus-visible .op-imza__mark { border-color: var(--op-imza-vurgu); color: var(--op-imza-vurgu); transform: rotate(-12deg); }
+.op-imza:hover .op-imza__ok, .op-imza:focus-visible .op-imza__ok { transform: translate(2px, -2px); }
+@media (prefers-reduced-motion: reduce) {
+  .op-imza__mark, .op-imza__ok { transition: none; }
+  .op-imza:hover .op-imza__mark, .op-imza:hover .op-imza__ok { transform: none; }
+}
+/* Yatay telefonda footer yazısı ~11px: imza çerçevesi/logosu küçülür */
+@media (orientation: landscape) and (max-height: 560px) {
+  .op-imza__mark { width: 22px; height: 22px; }
+  .op-imza__mark svg { width: 11px; height: 11px; }
+}

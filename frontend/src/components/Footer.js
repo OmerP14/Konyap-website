@@ -1,18 +1,22 @@
 import { Link } from "react-router-dom";
 import { MapPin, Phone, Mail, Instagram, Youtube, Facebook } from "lucide-react";
 import { useCompanySettings } from "@/hooks/useCompanySettings";
+import { safeHttpUrl } from "@/lib/security";
 
 const Footer = () => {
   const company = useCompanySettings();
 
-  // Social links: show when not loaded (fallback) or when loaded and URL is present
-  const showInstagram = !company.loaded ? true : Boolean(company.instagram_url);
-  const showYoutube   = !company.loaded ? false : Boolean(company.youtube_url);
-  const showFacebook  = !company.loaded ? false : Boolean(company.facebook_url);
-
+  // Social links: only http(s) URLs are rendered (blocks javascript:/data: URLs from the DB)
   const instagramUrl = company.loaded
-    ? company.instagram_url
+    ? safeHttpUrl(company.instagram_url)
     : "https://www.instagram.com/konyapmuhendislik/";
+  const youtubeUrl  = safeHttpUrl(company.youtube_url);
+  const facebookUrl = safeHttpUrl(company.facebook_url);
+
+  // Social links: show when not loaded (fallback) or when loaded and URL is present
+  const showInstagram = Boolean(instagramUrl);
+  const showYoutube   = company.loaded && Boolean(youtubeUrl);
+  const showFacebook  = company.loaded && Boolean(facebookUrl);
 
   return (
     <footer className="bg-[#111111] py-16 md:py-32" data-testid="footer">
@@ -135,7 +139,7 @@ const Footer = () => {
                 <li className="flex items-center gap-3 text-[#86868B] text-sm">
                   <Youtube size={18} className="text-[#C5A059] flex-shrink-0" />
                   <a
-                    href={company.youtube_url}
+                    href={youtubeUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="hover:text-[#C5A059] transition-colors"
@@ -148,7 +152,7 @@ const Footer = () => {
                 <li className="flex items-center gap-3 text-[#86868B] text-sm">
                   <Facebook size={18} className="text-[#C5A059] flex-shrink-0" />
                   <a
-                    href={company.facebook_url}
+                    href={facebookUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="hover:text-[#C5A059] transition-colors"
@@ -166,13 +170,18 @@ const Footer = () => {
             <p className="text-[#555555] text-sm">
               © {new Date().getFullYear()} {company.company_name}. Tüm hakları saklıdır.
             </p>
-            <div className="flex gap-6">
+            <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-sm">
               <Link to="/gizlilik-politikasi" className="text-[#86868B] hover:text-[#C5A059] text-sm transition-colors">
                 Gizlilik Politikası
               </Link>
               <Link to="/kullanim-sartlari" className="text-[#86868B] hover:text-[#C5A059] text-sm transition-colors">
                 Kullanım Şartları
               </Link>
+              <a className="op-imza" href="https://omerpehriz.com" target="_blank" rel="noopener" aria-label="Bir Ömer Pehriz ürünüdür, portfolyoyu yeni sekmede aç">
+                <span className="op-imza__mark" aria-hidden="true"><svg viewBox="110 110 780 780" width="12" height="12" focusable="false"><path fill="currentColor" transform="translate(438.62 412.31) scale(1.08262)" d="M-31 268.21A270 270 0 1 1 268.21 -31L205.68 -31A208 208 0 1 0 -31 205.68ZM0 0H62V432H0ZM62 0H248.4A135 135 0 0 1 248.4 270H93V208H248.4A73 73 0 0 0 248.4 62H62Z"/></svg></span>
+                <span>Bir <strong>Ömer Pehriz</strong> ürünüdür</span>
+                <span className="op-imza__ok" aria-hidden="true">↗</span>
+              </a>
             </div>
           </div>
         </div>

@@ -12,6 +12,7 @@ import {
 import Footer from "@/components/Footer";
 import SeoMeta from "@/components/SeoMeta";
 import { supabase } from "@/lib/supabaseClient";
+import { escapeHtml } from "@/lib/security";
 import HeroBackground from "@/components/HeroBackground";
 import OptimizedImage from "@/components/OptimizedImage";
 
@@ -31,6 +32,11 @@ const DreamsPage = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    // Spam botları gizli alanı doldurur: sessizce başarılı göster, hiçbir şey gönderme.
+    if (e.currentTarget.elements.namedItem("_gotcha")?.value) {
+      setSubmitted(true);
+      return;
+    }
     setLoading(true);
     setError("");
 
@@ -54,6 +60,11 @@ const DreamsPage = () => {
         );
       }
 
+      // Kullanıcı girdisi HTML e-postaya kaçışlanarak yazılır (HTML injection önlemi).
+      const safe = Object.fromEntries(
+        Object.entries(formData).map(([k, v]) => [k, escapeHtml(v)])
+      );
+
       const emailHtml = `
 <div style="font-family:Arial,Helvetica,sans-serif;max-width:600px;margin:0 auto;background:#f4f4f4;padding:24px;">
   <div style="background:#1a1a1a;border-radius:8px 8px 0 0;padding:28px 32px;text-align:center;">
@@ -69,36 +80,36 @@ const DreamsPage = () => {
     <table style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom:24px;">
       <tr>
         <td style="padding:12px 16px;background:#fafafa;border:1px solid #ebebeb;color:#888;font-weight:bold;width:130px;vertical-align:top;">👤 Ad Soyad</td>
-        <td style="padding:12px 16px;background:#fafafa;border:1px solid #ebebeb;color:#1a1a1a;font-weight:600;">${formData.name}</td>
+        <td style="padding:12px 16px;background:#fafafa;border:1px solid #ebebeb;color:#1a1a1a;font-weight:600;">${safe.name}</td>
       </tr>
       <tr>
         <td style="padding:12px 16px;border:1px solid #ebebeb;color:#888;font-weight:bold;vertical-align:top;">✉️ E-posta</td>
         <td style="padding:12px 16px;border:1px solid #ebebeb;color:#1a1a1a;">
-          ${formData.email ? `<a href="mailto:${formData.email}" style="color:#C5A059;text-decoration:none;">${formData.email}</a>` : '<span style="color:#aaa;">Belirtilmedi</span>'}
+          ${safe.email ? `<a href="mailto:${safe.email}" style="color:#C5A059;text-decoration:none;">${safe.email}</a>` : '<span style="color:#aaa;">Belirtilmedi</span>'}
         </td>
       </tr>
       <tr>
         <td style="padding:12px 16px;background:#fafafa;border:1px solid #ebebeb;color:#888;font-weight:bold;vertical-align:top;">📞 Telefon</td>
         <td style="padding:12px 16px;background:#fafafa;border:1px solid #ebebeb;color:#1a1a1a;">
-          ${formData.phone ? `<a href="tel:${formData.phone}" style="color:#C5A059;text-decoration:none;">${formData.phone}</a>` : '<span style="color:#aaa;">Belirtilmedi</span>'}
+          ${safe.phone ? `<a href="tel:${safe.phone}" style="color:#C5A059;text-decoration:none;">${safe.phone}</a>` : '<span style="color:#aaa;">Belirtilmedi</span>'}
         </td>
       </tr>
       <tr>
         <td style="padding:12px 16px;border:1px solid #ebebeb;color:#888;font-weight:bold;vertical-align:top;">🏷️ Proje Tipi</td>
-        <td style="padding:12px 16px;border:1px solid #ebebeb;color:#1a1a1a;">${formData.projectType || "Belirtilmedi"}</td>
+        <td style="padding:12px 16px;border:1px solid #ebebeb;color:#1a1a1a;">${safe.projectType || "Belirtilmedi"}</td>
       </tr>
       <tr>
         <td style="padding:12px 16px;background:#fafafa;border:1px solid #ebebeb;color:#888;font-weight:bold;vertical-align:top;">💰 Bütçe</td>
-        <td style="padding:12px 16px;background:#fafafa;border:1px solid #ebebeb;color:#1a1a1a;">${formData.budget || "Belirtilmedi"}</td>
+        <td style="padding:12px 16px;background:#fafafa;border:1px solid #ebebeb;color:#1a1a1a;">${safe.budget || "Belirtilmedi"}</td>
       </tr>
       <tr>
         <td style="padding:12px 16px;border:1px solid #ebebeb;color:#888;font-weight:bold;vertical-align:top;">📍 Konum</td>
-        <td style="padding:12px 16px;border:1px solid #ebebeb;color:#1a1a1a;">${formData.location || "Belirtilmedi"}</td>
+        <td style="padding:12px 16px;border:1px solid #ebebeb;color:#1a1a1a;">${safe.location || "Belirtilmedi"}</td>
       </tr>
     </table>
     <div style="margin-bottom:8px;">
       <p style="margin:0 0 8px;font-size:13px;font-weight:bold;color:#888;text-transform:uppercase;letter-spacing:1px;">💬 Proje Açıklaması</p>
-      <div style="background:#f9f7f3;border-left:4px solid #C5A059;border-radius:4px;padding:16px 20px;font-size:15px;color:#1a1a1a;line-height:1.7;white-space:pre-wrap;">${formData.description}</div>
+      <div style="background:#f9f7f3;border-left:4px solid #C5A059;border-radius:4px;padding:16px 20px;font-size:15px;color:#1a1a1a;line-height:1.7;white-space:pre-wrap;">${safe.description}</div>
     </div>
   </div>
   <div style="text-align:center;padding:20px 0 4px;">
@@ -516,6 +527,8 @@ const DreamsPage = () => {
                 className="bg-black/40 backdrop-blur-xl border border-[#C5A059]/10 p-8 md:p-10"
                 data-testid="dreams-form"
               >
+                {/* Honeypot (spam koruması) — gerçek kullanıcılar görmez */}
+                <input type="text" name="_gotcha" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ position: "absolute", left: "-9999px", width: 1, height: 1, opacity: 0 }} />
                 <div className="space-y-5">
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                     <div>
@@ -529,6 +542,7 @@ const DreamsPage = () => {
                         type="text"
                         id="dream-name"
                         name="name"
+                        maxLength={100}
                         value={formData.name}
                         onChange={handleChange}
                         required
@@ -547,6 +561,7 @@ const DreamsPage = () => {
                         type="tel"
                         id="dream-phone"
                         name="phone"
+                        maxLength={20}
                         value={formData.phone}
                         onChange={handleChange}
                         required
@@ -567,6 +582,7 @@ const DreamsPage = () => {
                       type="email"
                       id="dream-email"
                       name="email"
+                      maxLength={254}
                       value={formData.email}
                       onChange={handleChange}
                       data-testid="dreams-input-email"
@@ -635,6 +651,7 @@ const DreamsPage = () => {
                       type="text"
                       id="dream-location"
                       name="location"
+                      maxLength={150}
                       value={formData.location}
                       onChange={handleChange}
                       placeholder="Örn: Meram, Selçuklu..."
@@ -653,6 +670,7 @@ const DreamsPage = () => {
                     <textarea
                       id="dream-desc"
                       name="description"
+                      maxLength={2000}
                       value={formData.description}
                       onChange={handleChange}
                       required

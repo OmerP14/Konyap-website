@@ -56,10 +56,10 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
-    <!-- Non-blocking font load: preload trick avoids render-blocking -->
-    <link rel="preload" as="style"
-      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700&family=Inter:wght@300;400;500&family=Great+Vibes&display=swap"
-      onload="this.onload=null;this.rel='stylesheet'" />
+    <!-- media="print" ile render'ı bloklamadan yüklenir; js/fonts.js yüklenince media="all" yapar (CSP uyumlu, inline handler yok) -->
+    <link rel="stylesheet" id="gfonts" media="print"
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700&family=Inter:wght@300;400;500&family=Great+Vibes&display=swap" />
+    <script src="%PUBLIC_URL%/js/fonts.js"></script>
     <noscript>
       <link rel="stylesheet"
         href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700&family=Inter:wght@300;400;500&family=Great+Vibes&display=swap" />
@@ -196,23 +196,7 @@
         }
       }
     </script>
-    <script>
-      window.addEventListener(
-        "error",
-        function (e) {
-          if (
-            e.error instanceof DOMException &&
-            e.error.name === "DataCloneError" &&
-            e.message &&
-            e.message.includes("PerformanceServerTiming")
-          ) {
-            e.stopImmediatePropagation();
-            e.preventDefault();
-          }
-        },
-        true,
-      );
-    </script>
+    <script src="%PUBLIC_URL%/js/error-filter.js"></script>
   </head>
   <body>
     <noscript>
